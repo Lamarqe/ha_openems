@@ -43,9 +43,9 @@
       },
       "reconfigure": {
         "data": {
-          "host": "[%key:component::openems::config::step::user::data::host%]",
-          "password": "[%key:component::openems::config::step::user::data::password%]",
-          "username": "[%key:component::openems::config::step::user::data::username%]"
+          "host": "[%key:common::config_flow::data::host%]",
+          "password": "[%key:common::config_flow::data::password%]",
+          "username": "[%key:common::config_flow::data::username%]"
         },
         "data_description": {
           "host": "[%key:component::openems::config::step::user::data_description::host%]",

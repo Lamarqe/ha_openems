@@ -443,7 +443,7 @@ async def _async_migrate_v4(
 
 
 async def async_remove_config_entry_device(
-    hass: HomeAssistant, entry: OpenEMSConfigEntry, device_entry: dr.DeviceEntry
+    hass: HomeAssistant, entry: OpenEMSConfigEntry, device_entry: dr.AnyDeviceEntry
 ) -> bool:
     """Handle user request to remove a (stale) device."""
     edge = entry.runtime_data.backend.the_edge

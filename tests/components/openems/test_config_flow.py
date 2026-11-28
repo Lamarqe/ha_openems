@@ -269,6 +269,7 @@ async def test_user_flow_custom_url(
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "myserver.example.com"
+    assert result["result"].unique_id == HOSTNAME
     assert result["data"] == {
         CONF_USERNAME: "x",
         CONF_PASSWORD: "user",
@@ -421,6 +422,12 @@ async def test_multi_edge_flow_without_online_edges(
         result["flow_id"], WEB_FENECON_INPUT
     )
     assert result["step_id"] == "edges"
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_EDGES: "0"}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == f"{HOSTNAME} 0"
 
 
 @pytest.mark.usefixtures("mock_openems_client", "mock_setup_entry")
