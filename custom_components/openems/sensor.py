@@ -190,4 +190,4 @@ class OpenEMSSensorEntity(OpenEMSChannelEntity[OpenEMSDataHandler], SensorEntity
                 )
             else:
                 self.previous_increasing_value_not_null = val
-        self.async_schedule_update_ha_state()
+        self.async_write_ha_state()
