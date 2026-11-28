@@ -294,8 +294,8 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
     async def _create_or_update_entry(
         self, hostname: str, host: str | None, multi_edge: bool
     ) -> ConfigFlowResult:
-        # the hostname identifies the edge
-        await self.async_set_unique_id(hostname)
+        # system hostname of the edge (_host/Hostname), not a network address
+        await self.async_set_unique_id(hostname)  # pylint: disable=home-assistant-unique-id-ip-based
 
         if self.source == SOURCE_RECONFIGURE:
             self._abort_if_unique_id_mismatch()
@@ -395,7 +395,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                     errors[CONF_BASE] = "unknown"
                 else:
                     # the credentials must belong to the system of the entry
-                    await self.async_set_unique_id(hostname)
+                    await self.async_set_unique_id(hostname)  # pylint: disable=home-assistant-unique-id-ip-based
                     self._abort_if_unique_id_mismatch()
                     return self.async_update_reload_and_abort(
                         reauth_entry, data_updates=user_input
