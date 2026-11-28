@@ -588,7 +588,7 @@
     }),
     'edge_version': '2026.11.1',
     'entry_data': dict({
-      'edge': '0',
+      'edge': '**REDACTED**',
       'host': '**REDACTED**',
       'password': '**REDACTED**',
       'type': 'direct_edge',
