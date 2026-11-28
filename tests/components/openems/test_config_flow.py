@@ -217,6 +217,58 @@ async def test_user_flow_invalid_input(
     assert result["type"] is FlowResultType.CREATE_ENTRY
 
 
+@pytest.mark.parametrize(
+    ("user_input", "collapsed"),
+    [
+        pytest.param(USER_INPUT, True, id="direct_edge"),
+        pytest.param(WEB_FENECON_INPUT, False, id="web_fenecon"),
+    ],
+)
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_user_flow_more_options_collapsed(
+    hass: HomeAssistant,
+    mock_openems_client: MagicMock,
+    user_input: dict[str, Any],
+    collapsed: bool,
+) -> None:
+    """More options start collapsed and stay open for other connection types."""
+    result = await _start_user_flow(hass)
+    assert result["data_schema"].schema[CONF_MORE_OPTIONS].options == {
+        "collapsed": True
+    }
+    mock_openems_client.connect.side_effect = OpenEMSConnectionError("refused")
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input
+    )
+
+    assert result["errors"] == {CONF_BASE: "cannot_connect"}
+    assert result["data_schema"].schema[CONF_MORE_OPTIONS].options == {
+        "collapsed": collapsed
+    }
+
+    mock_openems_client.connect.side_effect = None
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], user_input
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
+@pytest.mark.usefixtures("mock_openems_client", "mock_setup_entry")
+async def test_user_flow_strips_host(hass: HomeAssistant) -> None:
+    """Spaces around the host are removed before it is stored."""
+    result = await _start_user_flow(hass)
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**USER_INPUT, CONF_HOST: f" {HOST} "}
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == HOST
+    assert result["data"][CONF_HOST] == HOST
+    assert result["result"].unique_id == HOSTNAME
+
+
 @pytest.mark.usefixtures("mock_setup_entry")
 async def test_user_flow_invalid_host(
     hass: HomeAssistant, mock_openems_client: MagicMock
@@ -375,6 +427,9 @@ async def test_multi_edge_flow(
     ("error", "errors"),
     [
         pytest.param(
+            OpenEMSAuthError("rejected"), {CONF_BASE: "invalid_auth"}, id="rejected"
+        ),
+        pytest.param(
             OpenEMSError("internal"), {CONF_EDGES: "error_processing_edge"}, id="error"
         ),
         pytest.param(RuntimeError("bug"), {CONF_BASE: "unknown"}, id="unexpected"),
@@ -449,6 +504,9 @@ async def test_reconfigure(
     result = await mock_config_entry.start_reconfigure_flow(hass)
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "reconfigure"
+    assert result["data_schema"].schema[CONF_MORE_OPTIONS].options == {
+        "collapsed": True
+    }
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {**USER_INPUT, CONF_HOST: "192.0.2.2"}

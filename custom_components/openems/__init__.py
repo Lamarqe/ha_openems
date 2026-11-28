@@ -125,7 +125,6 @@ async def async_setup_entry(
         config_entry.options[c.CONF_ADVANCED_OPTIONS][c.CONF_FORWARD_INTERVAL]
     )
 
-    # the component devices are linked to the edge device
     device_registry = dr.async_get(hass)
     edge_device_info = dr.DeviceInfo(
         identifiers={(c.DOMAIN, backend.the_edge.hostname)},
