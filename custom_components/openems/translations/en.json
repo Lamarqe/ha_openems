@@ -236,8 +236,7 @@
                 "state": {
                     "single_phase": "Single phase",
                     "three_phase_four_wire_system": "Three phase four wire system",
-                    "three_phase_three_wire_system": "Three phase three wire system",
-                    "undefined": "Undefined"
+                    "three_phase_three_wire_system": "Three phase three wire system"
                 }
             },
             "active_power": {
@@ -264,16 +263,14 @@
             "arc_self_check_status": {
                 "state": {
                     "activated": "Activated",
-                    "failure": "Failure",
-                    "undefined": "Undefined"
+                    "failure": "Failure"
                 }
             },
             "backup_led": {
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "balancing_error_debug": {
@@ -293,8 +290,7 @@
                     "charging": "Charging",
                     "discharging": "Discharging",
                     "no_battery_inverter_disconnects_to_battery": "No battery, inverter disconnects to battery",
-                    "standby_no_discharging_and_no_charging": "Standby, no discharging and no charging",
-                    "undefined": "Undefined"
+                    "standby_no_discharging_and_no_charging": "Standby, no discharging and no charging"
                 }
             },
             "battery2_protocol": {
@@ -306,8 +302,7 @@
                     "for_oloid_is_lbs_for_dyness_is_tower_for_soluna_is_hv_battery": "For Oloid is LBS, For DYNESS is Tower, For SOLUNA is HV Battery",
                     "powercube_h1_force_h1_force_h2": "Powercube H1 / Force H1 / Force H2",
                     "resu_hv_type-r": "Resu_hv_type-r",
-                    "secu-s_lx_s-h_lx_f-h": "SECU-S / LX S-H / LX F-H",
-                    "undefined": "Undefined"
+                    "secu-s_lx_s-h_lx_f-h": "SECU-S / LX S-H / LX F-H"
                 }
             },
             "battery_hardware_type": {
@@ -320,8 +315,7 @@
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "battery_mode": {
@@ -329,8 +323,7 @@
                     "charging": "Charging",
                     "discharging": "Discharging",
                     "no_battery_inverter_disconnects_to_battery": "No battery, inverter disconnects to battery",
-                    "standby_no_discharging_and_no_charging": "Standby, no discharging and no charging",
-                    "undefined": "Undefined"
+                    "standby_no_discharging_and_no_charging": "Standby, no discharging and no charging"
                 }
             },
             "battery_protocol": {
@@ -342,8 +335,7 @@
                     "for_oloid_is_lbs_for_dyness_is_tower_for_soluna_is_hv_battery": "For Oloid is LBS, For DYNESS is Tower, For SOLUNA is HV Battery",
                     "powercube_h1_force_h1_force_h2": "Powercube H1 / Force H1 / Force H2",
                     "resu_hv_type-r": "Resu_hv_type-r",
-                    "secu-s_lx_s-h_lx_f-h": "SECU-S / LX S-H / LX F-H",
-                    "undefined": "Undefined"
+                    "secu-s_lx_s-h_lx_f-h": "SECU-S / LX S-H / LX F-H"
                 }
             },
             "battery_protocol_arm": {
@@ -355,15 +347,13 @@
                     "for_oloid_is_lbs_for_dyness_is_tower_for_soluna_is_hv_battery": "For Oloid is LBS, For DYNESS is Tower, For SOLUNA is HV Battery",
                     "powercube_h1_force_h1_force_h2": "Powercube H1 / Force H1 / Force H2",
                     "resu_hv_type-r": "Resu_hv_type-r",
-                    "secu-s_lx_s-h_lx_f-h": "SECU-S / LX S-H / LX F-H",
-                    "undefined": "Undefined"
+                    "secu-s_lx_s-h_lx_f-h": "SECU-S / LX S-H / LX F-H"
                 }
             },
             "bp_force_charge": {
                 "state": {
                     "block_mode": "Block mode",
                     "force_mode": "Force mode",
-                    "undefined": "Undefined",
                     "wait_for_force_mode": "Wait for force mode"
                 }
             },
@@ -371,7 +361,6 @@
                 "state": {
                     "block_mode": "Block mode",
                     "force_mode": "Force mode",
-                    "undefined": "Undefined",
                     "wait_for_force_mode": "Wait for force mode"
                 }
             },
@@ -393,7 +382,6 @@
                     "decreasing": "Decreasing",
                     "increasing": "Increasing",
                     "not_charging": "Not charging",
-                    "undefined": "Undefined",
                     "waiting_for_available_power": "Waiting for available power"
                 }
             },
@@ -401,16 +389,14 @@
                 "state": {
                     "ac": "AC",
                     "ccs": "CCS",
-                    "chademo": "Chademo",
-                    "undefined": "Undefined"
+                    "chademo": "Chademo"
                 }
             },
             "com_led_state": {
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "com_mode": {
@@ -418,7 +404,6 @@
                     "gprs": "GPRS",
                     "lan_e20": "LAN e20",
                     "lan_mode_of_wifi_lan_module": "LAN mode of Wi-Fi+LAN module",
-                    "undefined": "Undefined",
                     "wifi": "Wi-Fi",
                     "wifi_mode_of_wifi_lan_module": "Wi-Fi mode of Wi-Fi+LAN module"
                 }
@@ -438,16 +423,14 @@
                     "pv_2_over_current_hw": "PV 2 over current hw",
                     "r_inverter_over_current_hw": "R inverter over current hw",
                     "s_inverter_over_current_hw": "S inverter over current hw",
-                    "t_inverter_over_current_hw": "T inverter over current hw",
-                    "undefined": "Undefined"
+                    "t_inverter_over_current_hw": "T inverter over current hw"
                 }
             },
             "currency": {
                 "state": {
                     "chf": "CHF",
                     "eur": "EUR",
-                    "sek": "SEK",
-                    "undefined": "Undefined"
+                    "sek": "SEK"
                 }
             },
             "dc_charge_energy": {
@@ -473,159 +456,137 @@
                     "import_ac": "Import AC",
                     "off-grid": "Off-grid",
                     "sell_power": "Sell power",
-                    "stopped": "Stopped",
-                    "undefined": "Undefined"
+                    "stopped": "Stopped"
                 }
             },
             "debug_v2_apm_enable_pf_overfrequenzy_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "debug_v2_apm_enable_pf_underfrequenzy_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "debug_v2_apm_enable_pu_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "debug_v2_apm_pu_output_response_mode": {
                 "state": {
                     "disable": "Disable",
                     "gradient_control": "Gradient control",
-                    "pt-1_behaviour": "PT-1 behaviour",
-                    "undefined": "Undefined"
+                    "pt-1_behaviour": "PT-1 behaviour"
                 }
             },
             "debug_v2_cp_reconnection_gradient_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "debug_v2_hvrt_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "debug_v2_hvrt_zero_current_mode_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "debug_v2_lvrt_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "debug_v2_lvrt_zero_current_mode_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "debug_v2_rpm_cos_phi_p_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope model",
-                    "undefined": "Undefined"
+                    "slope_model": "Slope model"
                 }
             },
             "debug_v2_rpm_cosphip_extended_functions": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "debug_v2_rpm_enable_curve_cos_phi_p": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "debug_v2_rpm_enable_fixed_q": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "debug_v2_rpm_enable_qp_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "debug_v2_rpm_qp_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope model",
-                    "undefined": "Undefined"
+                    "slope_model": "Slope model"
                 }
             },
             "debug_v2_rpm_qu_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope model",
-                    "undefined": "Undefined"
+                    "slope_model": "Slope model"
                 }
             },
             "debug_v2_rpm_qu_enable_qu_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "debug_v2_rpm_qu_extended_functions": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "debug_vrt_active_power_recovery_mode": {
                 "state": {
                     "disable": "Disable",
                     "gradient_control": "Gradient control",
-                    "pt-1_behaviour": "PT-1 behaviour",
-                    "undefined": "Undefined"
+                    "pt-1_behaviour": "PT-1 behaviour"
                 }
             },
             "debug_vrt_current_distribution_mode": {
                 "state": {
                     "active_power_priority_mode": "Active power priority mode",
                     "constant_current_mode": "Constant current mode",
-                    "reactive_power_priority_mode": "Reactive power priority mode",
-                    "undefined": "Undefined"
+                    "reactive_power_priority_mode": "Reactive power priority mode"
                 }
             },
             "debug_vrt_reactive_power_recovery_mode_end": {
                 "state": {
                     "disable": "Disable",
                     "gradient_control": "Gradient control",
-                    "pt-1_behaviour": "PT-1 behaviour",
-                    "undefined": "Undefined"
+                    "pt-1_behaviour": "PT-1 behaviour"
                 }
             },
             "delay_charge_maximum_charge_limit": {
@@ -643,8 +604,7 @@
                     "no_remaining_capacity": "No remaining capacity",
                     "no_remaining_time": "No remaining time",
                     "not_active_the_controller_has_no_flexibility_left_to_delay_charge_because_the_limitation_is_nearly_zero": "Not active. The controller has no flexibility left to delay charge, because the limitation is nearly zero.",
-                    "target_minute_not_calculated": "Target minute not calculated",
-                    "undefined": "Undefined"
+                    "target_minute_not_calculated": "Target minute not calculated"
                 }
             },
             "device_role": {
@@ -664,15 +624,13 @@
                     "dred_5": "Dred 5",
                     "dred_6": "Dred 6",
                     "dred_7": "Dred 7",
-                    "dred_8": "Dred 8",
-                    "undefined": "Undefined"
+                    "dred_8": "Dred 8"
                 }
             },
             "dred_offgrid_check": {
                 "state": {
                     "dred_off_grid_is_off": "Dred off grid is off",
-                    "dred_off_grid_is_on": "Dred off grid is on",
-                    "undefined": "Undefined"
+                    "dred_off_grid_is_on": "Dred off grid is on"
                 }
             },
             "eh_battery_function_active": {
@@ -680,16 +638,14 @@
                     "activated": "Activated",
                     "deactivated": "Deactivated",
                     "failure": "Failure",
-                    "locked": "Locked",
-                    "undefined": "Undefined"
+                    "locked": "Locked"
                 }
             },
             "ems_check_inverter_operation_status": {
                 "state": {
                     "checking": "Checking",
                     "fault": "Fault",
-                    "normal": "Normal",
-                    "undefined": "Undefined"
+                    "normal": "Normal"
                 }
             },
             "ems_power_mode": {
@@ -706,58 +662,50 @@
                     "import_ac": "Import AC",
                     "off-grid": "Off-grid",
                     "sell_power": "Sell power",
-                    "stopped": "Stopped",
-                    "undefined": "Undefined"
+                    "stopped": "Stopped"
                 }
             },
             "enable_curve_cos_phi_p": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "enable_fixed_power_factor_v2": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "enable_pf_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "enable_power_slope_cos_phi_p": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "enable_pu_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "enable_qu_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "energy_led": {
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "energy_session": {
@@ -787,23 +735,20 @@
             "external_ems_flag": {
                 "state": {
                     "alpha": "Alpha",
-                    "normal": "Normal",
-                    "undefined": "Undefined"
+                    "normal": "Normal"
                 }
             },
             "ezlogger_pro_comm_status": {
                 "state": {
                     "not_good": "Not good",
-                    "success": "Success",
-                    "undefined": "Undefined"
+                    "success": "Success"
                 }
             },
             "fault_led": {
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "fixed_power_factor": {
@@ -911,8 +856,7 @@
                     "goodwe_gw5k-bt": "GoodWe GW5K-BT",
                     "goodwe_gw5k-et": "GoodWe GW5K-ET",
                     "goodwe_gw8k-bt": "GoodWe GW8K-BT",
-                    "goodwe_gw8k-et": "GoodWe GW8K-ET",
-                    "undefined": "Undefined"
+                    "goodwe_gw8k-et": "GoodWe GW8K-ET"
                 }
             },
             "grid_active_power": {
@@ -924,16 +868,14 @@
             "grid_feed_in_limitation_type": {
                 "state": {
                     "dynamic_limitation": "Dynamic limitation",
-                    "no_limitation": "No limitation",
-                    "undefined": "Undefined"
+                    "no_limitation": "No limitation"
                 }
             },
             "grid_led": {
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "grid_max_active_power": {
@@ -947,15 +889,13 @@
                 "state": {
                     "off-grid": "Off-grid",
                     "off-grid_genset": "Off-grid genset",
-                    "on-grid": "On-grid",
-                    "undefined": "Undefined"
+                    "on-grid": "On-grid"
                 }
             },
             "grid_protect": {
                 "state": {
                     "disable_grid_protect": "Disable grid protect",
-                    "enable_grid_protect": "Enable grid protect",
-                    "undefined": "Undefined"
+                    "enable_grid_protect": "Enable grid protect"
                 }
             },
             "grid_sell_active_energy": {
@@ -972,30 +912,26 @@
             "load_mode_r": {
                 "state": {
                     "off_inverter_disconnects_to_load": "Off, inverter disconnects to load",
-                    "on_inverter_connects_to_load": "On, inverter connects to load",
-                    "undefined": "Undefined"
+                    "on_inverter_connects_to_load": "On, inverter connects to load"
                 }
             },
             "load_mode_s": {
                 "state": {
                     "off_inverter_disconnects_to_load": "Off, inverter disconnects to load",
-                    "on_inverter_connects_to_load": "On, inverter connects to load",
-                    "undefined": "Undefined"
+                    "on_inverter_connects_to_load": "On, inverter connects to load"
                 }
             },
             "load_mode_t": {
                 "state": {
                     "off_inverter_disconnects_to_load": "Off, inverter disconnects to load",
-                    "on_inverter_connects_to_load": "On, inverter connects to load",
-                    "undefined": "Undefined"
+                    "on_inverter_connects_to_load": "On, inverter connects to load"
                 }
             },
             "load_regulation_index": {
                 "state": {
                     "disable": "Disable",
                     "switching_mode": "Switching mode",
-                    "time_manage": "Time manage",
-                    "undefined": "Undefined"
+                    "time_manage": "Time manage"
                 }
             },
             "maximum_hardware_power": {
@@ -1004,8 +940,7 @@
             "meter_communicate_status": {
                 "state": {
                     "ng": "NG",
-                    "ok": "OK",
-                    "undefined": "Undefined"
+                    "ok": "OK"
                 }
             },
             "meter_type": {
@@ -1013,8 +948,7 @@
                     "home_kit": "Home kit",
                     "single_phase_grid_meter": "Single phase grid meter",
                     "three_phase_four_wire_grid_meter": "Three phase four wire grid meter",
-                    "three_phase_three_wire_grid_meter": "Three phase three wire grid meter",
-                    "undefined": "Undefined"
+                    "three_phase_three_wire_grid_meter": "Three phase three wire grid meter"
                 }
             },
             "minimum_hardware_power": {
@@ -1025,8 +959,7 @@
                     "cut_off_all_the_connection_to_inverter": "Cut off all the connection to inverter",
                     "fault_fault_mode_something_is_in_fault_mode": "Fault, fault mode, something is in fault mode",
                     "pv_inputs_to_inverter_first_battery_inputs_to_inverter_second_inverter_work_as_ac_source": "PV inputs to inverter(first), battery inputs to inverter(second), inverter work as AC source",
-                    "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV inputs to inverter, inverter outputs to grid",
-                    "undefined": "Undefined"
+                    "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV inputs to inverter, inverter outputs to grid"
                 }
             },
             "phases": {
@@ -1045,7 +978,6 @@
                     "no_prediction_data": "No prediction data",
                     "prediction_successful": "Prediction successful",
                     "predictor_deactivated": "Predictor deactivated",
-                    "undefined": "Undefined",
                     "unknown_error": "Unknown error"
                 }
             },
@@ -1055,7 +987,6 @@
                     "no_training_data": "No training data",
                     "predictor_deactivated": "Predictor deactivated",
                     "training_successful": "Training successful",
-                    "undefined": "Undefined",
                     "unknown_error": "Unknown error"
                 }
             },
@@ -1073,7 +1004,6 @@
                     "no_prediction_data": "No prediction data",
                     "prediction_successful": "Prediction successful",
                     "predictor_deactivated": "Predictor deactivated",
-                    "undefined": "Undefined",
                     "unknown_error": "Unknown error"
                 }
             },
@@ -1083,7 +1013,6 @@
                     "no_training_data": "No training data",
                     "predictor_deactivated": "Predictor deactivated",
                     "training_successful": "Training successful",
-                    "undefined": "Undefined",
                     "unknown_error": "Unknown error"
                 }
             },
@@ -1106,8 +1035,7 @@
                 "state": {
                     "inverter_disconnects_to_pv": "Inverter disconnects to PV",
                     "pv_does_not_output_power": "PV does not output power",
-                    "pv_output_power": "PV output power",
-                    "undefined": "Undefined"
+                    "pv_output_power": "PV output power"
                 }
             },
             "s113_st": {
@@ -1119,8 +1047,7 @@
                     "sleeping": "Sleeping",
                     "standby": "Standby",
                     "starting": "Starting",
-                    "throttled": "Throttled",
-                    "undefined": "Undefined"
+                    "throttled": "Throttled"
                 }
             },
             "safety_country": {
@@ -1199,7 +1126,6 @@
                     "taiwan": "Taiwan",
                     "thailand_mea": "Thailand MEA",
                     "thailand_pea": "Thailand PEA",
-                    "undefined": "Undefined",
                     "warehouse": "Warehouse"
                 }
             },
@@ -1279,7 +1205,6 @@
                     "taiwan": "Taiwan",
                     "thailand_mea": "Thailand MEA",
                     "thailand_pea": "Thailand PEA",
-                    "undefined": "Undefined",
                     "warehouse": "Warehouse"
                 }
             },
@@ -1288,8 +1213,7 @@
                     "backup_mode": "Backup mode",
                     "economic_mode": "Economic mode",
                     "off_grid_mode": "Off grid mode",
-                    "self_use_mode": "Self use mode",
-                    "undefined": "Undefined"
+                    "self_use_mode": "Self use mode"
                 }
             },
             "sell_to_grid_limit_minimum_charge_limit": {
@@ -1304,8 +1228,7 @@
                     "no_active_limitation": "No active limitation",
                     "not_active_the_controller_has_no_flexibility_left_to_delay_charge_because_the_limitation_is_nearly_zero": "Not active. The controller has no flexibility left to delay charge, because the limitation is nearly zero.",
                     "selltogridlimit_part_is_disabled": "SellToGridLimit part is disabled",
-                    "selltogridlimit_part_was_not_started_because_there_is_no_production_or_to_less_production": "SellToGridLimit part was not started because there is no production or to less production",
-                    "undefined": "Undefined"
+                    "selltogridlimit_part_was_not_started_because_there_is_no_production_or_to_less_production": "SellToGridLimit part was not started because there is no production or to less production"
                 }
             },
             "session_energy": {
@@ -1321,32 +1244,28 @@
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "soc_led2": {
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "soc_led3": {
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "soc_led4": {
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "solve_strategy": {
@@ -1357,15 +1276,13 @@
                     "optimize_by_keeping_all_inverters_nearly_equal": "Optimize by keeping all inverters nearly equal",
                     "optimize_by_keeping_ess_in_balance": "Optimize by keeping ESS in balance",
                     "optimize_by_keeping_target_direction_and_maximizing_in_order": "Optimize by keeping target direction and maximizing in order",
-                    "optimize_by_moving_towards_target": "Optimize by moving towards target",
-                    "undefined": "Undefined"
+                    "optimize_by_moving_towards_target": "Optimize by moving towards target"
                 }
             },
             "start_stop": {
                 "state": {
                     "start": "Start",
-                    "stop": "Stop",
-                    "undefined": "Undefined"
+                    "stop": "Stop"
                 }
             },
             "state": {
@@ -1429,7 +1346,6 @@
                     "stopbattery": "Stop battery",
                     "stopbatteryinverter": "Stop battery inverter",
                     "stopped": "Stopped",
-                    "undefined": "Undefined",
                     "withinlowertargetsocboundaries": "Within lower target SoC boundaries",
                     "withinuppertargetsocboundaries": "Within upper target SoC boundaries"
                 }
@@ -1445,7 +1361,6 @@
                     "force_all_possible_consumption_of_the_heat_pump": "Switch-on command",
                     "no_vehicle_connected_a": "No vehicle connected (A)",
                     "recommendation_to_use_more_available_power": "Switch-on recommendation",
-                    "undefined": "Undefined",
                     "vehicle_connected_and_charging_c": "Vehicle connected and charging (C)",
                     "vehicle_connected_not_charging_b": "Vehicle connected, not charging (B)"
                 }
@@ -1453,16 +1368,14 @@
             "stop_soc_protect": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "system_led": {
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "target_minute": {
@@ -1473,173 +1386,149 @@
                     "208_v": "208 V",
                     "220_v": "220 V",
                     "230_v": "230 V",
-                    "240_v": "240 V",
-                    "undefined": "Undefined"
+                    "240_v": "240 V"
                 }
             },
             "v2_apm_enable_pf_overfrequenzy_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "v2_apm_enable_pf_underfrequenzy_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "v2_apm_enable_pu_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "v2_apm_pu_output_response_mode": {
                 "state": {
                     "disable": "Disable",
                     "gradient_control": "Gradient control",
-                    "pt-1_behaviour": "PT-1 behaviour",
-                    "undefined": "Undefined"
+                    "pt-1_behaviour": "PT-1 behaviour"
                 }
             },
             "v2_cp_reconnection_gradient_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "v2_frt_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "v2_hvrt_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "v2_hvrt_zero_current_mode_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "v2_lvrt_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "v2_lvrt_zero_current_mode_enable": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "v2_rpm_cos_phi_p_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope model",
-                    "undefined": "Undefined"
+                    "slope_model": "Slope model"
                 }
             },
             "v2_rpm_cosphip_extended_functions": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "v2_rpm_enable_curve_cos_phi_p": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "v2_rpm_enable_fixed_q": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "v2_rpm_enable_qp_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "v2_rpm_qp_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope model",
-                    "undefined": "Undefined"
+                    "slope_model": "Slope model"
                 }
             },
             "v2_rpm_qu_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope model",
-                    "undefined": "Undefined"
+                    "slope_model": "Slope model"
                 }
             },
             "v2_rpm_qu_enable_qu_curve": {
                 "state": {
                     "disable_curve": "Disable curve",
-                    "enable_curve": "Enable curve",
-                    "undefined": "Undefined"
+                    "enable_curve": "Enable curve"
                 }
             },
             "v2_rpm_qu_extended_functions": {
                 "state": {
                     "disable": "Disable",
-                    "enable": "Enable",
-                    "undefined": "Undefined"
+                    "enable": "Enable"
                 }
             },
             "v2_vrt_active_power_recovery_mode": {
                 "state": {
                     "disable": "Disable",
                     "gradient_control": "Gradient control",
-                    "pt-1_behaviour": "PT-1 behaviour",
-                    "undefined": "Undefined"
+                    "pt-1_behaviour": "PT-1 behaviour"
                 }
             },
             "v2_vrt_current_distribution_mode": {
                 "state": {
                     "active_power_priority_mode": "Active power priority mode",
                     "constant_current_mode": "Constant current mode",
-                    "reactive_power_priority_mode": "Reactive power priority mode",
-                    "undefined": "Undefined"
+                    "reactive_power_priority_mode": "Reactive power priority mode"
                 }
             },
             "v2_vrt_reactive_power_recovery_mode_end": {
                 "state": {
                     "disable": "Disable",
                     "gradient_control": "Gradient control",
-                    "pt-1_behaviour": "PT-1 behaviour",
-                    "undefined": "Undefined"
+                    "pt-1_behaviour": "PT-1 behaviour"
                 }
             },
             "wave_form_detection": {
                 "state": {
                     "off-grid_operation_is_prioritized_with_high_precision": "Off-grid operation is prioritized with high precision",
                     "off-grid_operation_is_prioritized_with_low_precision": "Off-grid operation is prioritized with low precision",
-                    "undefined": "Undefined",
                     "vde_4110_ride_through_operation_is_prioritized": "VDE 4110 ride through operation is prioritized"
                 }
             },
@@ -1647,22 +1536,19 @@
                 "state": {
                     "led_flash": "LED flash",
                     "led_off": "LED off",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "wifi_or_lan_switch": {
                 "state": {
                     "led_flash": "LED flash",
-                    "led_on": "LED on",
-                    "undefined": "Undefined"
+                    "led_on": "LED on"
                 }
             },
             "wmeter_connect_check_flag": {
                 "state": {
                     "checking": "Checking",
                     "stop_checking": "Stop checking",
-                    "undefined": "Undefined",
                     "wait_for_check": "Wait for check"
                 }
             },
@@ -1673,8 +1559,7 @@
                     "inverter_upgrade": "Inverter upgrade",
                     "power_on_self-check_of_inverter": "Power on self-check of inverter",
                     "pv_inputs_to_inverter_first_battery_inputs_to_inverter_second_inverter_work_as_ac_source": "PV inputs to inverter(first), battery inputs to inverter(second), inverter work as AC source",
-                    "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV inputs to inverter, inverter outputs to grid",
-                    "undefined": "Undefined"
+                    "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV inputs to inverter, inverter outputs to grid"
                 }
             },
             "work_week1": {
@@ -1688,8 +1573,7 @@
                     "eco_mode_disable": "Eco mode disable",
                     "eco_mode_enable": "Eco mode enable",
                     "peak_shaving_function_disable": "Peak shaving function disable",
-                    "peak_shaving_function_enable": "Peak shaving function enable",
-                    "undefined": "Undefined"
+                    "peak_shaving_function_enable": "Peak shaving function enable"
                 }
             },
             "work_week2": {
@@ -1703,8 +1587,7 @@
                     "eco_mode_disable": "Eco mode disable",
                     "eco_mode_enable": "Eco mode enable",
                     "peak_shaving_function_disable": "Peak shaving function disable",
-                    "peak_shaving_function_enable": "Peak shaving function enable",
-                    "undefined": "Undefined"
+                    "peak_shaving_function_enable": "Peak shaving function enable"
                 }
             },
             "work_week3": {
@@ -1718,8 +1601,7 @@
                     "eco_mode_disable": "Eco mode disable",
                     "eco_mode_enable": "Eco mode enable",
                     "peak_shaving_function_disable": "Peak shaving function disable",
-                    "peak_shaving_function_enable": "Peak shaving function enable",
-                    "undefined": "Undefined"
+                    "peak_shaving_function_enable": "Peak shaving function enable"
                 }
             },
             "work_week4": {
@@ -1733,8 +1615,7 @@
                     "eco_mode_disable": "Eco mode disable",
                     "eco_mode_enable": "Eco mode enable",
                     "peak_shaving_function_disable": "Peak shaving function disable",
-                    "peak_shaving_function_enable": "Peak shaving function enable",
-                    "undefined": "Undefined"
+                    "peak_shaving_function_enable": "Peak shaving function enable"
                 }
             },
             "zvrt_config": {
@@ -1742,8 +1623,7 @@
                     "both_enable": "Both enable",
                     "disable": "Disable",
                     "only_hvrt_enable": "Only HVRT enable",
-                    "only_lvrt_enable": "Only LVRT enable",
-                    "undefined": "Undefined"
+                    "only_lvrt_enable": "Only LVRT enable"
                 }
             }
         },
