@@ -1,5 +1,6 @@
 """Tests for the setup, unload, migration and devices of the OpenEMS integration."""
 
+from datetime import timedelta
 from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
@@ -9,6 +10,7 @@ from openems_client.exceptions import (
     OpenEMSConnectionError,
     OpenEMSError,
 )
+from freezegun.api import FrozenDateTimeFactory
 import pytest
 from syrupy.assertion import SnapshotAssertion
 
@@ -19,13 +21,17 @@ from custom_components.openems.const import (
     CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING,
     DOMAIN,
 )
-from homeassistant.config_entries import SOURCE_REAUTH, ConfigEntryState
+from homeassistant.config_entries import (
+    RELOAD_AFTER_UPDATE_DELAY,
+    SOURCE_REAUTH,
+    ConfigEntryState,
+)
 from homeassistant.const import CONF_HOST, CONF_TYPE, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 from homeassistant.setup import async_setup_component
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.typing import WebSocketGenerator
 
 from .conftest import (
@@ -267,6 +273,63 @@ async def test_component_devices_keep_the_choice_of_the_user(
 
     assert mock_openems_client.create_backend.call_count == 2
     assert entity_registry.async_get(ESS_SOC)
+
+
+async def test_disabling_component_device_with_entities(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    entity_registry: er.EntityRegistry,
+    freezer: FrozenDateTimeFactory,
+    init_integration: MockConfigEntry,
+    mock_openems_client: MagicMock,
+) -> None:
+    """Core handles devices with entities, the entry is reloaded only once by core."""
+    ess = device_registry.async_get_device_by_identifier(
+        (DOMAIN, f"{HOSTNAME} ess0"), init_integration.entry_id
+    )
+
+    device_registry.async_update_device(ess.id, disabled_by=dr.DeviceEntryDisabler.USER)
+    await hass.async_block_till_done()
+
+    assert entity_registry.async_get(ESS_SOC).disabled
+    assert hass.states.get(ESS_SOC) is None
+    assert mock_openems_client.create_backend.call_count == 1
+
+    device_registry.async_update_device(ess.id, disabled_by=None)
+    await hass.async_block_till_done()
+
+    assert mock_openems_client.create_backend.call_count == 1
+    # core reloads the entry after re-enabling the entities of the device
+    freezer.tick(timedelta(seconds=RELOAD_AFTER_UPDATE_DELAY + 1))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+
+    assert mock_openems_client.create_backend.call_count == 2
+    assert hass.states.get(ESS_SOC)
+
+
+@pytest.mark.usefixtures("mock_openems_client")
+async def test_stale_component_devices_are_removed(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Devices of components which are not part of the edge anymore are removed."""
+    mock_config_entry.add_to_hass(hass)
+    for name in ("ess0", "meter1"):
+        device_registry.async_get_or_create(
+            config_entry_id=mock_config_entry.entry_id,
+            identifiers={(DOMAIN, f"{HOSTNAME} {name}")},
+        )
+
+    await setup_integration(hass, mock_config_entry)
+
+    assert device_registry.async_get_device_by_identifier(
+        (DOMAIN, f"{HOSTNAME} ess0"), mock_config_entry.entry_id
+    )
+    assert not device_registry.async_get_device_by_identifier(
+        (DOMAIN, f"{HOSTNAME} meter1"), mock_config_entry.entry_id
+    )
 
 
 @pytest.mark.usefixtures("init_integration")

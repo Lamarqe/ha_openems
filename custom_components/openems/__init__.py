@@ -166,6 +166,14 @@ async def async_setup_entry(
             enabled_components.append(component)
         component_device_ids.append(component_device_entry.id)
 
+    # devices of components which are not part of the edge configuration anymore
+    current_device_ids = {edge_device_entry.id, *component_device_ids}
+    for device_entry in dr.async_entries_for_config_entry(
+        device_registry, config_entry.entry_id
+    ):
+        if device_entry.id not in current_device_ids:
+            device_registry.async_remove_device(device_entry.id)
+
     config_entry.runtime_data = RuntimeData(
         backend=backend,
         edge_device=DeviceRuntimeData(info=edge_device_info, entry=edge_device_entry),
@@ -174,12 +182,23 @@ async def async_setup_entry(
 
     await hass.config_entries.async_forward_entry_setups(config_entry, _PLATFORMS)
 
-    # enabling or disabling a component device creates or removes its entities
+    entity_registry = er.async_get(hass)
+
+    # Core removes the entities of a disabled device, and reloads the entry when it
+    # enables them again. Devices disabled during the setup have no entities yet.
     @callback
     def _handle_component_device_update(
         event: Event[dr.EventDeviceRegistryUpdatedData],
     ) -> None:
-        if event.data["action"] == "update" and "disabled_by" in event.data["changes"]:
+        if (
+            event.data["action"] == "update"
+            and "disabled_by" in event.data["changes"]
+            and (device_entry := device_registry.async_get(event.data["device_id"]))
+            and not device_entry.disabled
+            and not er.async_entries_for_device(
+                entity_registry, device_entry.id, include_disabled_entities=True
+            )
+        ):
             hass.config_entries.async_schedule_reload(config_entry.entry_id)
 
     config_entry.async_on_unload(
