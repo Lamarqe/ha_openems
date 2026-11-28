@@ -224,8 +224,7 @@
         "state": {
           "single_phase": "Einphasig",
           "three_phase_four_wire_system": "Dreiphasen-Vierleitersystem",
-          "three_phase_three_wire_system": "Dreiphasen-Dreileitersystem",
-          "undefined": "Nicht definiert"
+          "three_phase_three_wire_system": "Dreiphasen-Dreileitersystem"
         }
       },
       "active_power": {
@@ -252,16 +251,14 @@
       "arc_self_check_status": {
         "state": {
           "activated": "Aktiviert",
-          "failure": "Fehlgeschlagen",
-          "undefined": "Nicht definiert"
+          "failure": "Fehlgeschlagen"
         }
       },
       "backup_led": {
         "state": {
           "led_flash": "LED blinkt",
           "led_off": "LED Aus",
-          "led_on": "LED An",
-          "undefined": "Nicht definiert"
+          "led_on": "LED An"
         }
       },
       "balancing_error_debug": {
@@ -281,8 +278,7 @@
           "charging": "Laden",
           "discharging": "Entladen",
           "no_battery_inverter_disconnects_to_battery": "KEINE Batterie, Wechselrichter trennt Verbindung zur Batterie",
-          "standby_no_discharging_and_no_charging": "Standby, kein Entladen und kein Laden",
-          "undefined": "Nicht definiert"
+          "standby_no_discharging_and_no_charging": "Standby, kein Entladen und kein Laden"
         }
       },
       "battery2_protocol": {
@@ -291,7 +287,6 @@
           "byd_box_premium_hvs": "Byd Box Premium HVS",
           "ems_battery": "EMS Batterie",
           "resu_hv_type-r": "Resu HV Typ-R",
-          "undefined": "Nicht definiert",
           "byd_box_premium_hvm_hvl": "Byd Box Premium HVM / HVL",
           "for_oloid_is_lbs_for_dyness_is_tower_for_soluna_is_hv_battery": "Für Oloid ist es LBS, für DYNESS ist es Tower, für SOLUNA ist es HV-Batterie",
           "powercube_h1_force_h1_force_h2": "Powercube H1 / Force H1 / Force H2",
@@ -308,8 +303,7 @@
         "state": {
           "led_flash": "LED blinkt",
           "led_off": "LED Aus",
-          "led_on": "LED An",
-          "undefined": "Nicht definiert"
+          "led_on": "LED An"
         }
       },
       "battery_mode": {
@@ -317,8 +311,7 @@
           "charging": "Laden",
           "discharging": "Entladen",
           "no_battery_inverter_disconnects_to_battery": "KEINE Batterie, Wechselrichter trennt Verbindung zur Batterie",
-          "standby_no_discharging_and_no_charging": "Standby, kein Entladen und kein Laden",
-          "undefined": "Nicht definiert"
+          "standby_no_discharging_and_no_charging": "Standby, kein Entladen und kein Laden"
         }
       },
       "battery_protocol": {
@@ -327,7 +320,6 @@
           "byd_box_premium_hvs": "Byd Box Premium HVS",
           "ems_battery": "EMS Batterie",
           "resu_hv_type-r": "Resu HV Typ-R",
-          "undefined": "Nicht definiert",
           "byd_box_premium_hvm_hvl": "Byd Box Premium HVM / HVL",
           "for_oloid_is_lbs_for_dyness_is_tower_for_soluna_is_hv_battery": "Für Oloid ist es LBS, für DYNESS ist es Tower, für SOLUNA ist es HV-Batterie",
           "powercube_h1_force_h1_force_h2": "Powercube H1 / Force H1 / Force H2",
@@ -340,7 +332,6 @@
           "byd_box_premium_hvs": "Byd Box Premium HVS",
           "ems_battery": "EMS Batterie",
           "resu_hv_type-r": "Resu HV Typ-R",
-          "undefined": "Nicht definiert",
           "byd_box_premium_hvm_hvl": "Byd Box Premium HVM / HVL",
           "for_oloid_is_lbs_for_dyness_is_tower_for_soluna_is_hv_battery": "Für Oloid ist es LBS, für DYNESS ist es Tower, für SOLUNA ist es HV-Batterie",
           "powercube_h1_force_h1_force_h2": "Powercube H1 / Force H1 / Force H2",
@@ -351,7 +342,6 @@
         "state": {
           "block_mode": "BLOCK_MODUS",
           "force_mode": "ZWANGLADUNG_MODUS",
-          "undefined": "NICHT_DEFINIERT",
           "wait_for_force_mode": "WARTE_AUF_ZWANGLADUNG_MODUS"
         }
       },
@@ -359,7 +349,6 @@
         "state": {
           "block_mode": "BLOCK_MODUS",
           "force_mode": "ZWANGSENTLADUNG_MODUS",
-          "undefined": "NICHT_DEFINIERT",
           "wait_for_force_mode": "WARTE_AUF_ZWANGSENTLADUNG_MODUS"
         }
       },
@@ -381,7 +370,6 @@
           "decreasing": "Verringert sich (fallend)",
           "increasing": "Erhöht sich (steigend)",
           "not_charging": "Lädt nicht",
-          "undefined": "Nicht definiert",
           "waiting_for_available_power": "Warte auf verfügbare Leistung"
         }
       },
@@ -389,16 +377,14 @@
         "state": {
           "ac": "AC (Wechselstrom)",
           "ccs": "CCS (Gleichstrom-Schnellladen)",
-          "chademo": "CHAdeMO",
-          "undefined": "Nicht definiert"
+          "chademo": "CHAdeMO"
         }
       },
       "com_led_state": {
         "state": {
           "led_flash": "LED blinkt",
           "led_off": "LED Aus",
-          "led_on": "LED An",
-          "undefined": "Nicht definiert"
+          "led_on": "LED An"
         }
       },
       "com_mode": {
@@ -406,7 +392,6 @@
           "gprs": "GPRS",
           "lan_e20": "LAN E20",
           "lan_mode_of_wifi_lan_module": "LAN-Modus des WiFi+LAN-Moduls",
-          "undefined": "Nicht definiert",
           "wifi": "WiFi",
           "wifi_mode_of_wifi_lan_module": "WiFi-Modus des WiFi+LAN-Moduls"
         }
@@ -426,16 +411,14 @@
           "pv_2_over_current_hw": "Hardware-Überstrom PV 2",
           "r_inverter_over_current_hw": "Hardware-Überstrom Wechselrichter Phase R",
           "s_inverter_over_current_hw": "Hardware-Überstrom Wechselrichter Phase S",
-          "t_inverter_over_current_hw": "Hardware-Überstrom Wechselrichter Phase T",
-          "undefined": "Nicht definiert"
+          "t_inverter_over_current_hw": "Hardware-Überstrom Wechselrichter Phase T"
         }
       },
       "currency": {
         "state": {
           "chf": "CHF",
           "eur": "EUR",
-          "sek": "SEK",
-          "undefined": "NICHT_DEFINIERT"
+          "sek": "SEK"
         }
       },
       "dc_charge_energy": {
@@ -461,159 +444,137 @@
           "import_ac": "AC importieren",
           "off-grid": "Inselbetrieb (Off-Grid)",
           "sell_power": "Strom verkaufen",
-          "stopped": "Gestoppt",
-          "undefined": "Nicht definiert"
+          "stopped": "Gestoppt"
         }
       },
       "debug_v2_apm_enable_pf_overfrequenzy_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "debug_v2_apm_enable_pf_underfrequenzy_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "debug_v2_apm_enable_pu_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "debug_v2_apm_pu_output_response_mode": {
         "state": {
           "disable": "Deaktivieren",
           "gradient_control": "Gradientenregelung",
-          "pt-1_behaviour": "PT-1-Verhalten",
-          "undefined": "Nicht definiert"
+          "pt-1_behaviour": "PT-1-Verhalten"
         }
       },
       "debug_v2_cp_reconnection_gradient_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "debug_v2_hvrt_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "debug_v2_hvrt_zero_current_mode_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "debug_v2_lvrt_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "debug_v2_lvrt_zero_current_mode_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "debug_v2_rpm_cos_phi_p_curve_mode": {
         "state": {
           "basic": "Basis",
-          "slope_model": "Steigungs-Modell",
-          "undefined": "Nicht definiert"
+          "slope_model": "Steigungs-Modell"
         }
       },
       "debug_v2_rpm_cosphip_extended_functions": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "debug_v2_rpm_enable_curve_cos_phi_p": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "debug_v2_rpm_enable_fixed_q": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "debug_v2_rpm_enable_qp_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "debug_v2_rpm_qp_curve_mode": {
         "state": {
           "basic": "Basis",
-          "slope_model": "Steigungs-Modell",
-          "undefined": "Nicht definiert"
+          "slope_model": "Steigungs-Modell"
         }
       },
       "debug_v2_rpm_qu_curve_mode": {
         "state": {
           "basic": "Basis",
-          "slope_model": "Steigungs-Modell",
-          "undefined": "Nicht definiert"
+          "slope_model": "Steigungs-Modell"
         }
       },
       "debug_v2_rpm_qu_enable_qu_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "debug_v2_rpm_qu_extended_functions": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "debug_vrt_active_power_recovery_mode": {
         "state": {
           "disable": "Deaktivieren",
           "gradient_control": "Gradientenregelung",
-          "pt-1_behaviour": "PT-1-Verhalten",
-          "undefined": "Nicht definiert"
+          "pt-1_behaviour": "PT-1-Verhalten"
         }
       },
       "debug_vrt_current_distribution_mode": {
         "state": {
           "active_power_priority_mode": "Wirkleistungs-Prioritätsmodus",
           "constant_current_mode": "Konstantstrom-Modus",
-          "reactive_power_priority_mode": "Blindleistungs-Prioritätsmodus",
-          "undefined": "Nicht definiert"
+          "reactive_power_priority_mode": "Blindleistungs-Prioritätsmodus"
         }
       },
       "debug_vrt_reactive_power_recovery_mode_end": {
         "state": {
           "disable": "Deaktivieren",
           "gradient_control": "Gradientenregelung",
-          "pt-1_behaviour": "PT-1-Verhalten",
-          "undefined": "Nicht definiert"
+          "pt-1_behaviour": "PT-1-Verhalten"
         }
       },
       "delay_charge_maximum_charge_limit": {
@@ -631,7 +592,6 @@
           "no_remaining_capacity": "Keine Kapazität verbleibend",
           "no_remaining_time": "Keine Zeit verbleibend",
           "target_minute_not_calculated": "Zielzeitpunkt nicht berechnet",
-          "undefined": "Nicht definiert",
           "not_active_the_controller_has_no_flexibility_left_to_delay_charge_because_the_limitation_is_nearly_zero": "Nicht aktiv. Der Regler hat keine Flexibilität mehr für verzögertes Laden, da die Begrenzung nahezu Null ist."
         }
       },
@@ -649,7 +609,6 @@
           "dred_6": "DRED 6",
           "dred_7": "DRED 7",
           "dred_8": "DRED 8",
-          "undefined": "Nicht definiert",
           "dred_1_or_0_pv": "DRED 1 oder 0% PV-Leistung",
           "dred_2_or_30_pv": "DRED 2 oder 30% PV-Leistung",
           "dred_3_or_60_pv": "DRED 3 oder 60% PV-Leistung",
@@ -659,8 +618,7 @@
       "dred_offgrid_check": {
         "state": {
           "dred_off_grid_is_off": "DRED Inselbetrieb ist aus",
-          "dred_off_grid_is_on": "DRED Inselbetrieb ist an",
-          "undefined": "Nicht definiert"
+          "dred_off_grid_is_on": "DRED Inselbetrieb ist an"
         }
       },
       "eh_battery_function_active": {
@@ -668,16 +626,14 @@
           "activated": "Aktiviert",
           "deactivated": "Deaktiviert",
           "failure": "Fehlgeschlagen",
-          "locked": "Gesperrt",
-          "undefined": "Nicht definiert"
+          "locked": "Gesperrt"
         }
       },
       "ems_check_inverter_operation_status": {
         "state": {
           "checking": "Prüfung läuft",
           "fault": "Fehler",
-          "normal": "Normal",
-          "undefined": "Nicht definiert"
+          "normal": "Normal"
         }
       },
       "ems_power_mode": {
@@ -694,58 +650,50 @@
           "import_ac": "AC importieren",
           "off-grid": "Inselbetrieb (Off-Grid)",
           "sell_power": "Strom verkaufen",
-          "stopped": "Gestoppt",
-          "undefined": "Nicht definiert"
+          "stopped": "Gestoppt"
         }
       },
       "enable_curve_cos_phi_p": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "enable_fixed_power_factor_v2": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "enable_pf_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "enable_power_slope_cos_phi_p": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "enable_pu_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "enable_qu_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "energy_led": {
         "state": {
           "led_flash": "Energie-LED blinkt",
           "led_off": "Energie-LED Aus",
-          "led_on": "Energie-LED An",
-          "undefined": "Nicht definiert"
+          "led_on": "Energie-LED An"
         }
       },
       "energy_session": {
@@ -775,13 +723,11 @@
       "external_ems_flag": {
         "state": {
           "alpha": "Alpha",
-          "normal": "Normal",
-          "undefined": "Nicht definiert"
+          "normal": "Normal"
         }
       },
       "ezlogger_pro_comm_status": {
         "state": {
-          "undefined": "Nicht definiert",
           "success": "Erfolgreich",
           "not_good": "Nicht gut"
         }
@@ -790,8 +736,7 @@
         "state": {
           "led_flash": "Fehler-LED blinkt",
           "led_off": "Fehler-LED Aus",
-          "led_on": "Fehler-LED An",
-          "undefined": "Nicht definiert"
+          "led_on": "Fehler-LED An"
         }
       },
       "fixed_power_factor": {
@@ -899,8 +844,7 @@
           "goodwe_gw5k-bt": "GoodWe GW5K-BT",
           "goodwe_gw5k-et": "GoodWe GW5K-ET",
           "goodwe_gw8k-bt": "GoodWe GW8K-BT",
-          "goodwe_gw8k-et": "GoodWe GW8K-ET",
-          "undefined": "Nicht definiert"
+          "goodwe_gw8k-et": "GoodWe GW8K-ET"
         }
       },
       "grid_active_power": {
@@ -912,16 +856,14 @@
       "grid_feed_in_limitation_type": {
         "state": {
           "dynamic_limitation": "Dynamische Begrenzung",
-          "no_limitation": "Keine Begrenzung",
-          "undefined": "NICHT_DEFINIERT"
+          "no_limitation": "Keine Begrenzung"
         }
       },
       "grid_led": {
         "state": {
           "led_flash": "Netz-LED blinkt",
           "led_off": "Netz-LED Aus",
-          "led_on": "Netz-LED An",
-          "undefined": "Nicht definiert"
+          "led_on": "Netz-LED An"
         }
       },
       "grid_max_active_power": {
@@ -935,15 +877,13 @@
         "state": {
           "off-grid": "Inselbetrieb (Off-Grid)",
           "off-grid_genset": "Inselbetrieb mit Generator (Genset)",
-          "on-grid": "Netzparallelbetrieb (On-Grid)",
-          "undefined": "Nicht definiert"
+          "on-grid": "Netzparallelbetrieb (On-Grid)"
         }
       },
       "grid_protect": {
         "state": {
           "disable_grid_protect": "Netzschutz deaktivieren",
-          "enable_grid_protect": "Netzschutz aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_grid_protect": "Netzschutz aktivieren"
         }
       },
       "grid_sell_active_energy": {
@@ -960,21 +900,18 @@
       "load_mode_r": {
         "state": {
           "on_inverter_connects_to_load": "AN, Wechselrichter mit Last verbunden",
-          "undefined": "Nicht definiert",
           "off_inverter_disconnects_to_load": "AUS, Wechselrichter von Last getrennt"
         }
       },
       "load_mode_s": {
         "state": {
           "on_inverter_connects_to_load": "AN, Wechselrichter mit Last verbunden",
-          "undefined": "Nicht definiert",
           "off_inverter_disconnects_to_load": "AUS, Wechselrichter von Last getrennt"
         }
       },
       "load_mode_t": {
         "state": {
           "on_inverter_connects_to_load": "AN, Wechselrichter mit Last verbunden",
-          "undefined": "Nicht definiert",
           "off_inverter_disconnects_to_load": "AUS, Wechselrichter von Last getrennt"
         }
       },
@@ -982,7 +919,6 @@
         "state": {
           "switching_mode": "Umschaltmodus",
           "time_manage": "Zeitsteuerung",
-          "undefined": "Nicht definiert",
           "disable": "Deaktivieren"
         }
       },
@@ -992,8 +928,7 @@
       "meter_communicate_status": {
         "state": {
           "ng": "Nicht gut (Fehler)",
-          "ok": "In Ordnung (OK)",
-          "undefined": "Nicht definiert"
+          "ok": "In Ordnung (OK)"
         }
       },
       "meter_type": {
@@ -1001,8 +936,7 @@
           "home_kit": "Home Kit",
           "single_phase_grid_meter": "Einphasiger Netzzähler",
           "three_phase_four_wire_grid_meter": "Dreiphasen-Vierleiter-Netzzähler",
-          "three_phase_three_wire_grid_meter": "Dreiphasen-Dreileiter-Netzzähler",
-          "undefined": "Nicht definiert"
+          "three_phase_three_wire_grid_meter": "Dreiphasen-Dreileiter-Netzzähler"
         }
       },
       "minimum_hardware_power": {
@@ -1013,7 +947,6 @@
           "cut_off_all_the_connection_to_inverter": "Alle Verbindungen zum Wechselrichter trennen",
           "fault_fault_mode_something_is_in_fault_mode": "Fehler, Fehlermodus aktiv",
           "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV speist Wechselrichter, Wechselrichter speist Netz",
-          "undefined": "Nicht definiert",
           "pv_inputs_to_inverter_first_battery_inputs_to_inverter_second_inverter_work_as_ac_source": "PV speist WR (Priorität 1), Batterie speist WR (Priorität 2), WR arbeitet als AC-Quelle"
         }
       },
@@ -1033,7 +966,6 @@
           "no_prediction_data": "Keine Prognosedaten vorhanden",
           "prediction_successful": "Prognose erfolgreich",
           "predictor_deactivated": "Prognoserechner deaktiviert",
-          "undefined": "Nicht definiert",
           "unknown_error": "Unbekannter Fehler"
         }
       },
@@ -1043,7 +975,6 @@
           "no_training_data": "Keine Trainingsdaten vorhanden",
           "predictor_deactivated": "Prognoserechner deaktiviert",
           "training_successful": "Training erfolgreich",
-          "undefined": "Nicht definiert",
           "unknown_error": "Unbekannter Fehler"
         }
       },
@@ -1061,7 +992,6 @@
           "no_prediction_data": "Keine Prognosedaten vorhanden",
           "prediction_successful": "Prognose erfolgreich",
           "predictor_deactivated": "Prognoserechner deaktiviert",
-          "undefined": "Nicht definiert",
           "unknown_error": "Unbekannter Fehler"
         }
       },
@@ -1071,7 +1001,6 @@
           "no_training_data": "Keine Trainingsdaten vorhanden",
           "predictor_deactivated": "Prognoserechner deaktiviert",
           "training_successful": "Training erfolgreich",
-          "undefined": "Nicht definiert",
           "unknown_error": "Unbekannter Fehler"
         }
       },
@@ -1094,8 +1023,7 @@
         "state": {
           "inverter_disconnects_to_pv": "Wechselrichter trennt Verbindung zur PV",
           "pv_does_not_output_power": "PV erzeugt keine Leistung",
-          "pv_output_power": "PV erzeugt Leistung",
-          "undefined": "Nicht definiert"
+          "pv_output_power": "PV erzeugt Leistung"
         }
       },
       "s113_st": {
@@ -1107,8 +1035,7 @@
           "sleeping": "STANDBY_SCHLAFMODUS",
           "standby": "STANDBY",
           "starting": "STARTET",
-          "throttled": "ABGEREGELT (GEDROSSELT)",
-          "undefined": "Nicht definiert"
+          "throttled": "ABGEREGELT (GEDROSSELT)"
         }
       },
       "safety_country": {
@@ -1186,7 +1113,6 @@
           "taiwan": "Taiwan",
           "thailand_mea": "Thailand MEA",
           "thailand_pea": "Thailand PEA",
-          "undefined": "Nicht definiert",
           "warehouse": "Lagerhaus / Werkseinstellung",
           "g83_or_g59_according_to_model": "G83 oder G59, je nach Modell"
         }
@@ -1266,7 +1192,6 @@
           "taiwan": "Taiwan",
           "thailand_mea": "Thailand MEA",
           "thailand_pea": "Thailand PEA",
-          "undefined": "Nicht definiert",
           "warehouse": "Lagerhaus / Werkseinstellung",
           "g83_or_g59_according_to_model": "G83 oder G59, je nach Modell"
         }
@@ -1276,8 +1201,7 @@
           "backup_mode": "Backup-Modus (Ersatzstrom)",
           "economic_mode": "Wirtschaftlicher Modus (Öko)",
           "off_grid_mode": "Inselbetrieb (Off-Grid)",
-          "self_use_mode": "Eigenverbrauchsmodus",
-          "undefined": "Nicht definiert"
+          "self_use_mode": "Eigenverbrauchsmodus"
         }
       },
       "sell_to_grid_limit_minimum_charge_limit": {
@@ -1290,7 +1214,6 @@
           "no_active_limitation": "Keine Begrenzung aktiv",
           "selltogridlimit_part_is_disabled": "Einspeisebegrenzung deaktiviert",
           "selltogridlimit_part_was_not_started_because_there_is_no_production_or_to_less_production": "Einspeisebegrenzung wegen zu geringer oder fehlender Erzeugung nicht gestartet",
-          "undefined": "Nicht definiert",
           "active_limitation_fix_limit": "Aktive Begrenzung - Feste Grenze",
           "active_limitation_minimum_charge_power": "Aktive Begrenzung - Minimale Ladeleistung",
           "not_active_the_controller_has_no_flexibility_left_to_delay_charge_because_the_limitation_is_nearly_zero": "Nicht aktiv. Der Regler hat keine Flexibilität mehr für verzögertes Laden, da die Begrenzung nahezu Null ist."
@@ -1309,32 +1232,28 @@
         "state": {
           "led_flash": "SOC-LED 1 blinkt",
           "led_off": "SOC-LED 1 Aus",
-          "led_on": "SOC-LED 1 An",
-          "undefined": "Nicht definiert"
+          "led_on": "SOC-LED 1 An"
         }
       },
       "soc_led2": {
         "state": {
           "led_flash": "SOC-LED 2 blinkt",
           "led_off": "SOC-LED 2 Aus",
-          "led_on": "SOC-LED 2 An",
-          "undefined": "Nicht definiert"
+          "led_on": "SOC-LED 2 An"
         }
       },
       "soc_led3": {
         "state": {
           "led_flash": "SOC-LED 3 blinkt",
           "led_off": "SOC-LED 3 Aus",
-          "led_on": "SOC-LED 3 An",
-          "undefined": "Nicht definiert"
+          "led_on": "SOC-LED 3 An"
         }
       },
       "soc_led4": {
         "state": {
           "led_flash": "SOC-LED 4 blinkt",
           "led_off": "SOC-LED 4 Aus",
-          "led_on": "SOC-LED 4 An",
-          "undefined": "Nicht definiert"
+          "led_on": "SOC-LED 4 An"
         }
       },
       "solve_strategy": {
@@ -1345,15 +1264,13 @@
           "optimize_by_keeping_all_inverters_nearly_equal": "Optimierung durch annähernde Gleichbehandlung aller Wechselrichter",
           "optimize_by_keeping_ess_in_balance": "Optimierung durch Balancieren des ESS (Speichersystems)",
           "optimize_by_keeping_target_direction_and_maximizing_in_order": "Optimierung durch Beibehaltung der Zielrichtung und Maximierung nach Reihenfolge",
-          "optimize_by_moving_towards_target": "Optimierung durch Annäherung an das Ziel",
-          "undefined": "Nicht definiert"
+          "optimize_by_moving_towards_target": "Optimierung durch Annäherung an das Ziel"
         }
       },
       "start_stop": {
         "state": {
           "start": "Start",
-          "stop": "Stopp",
-          "undefined": "Nicht definiert"
+          "stop": "Stopp"
         }
       },
       "state": {
@@ -1379,7 +1296,6 @@
           "not_ready": "Nicht bereit",
           "phase_switch_to_single_phase": "Wechsel auf 1-phasig",
           "phase_switch_to_three_phase": "Wechsel auf 3-phasig",
-          "undefined": "Nicht definiert",
           "error": "Fehler",
           "firmware_update": "FIRMWARE_UPDATE",
           "go_running": "STARTEN",
@@ -1432,7 +1348,6 @@
           "ready_for_charging": "Bereit zum Laden",
           "starting": "Starte...",
           "the_charging_limit_reached": "Ladelimit erreicht",
-          "undefined": "Nicht definiert",
           "charging_with_ventilation_required_d": "Laden mit Belüftung erforderlich (D)",
           "error_communication_problem_e": "Fehler – Kommunikationsproblem (E)",
           "error_serious_fault_f": "Fehler – schwere Störung (F)",
@@ -1448,16 +1363,14 @@
       "stop_soc_protect": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "system_led": {
         "state": {
           "led_flash": "System-LED blinkt",
           "led_off": "System-LED Aus",
-          "led_on": "System-LED An",
-          "undefined": "Nicht definiert"
+          "led_on": "System-LED An"
         }
       },
       "target_minute": {
@@ -1468,173 +1381,149 @@
           "208_v": "208 V",
           "230_v": "230 V",
           "240_v": "240 V",
-          "undefined": "Nicht definiert",
           "220_v": "220 V"
         }
       },
       "v2_apm_enable_pf_overfrequenzy_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "v2_apm_enable_pf_underfrequenzy_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "v2_apm_enable_pu_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "v2_apm_pu_output_response_mode": {
         "state": {
           "disable": "Deaktivieren",
           "gradient_control": "Gradientenregelung",
-          "pt-1_behaviour": "PT-1-Verhalten",
-          "undefined": "Nicht definiert"
+          "pt-1_behaviour": "PT-1-Verhalten"
         }
       },
       "v2_cp_reconnection_gradient_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "v2_frt_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "v2_hvrt_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "v2_hvrt_zero_current_mode_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "v2_lvrt_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "v2_lvrt_zero_current_mode_enable": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "v2_rpm_cos_phi_p_curve_mode": {
         "state": {
           "basic": "Basis",
-          "slope_model": "Steigungs-Modell",
-          "undefined": "Nicht definiert"
+          "slope_model": "Steigungs-Modell"
         }
       },
       "v2_rpm_cosphip_extended_functions": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "v2_rpm_enable_curve_cos_phi_p": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "v2_rpm_enable_fixed_q": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "v2_rpm_enable_qp_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "v2_rpm_qp_curve_mode": {
         "state": {
           "basic": "Basis",
-          "slope_model": "Steigungs-Modell",
-          "undefined": "Nicht definiert"
+          "slope_model": "Steigungs-Modell"
         }
       },
       "v2_rpm_qu_curve_mode": {
         "state": {
           "basic": "Basis",
-          "slope_model": "Steigungs-Modell",
-          "undefined": "Nicht definiert"
+          "slope_model": "Steigungs-Modell"
         }
       },
       "v2_rpm_qu_enable_qu_curve": {
         "state": {
           "disable_curve": "Kennlinie deaktivieren",
-          "enable_curve": "Kennlinie aktivieren",
-          "undefined": "Nicht definiert"
+          "enable_curve": "Kennlinie aktivieren"
         }
       },
       "v2_rpm_qu_extended_functions": {
         "state": {
           "disable": "Deaktivieren",
-          "enable": "Aktivieren",
-          "undefined": "Nicht definiert"
+          "enable": "Aktivieren"
         }
       },
       "v2_vrt_active_power_recovery_mode": {
         "state": {
           "disable": "Deaktivieren",
           "gradient_control": "Gradientenregelung",
-          "pt-1_behaviour": "PT-1-Verhalten",
-          "undefined": "Nicht definiert"
+          "pt-1_behaviour": "PT-1-Verhalten"
         }
       },
       "v2_vrt_current_distribution_mode": {
         "state": {
           "active_power_priority_mode": "Wirkleistungs-Prioritätsmodus",
           "constant_current_mode": "Konstantstrom-Modus",
-          "reactive_power_priority_mode": "Blindleistungs-Prioritätsmodus",
-          "undefined": "Nicht definiert"
+          "reactive_power_priority_mode": "Blindleistungs-Prioritätsmodus"
         }
       },
       "v2_vrt_reactive_power_recovery_mode_end": {
         "state": {
           "disable": "Deaktivieren",
           "gradient_control": "Gradientenregelung",
-          "pt-1_behaviour": "PT-1-Verhalten",
-          "undefined": "Nicht definiert"
+          "pt-1_behaviour": "PT-1-Verhalten"
         }
       },
       "wave_form_detection": {
         "state": {
           "off-grid_operation_is_prioritized_with_high_precision": "Inselbetrieb wird mit hoher Präzision priorisiert",
           "off-grid_operation_is_prioritized_with_low_precision": "Inselbetrieb wird mit geringer Präzision priorisiert",
-          "undefined": "Nicht definiert",
           "vde_4110_ride_through_operation_is_prioritized": "VDE 4110 Ride-Through-Betrieb wird priorisiert"
         }
       },
@@ -1642,22 +1531,19 @@
         "state": {
           "led_flash": "WLAN-LED blinkt",
           "led_off": "WLAN-LED Aus",
-          "led_on": "WLAN-LED An",
-          "undefined": "Nicht definiert"
+          "led_on": "WLAN-LED An"
         }
       },
       "wifi_or_lan_switch": {
         "state": {
           "led_flash": "LED blinkt",
-          "led_on": "LED An",
-          "undefined": "Nicht definiert"
+          "led_on": "LED An"
         }
       },
       "wmeter_connect_check_flag": {
         "state": {
           "checking": "Prüfung läuft",
           "stop_checking": "Prüfung gestoppt",
-          "undefined": "Nicht definiert",
           "wait_for_check": "Warte auf Prüfung"
         }
       },
@@ -1668,7 +1554,6 @@
           "inverter_upgrade": "Wechselrichter-Aktualisierung (Upgrade)",
           "power_on_self-check_of_inverter": "Selbsttest des Wechselrichters nach dem Einschalten",
           "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV speist Wechselrichter, Wechselrichter speist Netz",
-          "undefined": "Nicht definiert",
           "pv_inputs_to_inverter_first_battery_inputs_to_inverter_second_inverter_work_as_ac_source": "PV speist WR (Priorität 1), Batterie speist WR (Priorität 2), WR arbeitet als AC-Quelle"
         }
       },
@@ -1683,7 +1568,6 @@
           "eco_mode_enable": "Eco-Modus aktivieren",
           "peak_shaving_function_disable": "Spitzenkappungsfunktion (Peak Shaving) deaktivieren",
           "peak_shaving_function_enable": "Spitzenkappungsfunktion (Peak Shaving) aktivieren",
-          "undefined": "Nicht definiert",
           "dry_contact_load_mode_disable": "Verbrauchermodus über potenzialfreien Kontakt deaktivieren"
         }
       },
@@ -1698,7 +1582,6 @@
           "eco_mode_enable": "Eco-Modus aktivieren",
           "peak_shaving_function_disable": "Spitzenkappungsfunktion (Peak Shaving) deaktivieren",
           "peak_shaving_function_enable": "Spitzenkappungsfunktion (Peak Shaving) aktivieren",
-          "undefined": "Nicht definiert",
           "dry_contact_load_mode_disable": "Verbrauchermodus über potenzialfreien Kontakt deaktivieren"
         }
       },
@@ -1713,7 +1596,6 @@
           "eco_mode_enable": "Eco-Modus aktivieren",
           "peak_shaving_function_disable": "Spitzenkappungsfunktion (Peak Shaving) deaktivieren",
           "peak_shaving_function_enable": "Spitzenkappungsfunktion (Peak Shaving) aktivieren",
-          "undefined": "Nicht definiert",
           "dry_contact_load_mode_disable": "Verbrauchermodus über potenzialfreien Kontakt deaktivieren"
         }
       },
@@ -1728,7 +1610,6 @@
           "eco_mode_enable": "Eco-Modus aktivieren",
           "peak_shaving_function_disable": "Spitzenkappungsfunktion (Peak Shaving) deaktivieren",
           "peak_shaving_function_enable": "Spitzenkappungsfunktion (Peak Shaving) aktivieren",
-          "undefined": "Nicht definiert",
           "dry_contact_load_mode_disable": "Verbrauchermodus über potenzialfreien Kontakt deaktivieren"
         }
       },
@@ -1737,8 +1618,7 @@
           "both_enable": "Beide aktivieren",
           "disable": "Deaktivieren",
           "only_hvrt_enable": "Nur HVRT (Überspannungs-Durchfahren) aktivieren",
-          "only_lvrt_enable": "Nur LVRT (Unterspannungs-Durchfahren) aktivieren",
-          "undefined": "Nicht definiert"
+          "only_lvrt_enable": "Nur LVRT (Unterspannungs-Durchfahren) aktivieren"
         }
       }
     },

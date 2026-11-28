@@ -123,7 +123,6 @@
     'area_id': None,
     'capabilities': dict({
       <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'undefined',
         'active_limit',
         'no_remaining_time',
         'no_remaining_capacity',
@@ -172,7 +171,6 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 ctrlGridOptimizedCharge0 Delay charge state',
       <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'undefined',
         'active_limit',
         'no_remaining_time',
         'no_remaining_capacity',
@@ -722,7 +720,6 @@
     'area_id': None,
     'capabilities': dict({
       <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'undefined',
         'starting',
         'not_ready_for_charging',
         'ready_for_charging',
@@ -768,7 +765,6 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 evcs0 Status',
       <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'undefined',
         'starting',
         'not_ready_for_charging',
         'ready_for_charging',
@@ -1073,7 +1069,6 @@
     'area_id': None,
     'capabilities': dict({
       <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'undefined',
         'on-grid',
         'off-grid',
         'off-grid_genset',
@@ -1115,7 +1110,6 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'enum',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 _sum Grid mode',
       <SensorEntityCapabilityAttribute.OPTIONS: 'options'>: list([
-        'undefined',
         'on-grid',
         'off-grid',
         'off-grid_genset',

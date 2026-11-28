@@ -132,10 +132,14 @@ def main() -> None:
                 continue
 
             key = translation_key(channel["id"])
+            # the library reports the option "Undefined" as None
             state = {
-                to_snake_case(option_name): state_name(option_name, key)
+                option_key: state_name(option_name, key)
                 for option_name in channel["options"]
+                if (option_key := to_snake_case(option_name)) != "undefined"
             }
+            if not state:
+                continue
             # keys are shared by all components, keep existing spellings
             states = sensors.setdefault(key, {}).setdefault("state", {})
             for option_key, option_name in state.items():
