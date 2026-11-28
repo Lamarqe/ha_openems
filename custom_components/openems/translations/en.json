@@ -1666,6 +1666,9 @@
         "cannot_read_configuration": {
             "message": "Cannot read the configuration of {host}."
         },
+        "hostname_changed": {
+            "message": "The edge reports the hostname {new_hostname} instead of {hostname}. Devices and entities are identified by the hostname: change it back and reload the integration, or remove the integration entry and add the system again, which creates new devices and entities."
+        },
         "invalid_auth": {
             "message": "Wrong username or password for {host}."
         },
