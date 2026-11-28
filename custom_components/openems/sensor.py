@@ -21,7 +21,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import CONF_ADVANCED_OPTIONS, CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING
 from .entity import OpenEMSChannelEntity, channel_description_fields
-from .helpers_ha import OpenEMSConfigEntry, component_device
+from .helpers import OpenEMSConfigEntry, component_device
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -117,7 +117,6 @@ async def async_setup_entry(
 class OpenEMSSensorDescription(SensorEntityDescription):
     """Definition of OpenEMS sensor attributes."""
 
-    has_entity_name = True
     # drop decreasing values of total increasing sensors, see advanced options
     ignore_decreasing: bool = False
 

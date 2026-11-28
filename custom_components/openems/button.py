@@ -19,7 +19,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import DOMAIN
-from .helpers_ha import OpenEMSConfigEntry
+from .helpers import OpenEMSConfigEntry
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -46,7 +46,6 @@ async def async_setup_entry(
 class OpenEMSRestartButtonDescription(ButtonEntityDescription):
     """Definition of OpenEMS restart button attributes."""
 
-    has_entity_name = True
     translation_key = "restart"
     device_class = ButtonDeviceClass.RESTART
     entity_category = EntityCategory.CONFIG
@@ -55,6 +54,8 @@ class OpenEMSRestartButtonDescription(ButtonEntityDescription):
 
 class OpenEMSRestartButtonEntity(ButtonEntity):
     """Button entity to restart the OpenEMS edge."""
+
+    _attr_has_entity_name = True
 
     entity_description: OpenEMSRestartButtonDescription
 

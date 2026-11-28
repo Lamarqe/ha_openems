@@ -12,7 +12,7 @@ from homeassistant.helpers import config_validation as cv, selector
 from homeassistant.helpers.typing import ConfigType, TemplateVarsType
 
 from .const import DOMAIN, OpenEMSService, OpenEMSServiceArgument
-from .helpers_ha import component_from_device, property_selector, write_only_channels
+from .helpers import component_from_device, property_selector, write_only_channels
 
 ACTION_TYPE_UPDATE_COMPONENT_CONFIG = "update_component_config"
 ACTION_TYPE_WRITE_CHANNEL = "write_channel"

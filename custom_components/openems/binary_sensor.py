@@ -16,7 +16,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import UNDEFINED
 
 from .entity import OpenEMSChannelEntity
-from .helpers_ha import OpenEMSConfigEntry, component_device
+from .helpers import OpenEMSConfigEntry, component_device
 
 PARALLEL_UPDATES = 0
 
@@ -67,8 +67,6 @@ async def async_setup_entry(
 @dataclass(frozen=True, kw_only=True)
 class OpenEMSBinarySensorDescription(BinarySensorEntityDescription):
     """Definition of OpenEMS binary sensor attributes."""
-
-    has_entity_name = True
 
 
 class OpenEMSBinarySensorEntity(
