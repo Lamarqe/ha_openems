@@ -173,7 +173,7 @@ async def test_user_flow_errors(
                 **USER_INPUT,
                 CONF_MORE_OPTIONS: {CONF_TYPE: "custom_url", CONF_URL: "   "},
             },
-            {CONF_MORE_OPTIONS: "custom_url_missing"},
+            {CONF_URL: "custom_url_missing"},
             id="url_missing",
         ),
         pytest.param(
@@ -184,7 +184,7 @@ async def test_user_flow_errors(
                     CONF_URL: "http://[invalid",
                 },
             },
-            {CONF_MORE_OPTIONS: "invalid_url"},
+            {CONF_URL: "invalid_url"},
             id="invalid_url",
         ),
         pytest.param(
@@ -192,7 +192,7 @@ async def test_user_flow_errors(
                 **USER_INPUT,
                 CONF_MORE_OPTIONS: {CONF_TYPE: "custom_url", CONF_URL: "relative/path"},
             },
-            {CONF_MORE_OPTIONS: "url_not_absolute"},
+            {CONF_URL: "url_not_absolute"},
             id="relative_url",
         ),
     ],
@@ -378,6 +378,40 @@ async def test_user_flow_already_configured(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == reason
     assert result["description_placeholders"] == placeholders
+
+
+@pytest.mark.parametrize(
+    ("hostname", "existing_type", "expected_host"),
+    [
+        pytest.param(HOSTNAME, "direct_edge", HOST, id="fems"),
+        pytest.param(HOSTNAME, "local_fems", "192.0.2.9", id="other_connection_type"),
+        pytest.param("openems", "direct_edge", "192.0.2.9", id="plain_openems"),
+    ],
+)
+async def test_user_flow_known_system_at_new_address(
+    hass: HomeAssistant,
+    mock_openems_client: MagicMock,
+    hostname: str,
+    existing_type: str,
+    expected_host: str,
+) -> None:
+    """A known FEMS takes the new address over, other systems keep theirs."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="192.0.2.9",
+        unique_id=hostname,
+        data={**ENTRY_DATA, CONF_HOST: "192.0.2.9", CONF_TYPE: existing_type},
+    )
+    entry.add_to_hass(hass)
+    mock_openems_client.read_edge_hostname.return_value = hostname
+    result = await _start_user_flow(hass)
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], USER_INPUT
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert entry.data[CONF_HOST] == expected_host
 
 
 @pytest.mark.parametrize("multi_edge", [True])

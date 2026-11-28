@@ -185,17 +185,17 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
 
         if user_input[CONF_TYPE] == CONN_TYPE_CUSTOM_URL:
             if not user_input.get(CONF_URL):
-                errors[c.CONF_MORE_OPTIONS] = "custom_url_missing"
+                errors[CONF_URL] = "custom_url_missing"
                 return self._show_form(step_id, user_input, errors)
 
             try:
                 conn_url = URL(user_input[CONF_URL])
             except ValueError:
-                errors[c.CONF_MORE_OPTIONS] = "invalid_url"
+                errors[CONF_URL] = "invalid_url"
                 return self._show_form(step_id, user_input, errors)
 
             if not conn_url.absolute:
-                errors[c.CONF_MORE_OPTIONS] = "url_not_absolute"
+                errors[CONF_URL] = "url_not_absolute"
                 return self._show_form(step_id, user_input, errors)
 
         # avoid storing inactive config options in the config entry, also empty ones
@@ -272,6 +272,28 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             step_id=step_id, data_schema=data_schema, errors=errors
         )
 
+    def _fems_address_updates(self, hostname: str) -> dict[str, Any] | None:
+        """Return the address for an existing entry of the same FEMS.
+
+        A FEMS keeps its unique FEMS number, so a known FEMS at another address
+        takes the new address over. Only connections of the same type are updated.
+        """
+        entry = self.hass.config_entries.async_entry_for_domain_unique_id(
+            c.DOMAIN, hostname
+        )
+        conn_type = self._config_data[CONF_TYPE]
+        if (
+            entry is None
+            or entry.data[CONF_TYPE] != conn_type
+            or not is_fems(conn_type, hostname.split(" ", 1)[0], {})
+        ):
+            return None
+        return {
+            key: self._config_data[key]
+            for key in (CONF_HOST, CONF_URL)
+            if key in self._config_data
+        }
+
     def _abort_if_hostname_in_use(self, hostname: str) -> None:
         """Abort with a hint if an entry with another address has the same hostname.
 
@@ -307,7 +329,9 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             )
 
         self._abort_if_hostname_in_use(hostname)
-        self._abort_if_unique_id_configured()
+        self._abort_if_unique_id_configured(
+            updates=self._fems_address_updates(hostname)
+        )
         # initialize options with default settings
         options = {
             c.CONF_ADVANCED_OPTIONS: {
