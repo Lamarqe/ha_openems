@@ -13,7 +13,7 @@ from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 
 from .const import DOMAIN, OpenEMSService, OpenEMSServiceArgument
-from .helpers_ha import component_from_device, write_only_channels
+from .helpers import component_from_device, write_only_channels
 
 UPDATE_COMPONENT_CONFIG_SCHEMA = probatio.Schema(
     {

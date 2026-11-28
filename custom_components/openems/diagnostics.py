@@ -12,7 +12,7 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.util import slugify
 
 from .const import CONF_EDGE
-from .helpers_ha import OpenEMSConfigEntry, component_store
+from .helpers import OpenEMSConfigEntry, component_store
 
 TO_REDACT = [
     CONF_EDGE,

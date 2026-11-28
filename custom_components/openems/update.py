@@ -21,7 +21,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import DOMAIN
-from .helpers_ha import OpenEMSConfigEntry
+from .helpers import OpenEMSConfigEntry
 
 SCAN_INTERVAL = timedelta(hours=12)
 
@@ -56,12 +56,13 @@ def update_unique_id(edge: OpenEMSEdge) -> str:
 class OpenEMSUpdateDescription(UpdateEntityDescription):
     """Definition of OpenEMS update attributes."""
 
-    has_entity_name = True
     device_class = UpdateDeviceClass.FIRMWARE
 
 
 class OpenEMSUpdateEntity(UpdateEntity):
     """Representation of the OpenEMS update entity."""
+
+    _attr_has_entity_name = True
 
     def __init__(
         self,

@@ -13,7 +13,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import UNDEFINED
 
 from .entity import OpenEMSChannelEntity
-from .helpers_ha import OpenEMSConfigEntry, component_device, handle_write_errors
+from .helpers import OpenEMSConfigEntry, component_device, handle_write_errors
 
 # writes of update groups also send the current values of other properties
 PARALLEL_UPDATES = 1
@@ -63,8 +63,6 @@ async def async_setup_entry(
 @dataclass(frozen=True, kw_only=True)
 class OpenEMSSelectDescription(SelectEntityDescription):
     """Definition of OpenEMS select attributes."""
-
-    has_entity_name = True
 
 
 class OpenEMSSelectEntity(OpenEMSChannelEntity[OpenEMSEnumProperty], SelectEntity):

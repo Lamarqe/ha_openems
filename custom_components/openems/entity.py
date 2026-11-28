@@ -33,6 +33,7 @@ def channel_description_fields(channel: OpenEMSDataHandler) -> ChannelDescriptio
 class OpenEMSChannelEntity[ChannelT: OpenEMSDataHandler](Entity):
     """Entity representing a channel of an OpenEMS component."""
 
+    _attr_has_entity_name = True
     _attr_should_poll = False
 
     def __init__(
