@@ -37,12 +37,22 @@ from pytest_homeassistant.typing import WebSocketGenerator
 from .conftest import (
     ENTRY_DATA,
     ENTRY_OPTIONS,
+    HOST,
     HOSTNAME,
     setup_integration,
     store_edge_config,
 )
 
 ESS_SOC = "sensor.fems12345_ess0_soc"
+
+
+def _hostname_changed_reason(hostname: str, new_hostname: str) -> str:
+    return (
+        f"The edge reports the hostname {new_hostname} instead of {hostname}. "
+        "Devices and entities are identified by the hostname: change it back and "
+        "reload the integration, or remove the integration entry and add the system "
+        "again, which creates new devices and entities"
+    )
 
 
 def _cached(hass_storage: dict[str, Any], entry: MockConfigEntry) -> Any:
@@ -92,6 +102,74 @@ async def test_setup_checks_cached_configuration(
     assert _cached(hass_storage, mock_config_entry) == current
     assert mock_openems_client.create_backend.call_count == backends
     assert mock_config_entry.state is ConfigEntryState.LOADED
+
+
+@pytest.mark.parametrize(
+    ("multi_edge", "new_hostname"),
+    [
+        pytest.param(False, "openems2", id="single_edge"),
+        pytest.param(True, "openems2 0", id="multi_edge"),
+    ],
+)
+async def test_setup_check_refuses_changed_hostname(
+    hass: HomeAssistant,
+    hass_storage: dict[str, Any],
+    device_registry: dr.DeviceRegistry,
+    mock_config_entry: MockConfigEntry,
+    mock_openems_client: MagicMock,
+    edge_config: dict[str, Any],
+    new_hostname: str,
+) -> None:
+    """A changed hostname drops the cache, the reload refuses to set it up."""
+    store_edge_config(hass_storage, mock_config_entry, edge_config)
+    current = {**edge_config, "_host": {**edge_config["_host"], "Hostname": "openems2"}}
+    mock_openems_client.check_edge_config.side_effect = None
+    mock_openems_client.check_edge_config.return_value = (current, EdgeConfigChange())
+    mock_openems_client.read_edge_config.side_effect = None
+    mock_openems_client.read_edge_config.return_value = current
+
+    await setup_integration(hass, mock_config_entry)
+    await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert mock_config_entry.state is ConfigEntryState.SETUP_ERROR
+    assert mock_config_entry.reason == _hostname_changed_reason(
+        mock_config_entry.unique_id, new_hostname
+    )
+    assert f"{DOMAIN}.{mock_config_entry.entry_id}" not in hass_storage
+    # the devices of the previous setup are kept
+    assert device_registry.async_get_device_by_identifier(
+        (DOMAIN, f"{mock_config_entry.unique_id} ess0"), mock_config_entry.entry_id
+    )
+
+
+async def test_setup_fails_on_changed_hostname(
+    hass: HomeAssistant,
+    hass_storage: dict[str, Any],
+    device_registry: dr.DeviceRegistry,
+    mock_openems_client: MagicMock,
+) -> None:
+    """Without a cache, a changed hostname stops the setup until it matches again."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title=HOST,
+        version=5,
+        minor_version=1,
+        unique_id="openems1",
+        data=ENTRY_DATA,
+        options=ENTRY_OPTIONS,
+    )
+    await setup_integration(hass, entry)
+
+    assert entry.state is ConfigEntryState.SETUP_ERROR
+    assert entry.reason == _hostname_changed_reason("openems1", HOSTNAME)
+    assert not dr.async_entries_for_config_entry(device_registry, entry.entry_id)
+    assert f"{DOMAIN}.{entry.entry_id}" not in hass_storage
+
+    hass.config_entries.async_update_entry(entry, unique_id=HOSTNAME)
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.LOADED
 
 
 async def test_setup_check_error_keeps_configuration(

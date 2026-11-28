@@ -115,11 +115,26 @@ async def async_setup_entry(
                 translation_key="cannot_read_configuration",
                 translation_placeholders=placeholders,
             ) from ex
-        await store.async_save(components)
 
     backend = client.create_backend(edge_id, components)
     # also called when the setup fails, after unloading the platforms otherwise
     config_entry.async_on_unload(backend.stop)
+
+    # devices and entities are identified by the hostname, keep them on a change
+    if (
+        config_entry.unique_id is not None
+        and backend.the_edge.hostname != config_entry.unique_id
+    ):
+        raise ConfigEntryError(
+            translation_domain=c.DOMAIN,
+            translation_key="hostname_changed",
+            translation_placeholders={
+                "hostname": config_entry.unique_id,
+                "new_hostname": backend.the_edge.hostname,
+            },
+        )
+    if not cached:
+        await store.async_save(components)
 
     backend.the_edge.set_forward_interval(
         config_entry.options[c.CONF_ADVANCED_OPTIONS][c.CONF_FORWARD_INTERVAL]
@@ -236,6 +251,16 @@ async def _async_check_edge_components(
             backend.the_edge.hostname,
             err,
         )
+        return
+    if components["_host"]["Hostname"] != cached["_host"]["Hostname"]:
+        # the setup reads the configuration again and refuses the new hostname
+        _LOGGER.warning(
+            "Edge %s reports the hostname %s now, not setting it up again",
+            backend.the_edge.hostname,
+            components["_host"]["Hostname"],
+        )
+        await component_store(hass, config_entry.entry_id).async_remove()
+        hass.config_entries.async_schedule_reload(config_entry.entry_id)
         return
     if components == cached:
         return

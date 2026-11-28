@@ -137,15 +137,17 @@ def multi_edge() -> bool:
 
 @pytest.fixture
 def mock_config_entry(
-    request: pytest.FixtureRequest, multi_edge: bool
+    request: pytest.FixtureRequest, multi_edge: bool, edge_config: dict[str, Any]
 ) -> MockConfigEntry:
     """Return the config entry of the edge, parametrize the advanced options."""
+    hostname = edge_config["_host"]["Hostname"]
     return MockConfigEntry(
         domain=DOMAIN,
         title=HOST,
         version=5,
         minor_version=1,
-        unique_id=f"{HOSTNAME} {EDGE_ID}" if multi_edge else HOSTNAME,
+        # like the config flow, from the hostname of the edge
+        unique_id=hostname + f" {EDGE_ID}" if multi_edge else hostname,
         data=ENTRY_DATA,
         options={
             CONF_ADVANCED_OPTIONS: {
