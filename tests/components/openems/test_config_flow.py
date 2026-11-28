@@ -381,11 +381,19 @@ async def test_user_flow_already_configured(
 
 
 @pytest.mark.parametrize(
-    ("hostname", "existing_type", "expected_host"),
+    ("hostname", "existing_type", "reason", "expected_host"),
     [
-        pytest.param(HOSTNAME, "direct_edge", HOST, id="fems"),
-        pytest.param(HOSTNAME, "local_fems", "192.0.2.9", id="other_connection_type"),
-        pytest.param("openems", "direct_edge", "192.0.2.9", id="plain_openems"),
+        pytest.param(HOSTNAME, "direct_edge", "already_configured", HOST, id="fems"),
+        pytest.param(
+            HOSTNAME,
+            "local_fems",
+            "already_configured",
+            "192.0.2.9",
+            id="other_connection_type",
+        ),
+        pytest.param(
+            "openems", "direct_edge", "hostname_in_use", "192.0.2.9", id="plain_openems"
+        ),
     ],
 )
 async def test_user_flow_known_system_at_new_address(
@@ -393,6 +401,7 @@ async def test_user_flow_known_system_at_new_address(
     mock_openems_client: MagicMock,
     hostname: str,
     existing_type: str,
+    reason: str,
     expected_host: str,
 ) -> None:
     """A known FEMS takes the new address over, other systems keep theirs."""
@@ -411,6 +420,7 @@ async def test_user_flow_known_system_at_new_address(
     )
 
     assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == reason
     assert entry.data[CONF_HOST] == expected_host
 
 
@@ -454,6 +464,37 @@ async def test_multi_edge_flow(
         CONF_TYPE: "web_fenecon",
         CONF_EDGE: "2",
     }
+
+
+@pytest.mark.parametrize("multi_edge", [True])
+async def test_multi_edge_flow_already_configured(
+    hass: HomeAssistant, mock_openems_client: MagicMock
+) -> None:
+    """An edge of the account which is already set up cannot be added again."""
+    entry_data = {**WEB_FENECON_INPUT[CONF_MORE_OPTIONS], CONF_EDGE: EDGE_ID}
+    entry_data.update(
+        {
+            key: value
+            for key, value in WEB_FENECON_INPUT.items()
+            if key != CONF_MORE_OPTIONS
+        }
+    )
+    entry = MockConfigEntry(
+        domain=DOMAIN, unique_id=f"{HOSTNAME} {EDGE_ID}", data=entry_data
+    )
+    entry.add_to_hass(hass)
+    result = await _start_user_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], WEB_FENECON_INPUT
+    )
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_EDGES: EDGE_ID}
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert entry.data == entry_data
 
 
 @pytest.mark.parametrize("multi_edge", [True])
@@ -713,6 +754,7 @@ async def test_reauth_other_system(
 
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "unique_id_mismatch"
+    assert mock_config_entry.data == ENTRY_DATA
 
 
 @pytest.mark.usefixtures("mock_setup_entry")
