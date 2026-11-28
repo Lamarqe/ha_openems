@@ -234,9 +234,9 @@
         "sensor": {
             "ac_output_type": {
                 "state": {
-                    "single_phase": "single phase",
-                    "three_phase_four_wire_system": "three phase four wire system",
-                    "three_phase_three_wire_system": "three phase three wire system",
+                    "single_phase": "Single phase",
+                    "three_phase_four_wire_system": "Three phase four wire system",
+                    "three_phase_three_wire_system": "Three phase three wire system",
                     "undefined": "Undefined"
                 }
             },
@@ -270,30 +270,30 @@
             },
             "backup_led": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
             "balancing_error_debug": {
                 "state": {
-                    "baseline_min_missing": "BASELINE_MIN_MISSING",
-                    "delta_above_threshold": "DELTA_ABOVE_THRESHOLD",
-                    "delta_negative": "DELTA_NEGATIVE",
-                    "internal_error": "INTERNAL_ERROR",
-                    "max_voltage_undefined": "MAX_VOLTAGE_UNDEFINED",
-                    "min_voltage_undefined": "MIN_VOLTAGE_UNDEFINED",
-                    "none": "NONE",
-                    "timeout": "TIMEOUT"
+                    "baseline_min_missing": "Baseline min missing",
+                    "delta_above_threshold": "Delta above threshold",
+                    "delta_negative": "Delta negative",
+                    "internal_error": "Internal error",
+                    "max_voltage_undefined": "Max voltage undefined",
+                    "min_voltage_undefined": "Min voltage undefined",
+                    "none": "None",
+                    "timeout": "Timeout"
                 }
             },
             "battery2_mode": {
                 "state": {
                     "charging": "Charging",
                     "discharging": "Discharging",
-                    "no_battery_inverter_disconnects_to_battery": "NO Battery,inverter disconnects to Battery",
-                    "standby_no_discharging_and_no_charging": "Standby,no discharging and no charging",
+                    "no_battery_inverter_disconnects_to_battery": "No battery, inverter disconnects to battery",
+                    "standby_no_discharging_and_no_charging": "Standby, no discharging and no charging",
                     "undefined": "Undefined"
                 }
             },
@@ -318,9 +318,9 @@
             },
             "battery_led": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
@@ -328,8 +328,8 @@
                 "state": {
                     "charging": "Charging",
                     "discharging": "Discharging",
-                    "no_battery_inverter_disconnects_to_battery": "NO Battery,inverter disconnects to Battery",
-                    "standby_no_discharging_and_no_charging": "Standby,no discharging and no charging",
+                    "no_battery_inverter_disconnects_to_battery": "No battery, inverter disconnects to battery",
+                    "standby_no_discharging_and_no_charging": "Standby, no discharging and no charging",
                     "undefined": "Undefined"
                 }
             },
@@ -361,18 +361,18 @@
             },
             "bp_force_charge": {
                 "state": {
-                    "block_mode": "BLOCK_MODE",
-                    "force_mode": "FORCE_MODE",
-                    "undefined": "UNDEFINED",
-                    "wait_for_force_mode": "WAIT_FOR_FORCE_MODE"
+                    "block_mode": "Block mode",
+                    "force_mode": "Force mode",
+                    "undefined": "Undefined",
+                    "wait_for_force_mode": "Wait for force mode"
                 }
             },
             "bp_force_discharge": {
                 "state": {
-                    "block_mode": "BLOCK_MODE",
-                    "force_mode": "FORCE_MODE",
-                    "undefined": "UNDEFINED",
-                    "wait_for_force_mode": "WAIT_FOR_FORCE_MODE"
+                    "block_mode": "Block mode",
+                    "force_mode": "Force mode",
+                    "undefined": "Undefined",
+                    "wait_for_force_mode": "Wait for force mode"
                 }
             },
             "capacity": {
@@ -380,7 +380,7 @@
             },
             "charge_mode": {
                 "state": {
-                    "force-charge": "Force-Charge",
+                    "force-charge": "Force-charge",
                     "use_surplus_power": "Use surplus power"
                 }
             },
@@ -407,20 +407,20 @@
             },
             "com_led_state": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
             "com_mode": {
                 "state": {
-                    "gprs": "gprs",
-                    "lan_e20": "Lan e20",
-                    "lan_mode_of_wifi_lan_module": "Lan mode of Wifi+Lan module",
+                    "gprs": "GPRS",
+                    "lan_e20": "LAN e20",
+                    "lan_mode_of_wifi_lan_module": "LAN mode of Wi-Fi+LAN module",
                     "undefined": "Undefined",
-                    "wifi": "Wifi",
-                    "wifi_mode_of_wifi_lan_module": "Wifi mode of Wifi+Lan module"
+                    "wifi": "Wi-Fi",
+                    "wifi_mode_of_wifi_lan_module": "Wi-Fi mode of Wi-Fi+LAN module"
                 }
             },
             "consumption_active_power": {
@@ -447,7 +447,7 @@
                     "chf": "CHF",
                     "eur": "EUR",
                     "sek": "SEK",
-                    "undefined": "UNDEFINED"
+                    "undefined": "Undefined"
                 }
             },
             "dc_charge_energy": {
@@ -462,47 +462,47 @@
             "debug_ems_power_mode": {
                 "state": {
                     "auto": "Auto",
-                    "battery_standby": "Battery Standby",
-                    "buy_power": "Buy Power",
-                    "charge_bat": "Charge Bat",
+                    "battery_standby": "Battery standby",
+                    "buy_power": "Buy power",
+                    "charge_bat": "Charge bat",
                     "charge_pv": "Charge PV",
                     "conserve": "Conserve",
-                    "discharge_bat": "Discharge Bat",
+                    "discharge_bat": "Discharge bat",
                     "discharge_pv": "Discharge PV",
                     "export_ac": "Export AC",
                     "import_ac": "Import AC",
-                    "off-grid": "Off-Grid",
-                    "sell_power": "Sell Power",
+                    "off-grid": "Off-grid",
+                    "sell_power": "Sell power",
                     "stopped": "Stopped",
                     "undefined": "Undefined"
                 }
             },
             "debug_v2_apm_enable_pf_overfrequenzy_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "debug_v2_apm_enable_pf_underfrequenzy_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "debug_v2_apm_enable_pu_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "debug_v2_apm_pu_output_response_mode": {
                 "state": {
                     "disable": "Disable",
-                    "gradient_control": "Gradient Control",
-                    "pt-1_behaviour": "PT-1 Behaviour",
+                    "gradient_control": "Gradient control",
+                    "pt-1_behaviour": "PT-1 behaviour",
                     "undefined": "Undefined"
                 }
             },
@@ -544,7 +544,7 @@
             "debug_v2_rpm_cos_phi_p_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope Model",
+                    "slope_model": "Slope model",
                     "undefined": "Undefined"
                 }
             },
@@ -557,43 +557,43 @@
             },
             "debug_v2_rpm_enable_curve_cos_phi_p": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "debug_v2_rpm_enable_fixed_q": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "debug_v2_rpm_enable_qp_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "debug_v2_rpm_qp_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope Model",
+                    "slope_model": "Slope model",
                     "undefined": "Undefined"
                 }
             },
             "debug_v2_rpm_qu_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope Model",
+                    "slope_model": "Slope model",
                     "undefined": "Undefined"
                 }
             },
             "debug_v2_rpm_qu_enable_qu_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
@@ -607,24 +607,24 @@
             "debug_vrt_active_power_recovery_mode": {
                 "state": {
                     "disable": "Disable",
-                    "gradient_control": "Gradient Control",
-                    "pt-1_behaviour": "PT-1 Behaviour",
+                    "gradient_control": "Gradient control",
+                    "pt-1_behaviour": "PT-1 behaviour",
                     "undefined": "Undefined"
                 }
             },
             "debug_vrt_current_distribution_mode": {
                 "state": {
-                    "active_power_priority_mode": "Active Power Priority Mode",
-                    "constant_current_mode": "Constant Current Mode",
-                    "reactive_power_priority_mode": "Reactive Power Priority Mode",
+                    "active_power_priority_mode": "Active power priority mode",
+                    "constant_current_mode": "Constant current mode",
+                    "reactive_power_priority_mode": "Reactive power priority mode",
                     "undefined": "Undefined"
                 }
             },
             "debug_vrt_reactive_power_recovery_mode_end": {
                 "state": {
                     "disable": "Disable",
-                    "gradient_control": "Gradient Control",
-                    "pt-1_behaviour": "PT-1 Behaviour",
+                    "gradient_control": "Gradient control",
+                    "pt-1_behaviour": "PT-1 behaviour",
                     "undefined": "Undefined"
                 }
             },
@@ -695,68 +695,68 @@
             "ems_power_mode": {
                 "state": {
                     "auto": "Auto",
-                    "battery_standby": "Battery Standby",
-                    "buy_power": "Buy Power",
-                    "charge_bat": "Charge Bat",
+                    "battery_standby": "Battery standby",
+                    "buy_power": "Buy power",
+                    "charge_bat": "Charge bat",
                     "charge_pv": "Charge PV",
                     "conserve": "Conserve",
-                    "discharge_bat": "Discharge Bat",
+                    "discharge_bat": "Discharge bat",
                     "discharge_pv": "Discharge PV",
                     "export_ac": "Export AC",
                     "import_ac": "Import AC",
-                    "off-grid": "Off-Grid",
-                    "sell_power": "Sell Power",
+                    "off-grid": "Off-grid",
+                    "sell_power": "Sell power",
                     "stopped": "Stopped",
                     "undefined": "Undefined"
                 }
             },
             "enable_curve_cos_phi_p": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "enable_fixed_power_factor_v2": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "enable_pf_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "enable_power_slope_cos_phi_p": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "enable_pu_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "enable_qu_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "energy_led": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
@@ -800,9 +800,9 @@
             },
             "fault_led": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
@@ -925,14 +925,14 @@
                 "state": {
                     "dynamic_limitation": "Dynamic limitation",
                     "no_limitation": "No limitation",
-                    "undefined": "UNDEFINED"
+                    "undefined": "Undefined"
                 }
             },
             "grid_led": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
@@ -945,9 +945,9 @@
             "grid_mode": {
                 "name": "Grid mode",
                 "state": {
-                    "off-grid": "Off-Grid",
-                    "off-grid_genset": "Off-Grid Genset",
-                    "on-grid": "On-Grid",
+                    "off-grid": "Off-grid",
+                    "off-grid_genset": "Off-grid genset",
+                    "on-grid": "On-grid",
                     "undefined": "Undefined"
                 }
             },
@@ -963,30 +963,30 @@
             },
             "is_battery_balanced": {
                 "state": {
-                    "balanced": "BALANCED",
-                    "error": "ERROR",
-                    "not_balanced": "NOT_BALANCED",
-                    "not_measured": "NOT_MEASURED"
+                    "balanced": "Balanced",
+                    "error": "Error",
+                    "not_balanced": "Not balanced",
+                    "not_measured": "Not measured"
                 }
             },
             "load_mode_r": {
                 "state": {
-                    "off_inverter_disconnects_to_load": "OFF, inverter disconnects to Load",
-                    "on_inverter_connects_to_load": "ON,inverter connects to Load",
+                    "off_inverter_disconnects_to_load": "Off, inverter disconnects to load",
+                    "on_inverter_connects_to_load": "On, inverter connects to load",
                     "undefined": "Undefined"
                 }
             },
             "load_mode_s": {
                 "state": {
-                    "off_inverter_disconnects_to_load": "OFF, inverter disconnects to Load",
-                    "on_inverter_connects_to_load": "ON,inverter connects to Load",
+                    "off_inverter_disconnects_to_load": "Off, inverter disconnects to load",
+                    "on_inverter_connects_to_load": "On, inverter connects to load",
                     "undefined": "Undefined"
                 }
             },
             "load_mode_t": {
                 "state": {
-                    "off_inverter_disconnects_to_load": "OFF, inverter disconnects to Load",
-                    "on_inverter_connects_to_load": "ON,inverter connects to Load",
+                    "off_inverter_disconnects_to_load": "Off, inverter disconnects to load",
+                    "on_inverter_connects_to_load": "On, inverter connects to load",
                     "undefined": "Undefined"
                 }
             },
@@ -1022,19 +1022,19 @@
             },
             "operation_mode": {
                 "state": {
-                    "cut_off_all_the_connection_to_inverter": "cut off all the connection to Inverter",
-                    "fault_fault_mode_something_is_in_fault_mode": "Fault,fault mode,something is in fault mode",
-                    "pv_inputs_to_inverter_first_battery_inputs_to_inverter_second_inverter_work_as_ac_source": "PV inputs to Inverter(First),Battery inputs to Inverter(Second),Inverter work as AC source",
-                    "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV inputs to Inverter,Inverter outputs to Grid",
+                    "cut_off_all_the_connection_to_inverter": "Cut off all the connection to inverter",
+                    "fault_fault_mode_something_is_in_fault_mode": "Fault, fault mode, something is in fault mode",
+                    "pv_inputs_to_inverter_first_battery_inputs_to_inverter_second_inverter_work_as_ac_source": "PV inputs to inverter(first), battery inputs to inverter(second), inverter work as AC source",
+                    "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV inputs to inverter, inverter outputs to grid",
                     "undefined": "Undefined"
                 }
             },
             "phases": {
                 "name": "Phases",
                 "state": {
-                    "one_phase": "One Phase",
-                    "three_phase": "Three Phase",
-                    "two_phase": "Two Phase"
+                    "one_phase": "One phase",
+                    "three_phase": "Three phase",
+                    "two_phase": "Two phase"
                 }
             },
             "predictor_linear_model_prediction_state": {
@@ -1112,14 +1112,14 @@
             },
             "s113_st": {
                 "state": {
-                    "fault": "FAULT",
+                    "fault": "Fault",
                     "mppt": "MPPT",
-                    "off": "OFF",
-                    "shutting_down": "SHUTTING_DOWN",
-                    "sleeping": "SLEEPING",
-                    "standby": "STANDBY",
-                    "starting": "STARTING",
-                    "throttled": "THROTTLED",
+                    "off": "Off",
+                    "shutting_down": "Shutting down",
+                    "sleeping": "Sleeping",
+                    "standby": "Standby",
+                    "starting": "Starting",
+                    "throttled": "Throttled",
                     "undefined": "Undefined"
                 }
             },
@@ -1142,18 +1142,18 @@
                     "australial": "AustraliaL",
                     "austria": "Austria",
                     "barbados": "Barbados",
-                    "belgium": "BELGIUM",
+                    "belgium": "Belgium",
                     "brazil": "Brazil",
                     "brazil_lv": "Brazil LV",
                     "bulgaria": "Bulgaria",
-                    "cei_016": "CEI_016",
+                    "cei_016": "CEI 016",
                     "chile": "Chile",
                     "china": "China",
                     "china_station": "China Station",
                     "chinese_standard_higher_performance": "Chinese Standard higher performance",
                     "cyprus": "Cyprus",
-                    "czech": "CZECH",
-                    "denmark": "DENMARK",
+                    "czech": "Czech",
+                    "denmark": "Denmark",
                     "dewa_lv": "DEWA LV",
                     "dewa_mv": "DEWA MV",
                     "en50549": "EN50549",
@@ -1164,7 +1164,7 @@
                     "french_60hz": "French 60Hz",
                     "g59_3": "G59/3",
                     "g83_or_g59_according_to_model": "G83 or G59, according to model",
-                    "germany": "GERMANY",
+                    "germany": "Germany",
                     "germany_vde_4110": "Germany VDE 4110",
                     "greece_mainland": "GREECE MAINLAND",
                     "greengrid": "GreenGrid",
@@ -1174,7 +1174,7 @@
                     "iec61727_60hz": "IEC61727_60Hz",
                     "ieee1547_208vac": "IEEE1547 208Vac",
                     "ieee1547_220vac": "IEEE1547 220Vac",
-                    "ieee1547_230vac": "IEEE1547_230VAC",
+                    "ieee1547_230vac": "IEEE1547 230VAC",
                     "ieee1547_240vac": "IEEE1547 240Vac",
                     "india": "India",
                     "india_higher": "India Higher",
@@ -1188,10 +1188,10 @@
                     "northern_ireland": "Northern Ireland",
                     "philippines": "Philippines",
                     "poland": "Poland",
-                    "romania": "ROMANIA",
+                    "romania": "Romania",
                     "slovakia": "Slovakia",
                     "south_africa": "South Africa",
-                    "spain": "SPAIN",
+                    "spain": "Spain",
                     "spainislands": "SpainIslands",
                     "srilanka": "SriLanka",
                     "sweden": "Sweden",
@@ -1222,18 +1222,18 @@
                     "australial": "AustraliaL",
                     "austria": "Austria",
                     "barbados": "Barbados",
-                    "belgium": "BELGIUM",
+                    "belgium": "Belgium",
                     "brazil": "Brazil",
                     "brazil_lv": "Brazil LV",
                     "bulgaria": "Bulgaria",
-                    "cei_016": "CEI_016",
+                    "cei_016": "CEI 016",
                     "chile": "Chile",
                     "china": "China",
                     "china_station": "China Station",
                     "chinese_standard_higher_performance": "Chinese Standard higher performance",
                     "cyprus": "Cyprus",
-                    "czech": "CZECH",
-                    "denmark": "DENMARK",
+                    "czech": "Czech",
+                    "denmark": "Denmark",
                     "dewa_lv": "DEWA LV",
                     "dewa_mv": "DEWA MV",
                     "en50549": "EN50549",
@@ -1244,7 +1244,7 @@
                     "french_60hz": "French 60Hz",
                     "g59_3": "G59/3",
                     "g83_or_g59_according_to_model": "G83 or G59, according to model",
-                    "germany": "GERMANY",
+                    "germany": "Germany",
                     "germany_vde_4110": "Germany VDE 4110",
                     "greece_mainland": "GREECE MAINLAND",
                     "greengrid": "GreenGrid",
@@ -1254,7 +1254,7 @@
                     "iec61727_60hz": "IEC61727_60Hz",
                     "ieee1547_208vac": "IEEE1547 208Vac",
                     "ieee1547_220vac": "IEEE1547 220Vac",
-                    "ieee1547_230vac": "IEEE1547_230VAC",
+                    "ieee1547_230vac": "IEEE1547 230VAC",
                     "ieee1547_240vac": "IEEE1547 240Vac",
                     "india": "India",
                     "india_higher": "India Higher",
@@ -1268,10 +1268,10 @@
                     "northern_ireland": "Northern Ireland",
                     "philippines": "Philippines",
                     "poland": "Poland",
-                    "romania": "ROMANIA",
+                    "romania": "Romania",
                     "slovakia": "Slovakia",
                     "south_africa": "South Africa",
-                    "spain": "SPAIN",
+                    "spain": "Spain",
                     "spainislands": "SpainIslands",
                     "srilanka": "SriLanka",
                     "sweden": "Sweden",
@@ -1285,8 +1285,8 @@
             },
             "select_work_mode": {
                 "state": {
-                    "backup_mode": "backup mode",
-                    "economic_mode": "economic mode",
+                    "backup_mode": "Backup mode",
+                    "economic_mode": "Economic mode",
                     "off_grid_mode": "Off grid mode",
                     "self_use_mode": "Self use mode",
                     "undefined": "Undefined"
@@ -1298,8 +1298,8 @@
             "sell_to_grid_limit_state": {
                 "name": "Sell to grid limit state",
                 "state": {
-                    "active_limitation_fix_limit": "Active limitation - Fix limit",
-                    "active_limitation_minimum_charge_power": "Active limitation - Minimum charge power",
+                    "active_limitation_fix_limit": "Active limitation - fix limit",
+                    "active_limitation_minimum_charge_power": "Active limitation - minimum charge power",
                     "limit_cannot_be_adapted_because_of_other_constraints_with_higher_priority": "Limit cannot be adapted because of other constraints with higher priority",
                     "no_active_limitation": "No active limitation",
                     "not_active_the_controller_has_no_flexibility_left_to_delay_charge_because_the_limitation_is_nearly_zero": "Not active. The controller has no flexibility left to delay charge, because the limitation is nearly zero.",
@@ -1319,45 +1319,45 @@
             },
             "soc_led1": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
             "soc_led2": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
             "soc_led3": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
             "soc_led4": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
             "solve_strategy": {
                 "state": {
-                    "all_constraints": "All Constraints",
+                    "all_constraints": "All constraints",
                     "none": "None",
-                    "optimize_by_keeping_all_inverters_equal": "Optimize By Keeping All Inverters Equal",
-                    "optimize_by_keeping_all_inverters_nearly_equal": "Optimize By Keeping All Inverters Nearly Equal",
-                    "optimize_by_keeping_ess_in_balance": "Optimize by Keeping ESS in Balance",
-                    "optimize_by_keeping_target_direction_and_maximizing_in_order": "Optimize By Keeping Target Direction And Maximizing In Order",
-                    "optimize_by_moving_towards_target": "Optimize By Moving Towards Target",
+                    "optimize_by_keeping_all_inverters_equal": "Optimize by keeping all inverters equal",
+                    "optimize_by_keeping_all_inverters_nearly_equal": "Optimize by keeping all inverters nearly equal",
+                    "optimize_by_keeping_ess_in_balance": "Optimize by keeping ESS in balance",
+                    "optimize_by_keeping_target_direction_and_maximizing_in_order": "Optimize by keeping target direction and maximizing in order",
+                    "optimize_by_moving_towards_target": "Optimize by moving towards target",
                     "undefined": "Undefined"
                 }
             },
@@ -1380,12 +1380,12 @@
             "state_machine": {
                 "name": "State machine",
                 "state": {
-                    "abovereservesoc": "AboveReserveSoc",
-                    "abovetargetsoc": "AboveTargetSoc",
-                    "atreservesoc": "AtReserveSoc",
-                    "attargetsoc": "AtTargetSoc",
-                    "belowreservesoc": "BelowReserveSoc",
-                    "belowtargetsoc": "BelowTargetSoc",
+                    "abovereservesoc": "Above reserve SoC",
+                    "abovetargetsoc": "Above target SoC",
+                    "atreservesoc": "At reserve SoC",
+                    "attargetsoc": "At target SoC",
+                    "belowreservesoc": "Below reserve SoC",
+                    "belowtargetsoc": "Below target SoC",
                     "charge_disabled": "Charging disabled",
                     "charge_paused": "Paused (low surplus)",
                     "charge_resuming": "Waiting for EV",
@@ -1399,20 +1399,20 @@
                     "evaluate_result": "Evaluating result",
                     "finished_energy_session_limit": "Energy limit reached",
                     "finished_ev_stop": "Stopped by EV",
-                    "firmware_update": "FIRMWARE_UPDATE",
-                    "forcechargegrid": "ForceChargeGrid",
-                    "forcechargepv": "ForceChargePv",
-                    "go_running": "GO_RUNNING",
-                    "go_stopped": "GO_STOPPED",
+                    "firmware_update": "Firmware update",
+                    "forcechargegrid": "Force charge grid",
+                    "forcechargepv": "Force charge PV",
+                    "go_running": "Go running",
+                    "go_stopped": "Go stopped",
                     "idle": "Idle",
                     "maintenance": "Maintenance",
                     "measurement_cycle_charging": "Measurement: charging",
                     "measurement_cycle_charging_wait": "Measurement: rest after charge",
                     "measurement_cycle_discharging": "Measurement: discharging",
                     "measurement_cycle_discharging_wait": "Measurement: rest after discharge",
-                    "nolimit": "NoLimit",
+                    "nolimit": "No limit",
                     "not_ready": "Not ready",
-                    "notstarted": "NotStarted",
+                    "notstarted": "Not started",
                     "phase_switch_to_single_phase": "Switching to 1-phase",
                     "phase_switch_to_three_phase": "Switching to 3-phase",
                     "prepare": "Discharging to 0 %",
@@ -1421,17 +1421,17 @@
                     "reference_cycle_charging_wait": "Reference: rest after charge",
                     "reference_cycle_discharging": "Reference: discharging",
                     "reference_cycle_discharging_wait": "Reference: rest after discharge",
-                    "referencecycle": "ReferenceCycle",
-                    "running": "RUNNING",
-                    "startbattery": "StartBattery",
-                    "startbatteryinverter": "StartBatteryInverter",
+                    "referencecycle": "Reference cycle",
+                    "running": "Running",
+                    "startbattery": "Start battery",
+                    "startbatteryinverter": "Start battery inverter",
                     "started": "Started",
-                    "stopbattery": "StopBattery",
-                    "stopbatteryinverter": "StopBatteryInverter",
+                    "stopbattery": "Stop battery",
+                    "stopbatteryinverter": "Stop battery inverter",
                     "stopped": "Stopped",
                     "undefined": "Undefined",
-                    "withinlowertargetsocboundaries": "WithinLowerTargetSocBoundaries",
-                    "withinuppertargetsocboundaries": "WithinUpperTargetSocBoundaries"
+                    "withinlowertargetsocboundaries": "Within lower target SoC boundaries",
+                    "withinuppertargetsocboundaries": "Within upper target SoC boundaries"
                 }
             },
             "status": {
@@ -1459,9 +1459,9 @@
             },
             "system_led": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
@@ -1479,30 +1479,30 @@
             },
             "v2_apm_enable_pf_overfrequenzy_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "v2_apm_enable_pf_underfrequenzy_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "v2_apm_enable_pu_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "v2_apm_pu_output_response_mode": {
                 "state": {
                     "disable": "Disable",
-                    "gradient_control": "Gradient Control",
-                    "pt-1_behaviour": "PT-1 Behaviour",
+                    "gradient_control": "Gradient control",
+                    "pt-1_behaviour": "PT-1 behaviour",
                     "undefined": "Undefined"
                 }
             },
@@ -1551,7 +1551,7 @@
             "v2_rpm_cos_phi_p_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope Model",
+                    "slope_model": "Slope model",
                     "undefined": "Undefined"
                 }
             },
@@ -1564,43 +1564,43 @@
             },
             "v2_rpm_enable_curve_cos_phi_p": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "v2_rpm_enable_fixed_q": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "v2_rpm_enable_qp_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
             "v2_rpm_qp_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope Model",
+                    "slope_model": "Slope model",
                     "undefined": "Undefined"
                 }
             },
             "v2_rpm_qu_curve_mode": {
                 "state": {
                     "basic": "Basic",
-                    "slope_model": "Slope Model",
+                    "slope_model": "Slope model",
                     "undefined": "Undefined"
                 }
             },
             "v2_rpm_qu_enable_qu_curve": {
                 "state": {
-                    "disable_curve": "Disable Curve",
-                    "enable_curve": "Enable Curve",
+                    "disable_curve": "Disable curve",
+                    "enable_curve": "Enable curve",
                     "undefined": "Undefined"
                 }
             },
@@ -1614,66 +1614,66 @@
             "v2_vrt_active_power_recovery_mode": {
                 "state": {
                     "disable": "Disable",
-                    "gradient_control": "Gradient Control",
-                    "pt-1_behaviour": "PT-1 Behaviour",
+                    "gradient_control": "Gradient control",
+                    "pt-1_behaviour": "PT-1 behaviour",
                     "undefined": "Undefined"
                 }
             },
             "v2_vrt_current_distribution_mode": {
                 "state": {
-                    "active_power_priority_mode": "Active Power Priority Mode",
-                    "constant_current_mode": "Constant Current Mode",
-                    "reactive_power_priority_mode": "Reactive Power Priority Mode",
+                    "active_power_priority_mode": "Active power priority mode",
+                    "constant_current_mode": "Constant current mode",
+                    "reactive_power_priority_mode": "Reactive power priority mode",
                     "undefined": "Undefined"
                 }
             },
             "v2_vrt_reactive_power_recovery_mode_end": {
                 "state": {
                     "disable": "Disable",
-                    "gradient_control": "Gradient Control",
-                    "pt-1_behaviour": "PT-1 Behaviour",
+                    "gradient_control": "Gradient control",
+                    "pt-1_behaviour": "PT-1 behaviour",
                     "undefined": "Undefined"
                 }
             },
             "wave_form_detection": {
                 "state": {
-                    "off-grid_operation_is_prioritized_with_high_precision": "Off-Grid operation is prioritized with high precision",
-                    "off-grid_operation_is_prioritized_with_low_precision": "Off-Grid operation is prioritized with low precision",
+                    "off-grid_operation_is_prioritized_with_high_precision": "Off-grid operation is prioritized with high precision",
+                    "off-grid_operation_is_prioritized_with_low_precision": "Off-grid operation is prioritized with low precision",
                     "undefined": "Undefined",
-                    "vde_4110_ride_through_operation_is_prioritized": "VDE 4110 Ride Through operation is prioritized"
+                    "vde_4110_ride_through_operation_is_prioritized": "VDE 4110 ride through operation is prioritized"
                 }
             },
             "wifi_led_state": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_off": "Led Off",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_off": "LED off",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
             "wifi_or_lan_switch": {
                 "state": {
-                    "led_flash": "Led flash",
-                    "led_on": "Led On",
+                    "led_flash": "LED flash",
+                    "led_on": "LED on",
                     "undefined": "Undefined"
                 }
             },
             "wmeter_connect_check_flag": {
                 "state": {
                     "checking": "Checking",
-                    "stop_checking": "Stop Checking",
+                    "stop_checking": "Stop checking",
                     "undefined": "Undefined",
                     "wait_for_check": "Wait for check"
                 }
             },
             "work_mode": {
                 "state": {
-                    "cut_off_all_the_connection_to_inverter": "cut off all the connection to Inverter",
-                    "fault_fault_mode_something_is_in_fault_mode": "Fault,fault mode,something is in fault mode",
+                    "cut_off_all_the_connection_to_inverter": "Cut off all the connection to inverter",
+                    "fault_fault_mode_something_is_in_fault_mode": "Fault, fault mode, something is in fault mode",
                     "inverter_upgrade": "Inverter upgrade",
                     "power_on_self-check_of_inverter": "Power on self-check of inverter",
-                    "pv_inputs_to_inverter_first_battery_inputs_to_inverter_second_inverter_work_as_ac_source": "PV inputs to Inverter(First),Battery inputs to Inverter(Second),Inverter work as AC source",
-                    "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV inputs to Inverter,Inverter outputs to Grid",
+                    "pv_inputs_to_inverter_first_battery_inputs_to_inverter_second_inverter_work_as_ac_source": "PV inputs to inverter(first), battery inputs to inverter(second), inverter work as AC source",
+                    "pv_inputs_to_inverter_inverter_outputs_to_grid": "PV inputs to inverter, inverter outputs to grid",
                     "undefined": "Undefined"
                 }
             },
