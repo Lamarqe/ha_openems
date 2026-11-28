@@ -478,6 +478,70 @@ async def test_reconfigure_other_system(
     assert result["reason"] == "unique_id_mismatch"
 
 
+@pytest.mark.parametrize(
+    ("method", "error", "errors"),
+    [
+        pytest.param(
+            "connect",
+            OpenEMSAuthError("rejected"),
+            {CONF_BASE: "invalid_auth"},
+            id="login_rejected",
+        ),
+        pytest.param(
+            "connect",
+            OpenEMSConnectionError("refused"),
+            {CONF_BASE: "cannot_connect"},
+            id="unreachable",
+        ),
+        pytest.param(
+            "connect", RuntimeError("bug"), {CONF_BASE: "unknown"}, id="unexpected"
+        ),
+        pytest.param(
+            "read_edges",
+            OpenEMSError("internal"),
+            {CONF_BASE: "cannot_read_components"},
+            id="edges_error",
+        ),
+        pytest.param(
+            "read_edge_hostname",
+            OpenEMSError("internal"),
+            {CONF_BASE: "cannot_read_components"},
+            id="hostname_error",
+        ),
+    ],
+)
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_reconfigure_errors(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    mock_openems_client: MagicMock,
+    method: str,
+    error: Exception,
+    errors: dict[str, str],
+) -> None:
+    """Reconfiguration errors are shown in the form, the flow recovers."""
+    mock_config_entry.add_to_hass(hass)
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+    getattr(mock_openems_client, method).side_effect = error
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**USER_INPUT, CONF_HOST: "192.0.2.2"}
+    )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "reconfigure"
+    assert result["errors"] == errors
+
+    getattr(mock_openems_client, method).side_effect = None
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**USER_INPUT, CONF_HOST: "192.0.2.2"}
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert mock_config_entry.data[CONF_HOST] == "192.0.2.2"
+
+
 @pytest.mark.usefixtures("mock_setup_entry")
 async def test_reauth(
     hass: HomeAssistant,
