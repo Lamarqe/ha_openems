@@ -1,12 +1,33 @@
 """Base entity of the channel based OpenEMS platforms."""
 
-from typing import override
+from typing import TypedDict, override
 
 from openems_client.openems import OpenEMSDataHandler
 
 from homeassistant.core import callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity, EntityDescription
+from homeassistant.helpers.typing import UNDEFINED, UndefinedType
+
+
+class ChannelDescriptionFields(TypedDict):
+    """Entity description fields shared by all channel entities."""
+
+    key: str
+    entity_registry_enabled_default: bool
+    name: str | UndefinedType | None
+    translation_key: str
+
+
+def channel_description_fields(channel: OpenEMSDataHandler) -> ChannelDescriptionFields:
+    """Return the entity description fields of a channel."""
+    return ChannelDescriptionFields(
+        key=channel.unique_id,
+        entity_registry_enabled_default=channel.primary,
+        # primary channels have a translated name, others a generated one
+        name=UNDEFINED if channel.primary else channel.display_name,
+        translation_key=channel.key,
+    )
 
 
 class OpenEMSChannelEntity[ChannelT: OpenEMSDataHandler](Entity):

@@ -18,10 +18,9 @@ from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
-from homeassistant.helpers.typing import UNDEFINED
 
 from .const import CONF_ADVANCED_OPTIONS, CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING
-from .entity import OpenEMSChannelEntity
+from .entity import OpenEMSChannelEntity, channel_description_fields
 from .helpers_ha import OpenEMSConfigEntry, component_device
 
 _LOGGER = logging.getLogger(__name__)
@@ -69,13 +68,9 @@ async def async_setup_entry(
             OpenEMSSensorEntity(
                 channel,
                 OpenEMSSensorDescription(
-                    key=channel.unique_id,
-                    entity_registry_enabled_default=channel.primary,
-                    # primary channels have a translated name, others a generated one
-                    name=UNDEFINED if channel.primary else channel.display_name,
+                    **channel_description_fields(channel),
                     device_class=SensorDeviceClass.ENUM,
                     options=channel.option_keys,
-                    translation_key=channel.key,
                 ),
                 device,
             )
@@ -85,16 +80,12 @@ async def async_setup_entry(
             OpenEMSSensorEntity(
                 channel,
                 OpenEMSSensorDescription(
-                    key=channel.unique_id,
-                    entity_registry_enabled_default=channel.primary,
-                    # primary channels have a translated name, others a generated one
-                    name=UNDEFINED if channel.primary else channel.display_name,
+                    **channel_description_fields(channel),
                     device_class=DEVICE_CLASSES.get(channel.quantity)
                     if channel.quantity
                     else None,
                     state_class=_state_class(channel),
                     native_unit_of_measurement=channel.unit,
-                    translation_key=channel.key,
                     ignore_decreasing=ignore_decreasing,
                 ),
                 device,
@@ -105,11 +96,7 @@ async def async_setup_entry(
             OpenEMSSensorEntity(
                 channel,
                 OpenEMSSensorDescription(
-                    key=channel.unique_id,
-                    entity_registry_enabled_default=channel.primary,
-                    # primary channels have a translated name, others a generated one
-                    name=UNDEFINED if channel.primary else channel.display_name,
-                    translation_key=channel.key,
+                    **channel_description_fields(channel),
                     # text channels describe the devices, eg versions and serial numbers
                     entity_category=EntityCategory.DIAGNOSTIC,
                 ),
