@@ -32,6 +32,7 @@ DEVICE_CLASSES: dict[Quantity, SensorDeviceClass] = {
     Quantity.CURRENT: SensorDeviceClass.CURRENT,
     Quantity.DURATION: SensorDeviceClass.DURATION,
     Quantity.ENERGY: SensorDeviceClass.ENERGY,
+    Quantity.ENERGY_STORAGE: SensorDeviceClass.ENERGY_STORAGE,
     Quantity.FREQUENCY: SensorDeviceClass.FREQUENCY,
     Quantity.POWER: SensorDeviceClass.POWER,
     Quantity.PRESSURE: SensorDeviceClass.PRESSURE,
@@ -45,11 +46,9 @@ DEVICE_CLASSES: dict[Quantity, SensorDeviceClass] = {
 def _state_class(channel: OpenEMSDataHandler) -> SensorStateClass | None:
     if channel.cumulative:
         return SensorStateClass.TOTAL_INCREASING
-    if channel.quantity is Quantity.ENERGY:
-        return SensorStateClass.TOTAL
     if channel.measurement:
         return SensorStateClass.MEASUREMENT
-    # codes, IDs and settings have no statistics
+    # codes, IDs, settings and energy values which are no counter have no statistics
     return None
 
 
