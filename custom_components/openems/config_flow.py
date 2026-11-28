@@ -225,6 +225,10 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             except OpenEMSError:
                 errors[CONF_BASE] = "cannot_connect"
                 return self._show_form(step_id, user_input, errors)
+            except Exception:
+                _LOGGER.exception("Unexpected error while connecting")
+                errors[CONF_BASE] = "unknown"
+                return self._show_form(step_id, user_input, errors)
 
             try:
                 edges = await client.read_edges()
