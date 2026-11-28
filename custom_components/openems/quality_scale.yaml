@@ -108,10 +108,10 @@ rules:
       There are no issues the user has to act on, a rejected login starts the
       reauthentication flow.
   stale-devices:
-    status: todo
+    status: done
     comment: |
-      Devices of removed components can be removed manually only, see the
-      edgeConfig listener.
+      Devices of components which are no longer part of the edge configuration
+      are removed during the setup.
 
   # Platinum
   async-dependency: done
