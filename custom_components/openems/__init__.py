@@ -162,8 +162,6 @@ async def async_setup_entry(
         backend.the_edge.add_version_listener(_update_sw_version)
     )
 
-    # Components without primary channels start with a disabled device.
-    # Entities are only created for components with an enabled device.
     component_device_ids: list[str] = []
     enabled_components: list[OpenEMSComponent] = []
     for component in backend.the_edge.components.values():
@@ -181,7 +179,6 @@ async def async_setup_entry(
             enabled_components.append(component)
         component_device_ids.append(component_device_entry.id)
 
-    # devices of components which are not part of the edge configuration anymore
     current_device_ids = {edge_device_entry.id, *component_device_ids}
     for device_entry in dr.async_entries_for_config_entry(
         device_registry, config_entry.entry_id
@@ -491,9 +488,7 @@ async def async_remove_config_entry_device(
     """Handle user request to remove a (stale) device."""
     edge = entry.runtime_data.backend.the_edge
     if (c.DOMAIN, edge.hostname) in device_entry.identifiers:
-        # main device of the edge
         return False
-    # allow removal of components, which are not part of the edge anymore
     return not any(
         component_identifier(component) in device_entry.identifiers
         for component in edge.components.values()

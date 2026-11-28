@@ -418,7 +418,6 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                     _LOGGER.exception("Unexpected error during reauthentication")
                     errors[CONF_BASE] = "unknown"
                 else:
-                    # the credentials must belong to the system of the entry
                     await self.async_set_unique_id(hostname)  # pylint: disable=home-assistant-unique-id-ip-based
                     self._abort_if_unique_id_mismatch()
                     return self.async_update_reload_and_abort(
