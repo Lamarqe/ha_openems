@@ -103,6 +103,12 @@ async def test_user_flow(hass: HomeAssistant, mock_setup_entry: AsyncMock) -> No
             id="login_error",
         ),
         pytest.param(
+            "connect",
+            RuntimeError("bug"),
+            {CONF_BASE: "unknown"},
+            id="login_unexpected",
+        ),
+        pytest.param(
             "read_edges",
             OpenEMSError("internal"),
             {CONF_BASE: "cannot_read_components"},
