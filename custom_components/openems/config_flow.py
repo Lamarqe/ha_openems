@@ -79,7 +79,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         """Define the config flow input options."""
         if not user_input:
             user_input = {}
-        collapased = user_input.get(CONF_TYPE) == CONN_TYPE_DIRECT_EDGE
+        conn_type = user_input.get(CONF_TYPE, CONN_TYPE_DIRECT_EDGE)
         schema: probatio.Schema = probatio.Schema(
             {
                 probatio.Optional(
@@ -94,10 +94,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                     probatio.Schema(
                         {
                             probatio.Required(
-                                CONF_TYPE,
-                                default=user_input.get(
-                                    CONF_TYPE, CONN_TYPE_DIRECT_EDGE
-                                ),
+                                CONF_TYPE, default=conn_type
                             ): SelectSelector(
                                 SelectSelectorConfig(
                                     options=[
@@ -117,7 +114,8 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                             ): str,
                         }
                     ),
-                    SectionConfig(collapsed=collapased),
+                    # only the default connection type needs no more options
+                    SectionConfig(collapsed=conn_type == CONN_TYPE_DIRECT_EDGE),
                 ),
             }
         )
@@ -173,21 +171,20 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         errors: dict[str, str] = {}
         more_options = user_input.pop(c.CONF_MORE_OPTIONS, {})
         user_input.update(more_options)
+        for key in (CONF_HOST, CONF_URL):
+            if key in user_input:
+                user_input[key] = user_input[key].strip()
 
-        if (
-            user_input[CONF_TYPE]
-            in (
-                CONN_TYPE_DIRECT_EDGE,
-                CONN_TYPE_LOCAL_FEMS,
-                CONN_TYPE_LOCAL_OPENEMS,
-            )
-            and not user_input.get(CONF_HOST, "").strip()
-        ):
+        if user_input[CONF_TYPE] in (
+            CONN_TYPE_DIRECT_EDGE,
+            CONN_TYPE_LOCAL_FEMS,
+            CONN_TYPE_LOCAL_OPENEMS,
+        ) and not user_input.get(CONF_HOST):
             errors[CONF_HOST] = "host_missing"
             return self._show_form(step_id, user_input, errors)
 
         if user_input[CONF_TYPE] == CONN_TYPE_CUSTOM_URL:
-            if not user_input.get(CONF_URL, "").strip():
+            if not user_input.get(CONF_URL):
                 errors[c.CONF_MORE_OPTIONS] = "custom_url_missing"
                 return self._show_form(step_id, user_input, errors)
 
@@ -249,7 +246,6 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                     step_id="edges", data_schema=self._step_edges_data_schema()
                 )
 
-            # single edge backend, all required data has been received
             if not edges:
                 errors[CONF_BASE] = "no_edges"
                 return self._show_form(step_id, user_input, errors)
@@ -304,13 +300,12 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         if self.source == SOURCE_RECONFIGURE:
             self._abort_if_unique_id_mismatch()
             reconfigure_entry = self._get_reconfigure_entry()
-            # the connection may point to another edge now, so read its configuration again
+            # plain OpenEMS edges may share a default hostname, so drop the cache
             await component_store(self.hass, reconfigure_entry.entry_id).async_remove()
             return self.async_update_reload_and_abort(
                 entry=reconfigure_entry, data=self._config_data
             )
 
-        # no reconfigure. Create new entry instead
         self._abort_if_hostname_in_use(hostname)
         self._abort_if_unique_id_configured()
         # initialize options with default settings
@@ -321,7 +316,6 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             },
         }
 
-        # Create meaningful entry title, alter strategy based on selected options
         title: str = ""
         if self._config_data[CONF_TYPE] in (
             CONN_TYPE_DIRECT_EDGE,
@@ -354,6 +348,8 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                 try:
                     await client.connect()
                     hostname = await client.read_edge_hostname(edge_id)
+                except OpenEMSAuthError:
+                    errors[CONF_BASE] = "invalid_auth"
                 except OpenEMSError:
                     errors[c.CONF_EDGES] = "error_processing_edge"
                 except Exception:
