@@ -49,8 +49,9 @@ rules:
   log-when-unavailable:
     status: done
     comment: |
-      The client library logs the connection loss and the reconnect once each,
-      at info level.
+      The client library logs at info level once when an established connection
+      is lost and once when it is back. Failed reconnects are logged at debug
+      level.
   parallel-updates: done
   reauthentication-flow: done
   test-coverage: done
