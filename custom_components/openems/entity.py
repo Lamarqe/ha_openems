@@ -35,7 +35,7 @@ class OpenEMSChannelEntity[ChannelT: OpenEMSDataHandler](Entity):
     @callback
     def _handle_channel_update(self) -> None:
         """Write the state after a value or availability change of the channel."""
-        self.async_schedule_update_ha_state()
+        self.async_write_ha_state()
 
     @override
     async def async_added_to_hass(self) -> None:
