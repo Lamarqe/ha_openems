@@ -124,7 +124,7 @@ class OpenEMSChannel(OpenEMSDataHandler):
 
     def handle_data_update(self, channel_name, value: str | float | None) -> None:
         """Handle a data update from the backend."""
-        if value is not None and isinstance(value, int):
+        if value is not None and isinstance(value, (int, float)):
             if self.options is not None:
                 self.handle_current_value(self.options.get(value))
             else:
@@ -133,9 +133,9 @@ class OpenEMSChannel(OpenEMSDataHandler):
             self.handle_current_value(None)
 
     @property
-    def native_value(self) -> str | int | None:
+    def native_value(self) -> str | int | float | None:
         """Return the value of the sensor."""
-        if isinstance(self._current_value, (str, int)):
+        if isinstance(self._current_value, (str, int, float)):
             return self._current_value
 
         return None
