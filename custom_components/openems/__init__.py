@@ -20,7 +20,11 @@ from homeassistant.exceptions import (
     ConfigEntryError,
     ConfigEntryNotReady,
 )
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import (
+    device_registry as dr,
+    entity_registry as er,
+    issue_registry as ir,
+)
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.entity_registry import async_migrate_entries
@@ -125,6 +129,7 @@ async def async_setup_entry(
         config_entry.unique_id is not None
         and backend.the_edge.hostname != config_entry.unique_id
     ):
+        _async_create_hostname_issue(hass, config_entry, backend.the_edge.hostname)
         raise ConfigEntryError(
             translation_domain=c.DOMAIN,
             translation_key="hostname_changed",
@@ -133,6 +138,7 @@ async def async_setup_entry(
                 "new_hostname": backend.the_edge.hostname,
             },
         )
+    ir.async_delete_issue(hass, c.DOMAIN, _hostname_issue_id(config_entry))
     if not cached:
         await store.async_save(components)
 
@@ -230,6 +236,30 @@ async def async_setup_entry(
         )
 
 
+def _hostname_issue_id(config_entry: OpenEMSConfigEntry) -> str:
+    return f"hostname_changed_{config_entry.entry_id}"
+
+
+@callback
+def _async_create_hostname_issue(
+    hass: HomeAssistant, config_entry: OpenEMSConfigEntry, new_hostname: str
+) -> None:
+    """Ask the user to resolve a hostname which differs from the one of the entry."""
+    ir.async_create_issue(
+        hass,
+        c.DOMAIN,
+        _hostname_issue_id(config_entry),
+        is_fixable=False,
+        severity=ir.IssueSeverity.ERROR,
+        translation_key="hostname_changed",
+        translation_placeholders={
+            "title": config_entry.title,
+            "hostname": str(config_entry.unique_id),
+            "new_hostname": new_hostname,
+        },
+    )
+
+
 async def _async_check_edge_components(
     hass: HomeAssistant,
     config_entry: OpenEMSConfigEntry,
@@ -286,6 +316,7 @@ async def async_remove_entry(
 ) -> None:
     """Remove the cached edge configuration of a removed config entry."""
     await component_store(hass, config_entry.entry_id).async_remove()
+    ir.async_delete_issue(hass, c.DOMAIN, _hostname_issue_id(config_entry))
 
 
 async def async_migrate_entry(
