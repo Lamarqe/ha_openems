@@ -17,6 +17,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry, snapshot_platform
 
+from .conftest import fake_connection, component_updates
+
 FORCE_CHARGE_MIN_POWER = "number.fems12345_ctrlevcs0_force_charge_min_power"
 
 
@@ -49,8 +51,7 @@ async def test_set_value(
     hass: HomeAssistant, mock_openems_client: MagicMock, phases: int, sent: float
 ) -> None:
     """Setting a value sends it unscaled, the force charge power is per phase."""
-    rpc_server = mock_openems_client.backend.connection.rpc_server
-    rpc_server.push_current_data({"evcs0/Phases": phases})
+    fake_connection(mock_openems_client).push_current_data({"evcs0/Phases": phases})
     await hass.async_block_till_done()
 
     await hass.services.async_call(
@@ -60,7 +61,7 @@ async def test_set_value(
         blocking=True,
     )
 
-    assert rpc_server.component_updates() == [
+    assert component_updates(mock_openems_client) == [
         ("ctrlEvcs0", {"forceChargeMinPower": sent})
     ]
 
@@ -73,7 +74,7 @@ async def test_limits_follow_referenced_channels(
     state = hass.states.get(FORCE_CHARGE_MIN_POWER)
     assert (state.attributes[ATTR_MIN], state.attributes[ATTR_MAX]) == (4200, 22100)
 
-    mock_openems_client.backend.connection.rpc_server.push_current_data(
+    fake_connection(mock_openems_client).push_current_data(
         {"evcs0/MaximumHardwarePower": 11040}
     )
     await hass.async_block_till_done()

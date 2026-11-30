@@ -11,6 +11,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry, snapshot_platform
 
+from .conftest import fake_connection
+
 GRID_BUY_ENERGY = "sensor.fems12345_sum_grid_buy_active_energy"
 GRID_POWER = "sensor.fems12345_sum_grid_active_power"
 
@@ -37,18 +39,18 @@ async def test_state_follows_channel_data(
     hass: HomeAssistant, mock_openems_client: MagicMock
 ) -> None:
     """Channel data sent by the edge updates the state."""
-    connection = mock_openems_client.backend.connection
+    connection = fake_connection(mock_openems_client)
 
-    connection.rpc_server.push_current_data({"_sum/GridActivePower": 1500})
+    connection.push_current_data({"_sum/GridActivePower": 1500})
     await hass.async_block_till_done()
     assert hass.states.get(GRID_POWER).state == "1500"
 
     # the library reports the connection loss, the entities become unavailable
-    connection.enable_reconnect.call_args.args[0]()
+    connection.lose_connection()
     await hass.async_block_till_done()
     assert hass.states.get(GRID_POWER).state == STATE_UNAVAILABLE
 
-    connection.rpc_server.push_current_data({"_sum/GridActivePower": 1600})
+    connection.push_current_data({"_sum/GridActivePower": 1600})
     await hass.async_block_till_done()
     assert hass.states.get(GRID_POWER).state == "1600"
 
@@ -72,7 +74,7 @@ async def test_decreasing_total_increasing_value(
     hass: HomeAssistant, mock_openems_client: MagicMock, expected: str
 ) -> None:
     """A decreasing total increasing value is dropped if the option is set."""
-    mock_openems_client.backend.connection.rpc_server.push_current_data(
+    fake_connection(mock_openems_client).push_current_data(
         {"_sum/GridBuyActiveEnergy": 7000000}
     )
     await hass.async_block_till_done()

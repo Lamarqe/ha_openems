@@ -4,6 +4,7 @@ from datetime import time
 from typing import Any
 from unittest.mock import MagicMock
 
+from openems_client.exceptions import OpenEMSConnectionError
 import pytest
 
 from custom_components.openems.const import DOMAIN
@@ -26,6 +27,8 @@ from homeassistant.components.time import (
 from homeassistant.const import ATTR_ENTITY_ID, SERVICE_TURN_ON
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
+
+from .conftest import fake_connection
 
 
 @pytest.mark.parametrize(
@@ -71,7 +74,9 @@ async def test_write_error(
     data: dict[str, Any],
 ) -> None:
     """A value which cannot be written raises a translated error."""
-    mock_openems_client.backend.connection.rpc_server.connected = False
+    fake_connection(mock_openems_client).set_result(
+        "updateComponentConfig", OpenEMSConnectionError("not received")
+    )
 
     with pytest.raises(HomeAssistantError) as exc_info:
         await hass.services.async_call(

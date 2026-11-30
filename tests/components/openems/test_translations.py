@@ -8,6 +8,7 @@ from unittest.mock import MagicMock
 from openems_client import openems
 from openems_client.model import ChannelKind, channel_key
 from openems_client.openems import CONFIG
+from openems_client.testing import FakeConnection
 import pytest
 from yarl import URL
 
@@ -61,9 +62,6 @@ def test_select_options_are_available_for_selectors(file_name: str) -> None:
 
 def test_heat_pump_sg_ready_translations() -> None:
     """SG-Ready heat pump select and status options have translations (issue #61)."""
-    backend = MagicMock()
-    backend.multi_edge = False
-    backend.connection.conn_url = URL("ws://192.0.2.1:8085/websocket")
     channels = [
         # enum properties are reported by OpenEMS as STRING without options
         {"id": "_PropertyMode", "type": "STRING", "unit": "", "accessMode": "RO"},
@@ -88,14 +86,15 @@ def test_heat_pump_sg_ready_translations() -> None:
             },
         },
     ]
-    edge = openems.OpenEMSEdge(
-        backend,
+    edge = openems.OpenEMSBackend(
+        FakeConnection(),
         "0",
+        False,
         {
             "_host": {"Hostname": "fems12345"},
             "ctrlIoHeatPump0": {"properties": {}, "channels": channels},
         },
-    )
+    ).the_edge
     component = edge.components["ctrlIoHeatPump0"]
     strings = _load_json("strings.json")["entity"]
 

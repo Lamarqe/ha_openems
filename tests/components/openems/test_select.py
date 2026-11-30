@@ -15,6 +15,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry, snapshot_platform
 
+from .conftest import component_updates
+
 
 @pytest.fixture
 def platforms() -> list[Platform]:
@@ -48,6 +50,6 @@ async def test_select_option(
         blocking=True,
     )
 
-    assert mock_openems_client.backend.connection.rpc_server.component_updates() == [
+    assert component_updates(mock_openems_client) == [
         ("ctrlGridOptimizedCharge0", {"mode": "AUTOMATIC"})
     ]
