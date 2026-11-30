@@ -279,12 +279,12 @@ async def _async_check_edge_components(
             err,
         )
         return
-    if components["_host"]["Hostname"] != cached["_host"]["Hostname"]:
+    if change.hostname is not None:
         # the setup reads the configuration again and refuses the new hostname
         _LOGGER.warning(
             "Edge %s reports the hostname %s now, not setting it up again",
             backend.the_edge.hostname,
-            components["_host"]["Hostname"],
+            change.hostname,
         )
         await component_store(hass, config_entry.entry_id).async_remove()
         hass.config_entries.async_schedule_reload(config_entry.entry_id)
