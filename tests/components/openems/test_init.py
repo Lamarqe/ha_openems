@@ -391,6 +391,31 @@ async def test_component_devices_keep_the_choice_of_the_user(
     assert entity_registry.async_get(ESS_SOC)
 
 
+async def test_component_device_enabled_with_primary_channels(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    entity_registry: er.EntityRegistry,
+    mock_config_entry: MockConfigEntry,
+    mock_openems_client: MagicMock,
+) -> None:
+    """A device the integration disabled is enabled once its component has primary channels."""
+    mock_config_entry.add_to_hass(hass)
+    device_registry.async_get_or_create(
+        config_entry_id=mock_config_entry.entry_id,
+        identifiers={(DOMAIN, f"{HOSTNAME} ess0")},
+        disabled_by=dr.DeviceEntryDisabler.INTEGRATION,
+    )
+
+    await setup_integration(hass, mock_config_entry)
+
+    ess = device_registry.async_get_device_by_identifier(
+        (DOMAIN, f"{HOSTNAME} ess0"), mock_config_entry.entry_id
+    )
+    assert ess.disabled_by is None
+    assert entity_registry.async_get(ESS_SOC)
+    assert mock_openems_client.create_backend.call_count == 1
+
+
 async def test_disabling_component_device_with_entities(
     hass: HomeAssistant,
     device_registry: dr.DeviceRegistry,
@@ -466,7 +491,7 @@ async def _remove_device(
     device_registry: dr.DeviceRegistry,
     entry: MockConfigEntry,
     identifier: str,
-) -> bool:
+) -> dict[str, Any]:
     device = device_registry.async_get_or_create(
         config_entry_id=entry.entry_id, identifiers={(DOMAIN, identifier)}
     )
@@ -479,7 +504,8 @@ async def _remove_device(
             "device_id": device.id,
         }
     )
-    return (await client.receive_json())["success"]
+    response: dict[str, Any] = await client.receive_json()
+    return response
 
 
 @pytest.mark.parametrize(
@@ -500,12 +526,10 @@ async def test_remove_device(
     removable: bool,
 ) -> None:
     """Only devices of components which are not part of the edge anymore are removable."""
-    assert (
-        await _remove_device(
-            hass, hass_ws_client, device_registry, init_integration, identifier
-        )
-        is removable
+    response = await _remove_device(
+        hass, hass_ws_client, device_registry, init_integration, identifier
     )
+    assert response["success"] is removable
 
 
 @pytest.mark.parametrize("multi_edge", [True])
@@ -528,11 +552,29 @@ async def test_remove_device_multi_edge(
     removable: bool,
 ) -> None:
     """Identifiers containing the edge ID are compared as a whole."""
-    assert (
-        await _remove_device(
-            hass, hass_ws_client, device_registry, init_integration, identifier
-        )
-        is removable
+    response = await _remove_device(
+        hass, hass_ws_client, device_registry, init_integration, identifier
+    )
+    assert response["success"] is removable
+
+
+async def test_remove_device_while_not_loaded(
+    hass: HomeAssistant,
+    hass_ws_client: WebSocketGenerator,
+    device_registry: dr.DeviceRegistry,
+    mock_config_entry: MockConfigEntry,
+    mock_openems_client: MagicMock,
+) -> None:
+    """Without a loaded entry there is nothing to compare with, devices are kept."""
+    mock_openems_client.connect.side_effect = OpenEMSConnectionError("unreachable")
+    await setup_integration(hass, mock_config_entry)
+
+    response = await _remove_device(
+        hass, hass_ws_client, device_registry, mock_config_entry, f"{HOSTNAME} meter1"
+    )
+
+    assert response["error"]["message"] == (
+        "Failed to remove device entry, rejected by integration"
     )
 
 

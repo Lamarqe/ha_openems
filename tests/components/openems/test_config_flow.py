@@ -269,22 +269,41 @@ async def test_user_flow_strips_host(hass: HomeAssistant) -> None:
     assert result["result"].unique_id == HOSTNAME
 
 
+@pytest.mark.parametrize(
+    ("user_input", "errors"),
+    [
+        pytest.param(USER_INPUT, {CONF_HOST: "invalid_host"}, id="host"),
+        pytest.param(
+            {
+                **USER_INPUT,
+                CONF_MORE_OPTIONS: {
+                    CONF_TYPE: "custom_url",
+                    CONF_URL: "ws://myserver.example.com:8085/openems-backend-ui",
+                },
+            },
+            {CONF_URL: "invalid_url"},
+            id="custom_url",
+        ),
+    ],
+)
 @pytest.mark.usefixtures("mock_openems_client", "mock_setup_entry")
-async def test_user_flow_invalid_host(hass: HomeAssistant) -> None:
-    """A host the client rejects is shown as invalid."""
+async def test_user_flow_invalid_host(
+    hass: HomeAssistant, user_input: dict[str, Any], errors: dict[str, str]
+) -> None:
+    """An address the client rejects is shown at the field in use."""
     result = await _start_user_flow(hass)
     with patch(
         "custom_components.openems.config_flow.OpenEMSClient",
-        side_effect=ValueError("invalid host"),
+        side_effect=ValueError("invalid address"),
     ):
         result = await hass.config_entries.flow.async_configure(
-            result["flow_id"], USER_INPUT
+            result["flow_id"], user_input
         )
 
-    assert result["errors"] == {CONF_HOST: "invalid_host"}
+    assert result["errors"] == errors
 
     result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], USER_INPUT
+        result["flow_id"], user_input
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
 
@@ -497,12 +516,40 @@ async def test_multi_edge_flow_already_configured(
 
 
 @pytest.mark.parametrize("multi_edge", [True])
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_multi_edge_flow_rejected_login(
+    hass: HomeAssistant, mock_openems_client: MagicMock
+) -> None:
+    """A rejected login in the edges step returns to the form with the credentials."""
+    result = await _start_user_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], WEB_FENECON_INPUT
+    )
+    mock_openems_client.read_edge_hostname.side_effect = OpenEMSAuthError("rejected")
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_EDGES: EDGE_ID}
+    )
+
+    assert result["step_id"] == "user"
+    assert result["errors"] == {CONF_BASE: "invalid_auth"}
+
+    mock_openems_client.read_edge_hostname.side_effect = None
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], WEB_FENECON_INPUT
+    )
+    assert result["step_id"] == "edges"
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_EDGES: EDGE_ID}
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == f"{HOSTNAME} {EDGE_ID}"
+
+
+@pytest.mark.parametrize("multi_edge", [True])
 @pytest.mark.parametrize(
     ("error", "errors"),
     [
-        pytest.param(
-            OpenEMSAuthError("rejected"), {CONF_BASE: "invalid_auth"}, id="rejected"
-        ),
         pytest.param(
             OpenEMSError("internal"), {CONF_EDGES: "error_processing_edge"}, id="error"
         ),

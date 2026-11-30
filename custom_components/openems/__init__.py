@@ -13,6 +13,7 @@ from openems_client.exceptions import (
 )
 from openems_client.openems import CONFIG, OpenEMSBackend, OpenEMSComponent
 
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_HOST, CONF_TYPE, Platform
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import (
@@ -171,7 +172,7 @@ async def async_setup_entry(
     component_device_ids: list[str] = []
     enabled_components: list[OpenEMSComponent] = []
     for component in backend.the_edge.components.values():
-        # disabled_by only applies to new devices, existing ones keep the user's choice
+        # disabled_by only applies to new devices, existing ones keep their state
         component_device_entry: dr.DeviceEntry = device_registry.async_get_or_create(
             config_entry_id=config_entry.entry_id,
             disabled_by=(
@@ -181,6 +182,17 @@ async def async_setup_entry(
             ),
             **component_device(edge_device_entry, component),
         )
+        # a component may gain primary channels, eg with a newer library version
+        if (
+            component.has_primary_channels
+            and component_device_entry.disabled_by is dr.DeviceEntryDisabler.INTEGRATION
+            and (
+                enabled_entry := device_registry.async_update_device(
+                    component_device_entry.id, disabled_by=None
+                )
+            )
+        ):
+            component_device_entry = enabled_entry
         if not component_device_entry.disabled:
             enabled_components.append(component)
         component_device_ids.append(component_device_entry.id)
@@ -517,6 +529,9 @@ async def async_remove_config_entry_device(
     hass: HomeAssistant, entry: OpenEMSConfigEntry, device_entry: dr.AnyDeviceEntry
 ) -> bool:
     """Handle user request to remove a (stale) device."""
+    # without a running setup there is no edge configuration to compare with
+    if entry.state is not ConfigEntryState.LOADED:
+        return False
     edge = entry.runtime_data.backend.the_edge
     if (c.DOMAIN, edge.hostname) in device_entry.identifiers:
         return False
