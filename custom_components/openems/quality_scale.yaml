@@ -103,10 +103,10 @@ rules:
   icon-translations: done
   reconfiguration-flow: done
   repair-issues:
-    status: exempt
+    status: done
     comment: |
-      There are no issues the user has to act on, a rejected login starts the
-      reauthentication flow.
+      A changed hostname of the edge raises an issue, the setup is refused until
+      it is resolved. A rejected login starts the reauthentication flow.
   stale-devices:
     status: done
     comment: |

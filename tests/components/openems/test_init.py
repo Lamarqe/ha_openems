@@ -29,7 +29,11 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_HOST, CONF_TYPE, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import (
+    device_registry as dr,
+    entity_registry as er,
+    issue_registry as ir,
+)
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.typing import WebSocketGenerator
@@ -115,6 +119,7 @@ async def test_setup_check_refuses_changed_hostname(
     hass: HomeAssistant,
     hass_storage: dict[str, Any],
     device_registry: dr.DeviceRegistry,
+    issue_registry: ir.IssueRegistry,
     mock_config_entry: MockConfigEntry,
     mock_openems_client: MagicMock,
     edge_config: dict[str, Any],
@@ -140,12 +145,21 @@ async def test_setup_check_refuses_changed_hostname(
     assert device_registry.async_get_device_by_identifier(
         (DOMAIN, f"{mock_config_entry.unique_id} ess0"), mock_config_entry.entry_id
     )
+    issue = issue_registry.async_get_issue(
+        DOMAIN, f"hostname_changed_{mock_config_entry.entry_id}"
+    )
+    assert issue.translation_placeholders == {
+        "title": HOST,
+        "hostname": mock_config_entry.unique_id,
+        "new_hostname": new_hostname,
+    }
 
 
 async def test_setup_fails_on_changed_hostname(
     hass: HomeAssistant,
     hass_storage: dict[str, Any],
     device_registry: dr.DeviceRegistry,
+    issue_registry: ir.IssueRegistry,
     mock_openems_client: MagicMock,
 ) -> None:
     """Without a cache, a changed hostname stops the setup until it matches again."""
@@ -164,12 +178,15 @@ async def test_setup_fails_on_changed_hostname(
     assert entry.reason == _hostname_changed_reason("openems1", HOSTNAME)
     assert not dr.async_entries_for_config_entry(device_registry, entry.entry_id)
     assert f"{DOMAIN}.{entry.entry_id}" not in hass_storage
+    issue_id = f"hostname_changed_{entry.entry_id}"
+    assert issue_registry.async_get_issue(DOMAIN, issue_id)
 
     hass.config_entries.async_update_entry(entry, unique_id=HOSTNAME)
     await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
 
     assert entry.state is ConfigEntryState.LOADED
+    assert not issue_registry.async_get_issue(DOMAIN, issue_id)
 
 
 async def test_setup_check_error_keeps_configuration(
@@ -292,13 +309,30 @@ async def test_unload_stops_backend(
 async def test_remove_entry_removes_cached_configuration(
     hass: HomeAssistant,
     hass_storage: dict[str, Any],
+    issue_registry: ir.IssueRegistry,
     init_integration: MockConfigEntry,
 ) -> None:
-    """Removing the entry removes the cached edge configuration."""
+    """Removing the entry removes the cached edge configuration and its issue."""
+    issue_id = f"hostname_changed_{init_integration.entry_id}"
+    ir.async_create_issue(
+        hass,
+        DOMAIN,
+        issue_id,
+        is_fixable=False,
+        severity=ir.IssueSeverity.ERROR,
+        translation_key="hostname_changed",
+        translation_placeholders={
+            "title": HOST,
+            "hostname": HOSTNAME,
+            "new_hostname": "openems2",
+        },
+    )
+
     assert await hass.config_entries.async_remove(init_integration.entry_id)
     await hass.async_block_till_done()
 
     assert f"{DOMAIN}.{init_integration.entry_id}" not in hass_storage
+    assert not issue_registry.async_get_issue(DOMAIN, issue_id)
 
 
 @pytest.mark.usefixtures("init_integration")

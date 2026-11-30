@@ -1812,6 +1812,12 @@
       "message": "Das Edge meldet den Hostnamen {new_hostname} statt {hostname}. Geräte und Entitäten werden über den Hostnamen identifiziert: ändere ihn zurück und lade die Integration neu, oder entferne den Integrationseintrag und füge das System erneut hinzu, wodurch neue Geräte und Entitäten angelegt werden."
     }
   },
+  "issues": {
+    "hostname_changed": {
+      "description": "Das OpenEMS-Edge von {title} meldet jetzt den Hostnamen {new_hostname} statt {hostname}. Geräte und Entitäten der Integration werden über den Hostnamen identifiziert, deshalb wird die Integration mit dem neuen nicht eingerichtet. So bleiben die Geräte, Entitäten und ihre Einstellungen erhalten.\n\nÄndere den Hostnamen des Edge zurück auf {hostname} und lade die Integration neu. Um stattdessen den neuen Hostnamen zu verwenden, entferne den Integrationseintrag und füge das System erneut hinzu; dabei werden neue Geräte und Entitäten angelegt.",
+      "title": "Hostname von {title} geändert"
+    }
+  },
   "services": {
     "update_component_config": {
       "name": "Komponentenkonfiguration ändern",

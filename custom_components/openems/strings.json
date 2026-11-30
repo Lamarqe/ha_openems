@@ -1718,6 +1718,12 @@
       "message": "Failed to write the value of {entity_id}."
     }
   },
+  "issues": {
+    "hostname_changed": {
+      "description": "The OpenEMS edge of {title} now reports the hostname {new_hostname} instead of {hostname}. Devices and entities of the integration are identified by the hostname, so the integration is not set up with the new one. This keeps the devices, entities and their settings.\n\nChange the hostname of the edge back to {hostname} and reload the integration. To use the new hostname instead, remove the integration entry and add the system again; this creates new devices and entities.",
+      "title": "Hostname of {title} changed"
+    }
+  },
   "options": {
     "step": {
       "advanced_options": {
