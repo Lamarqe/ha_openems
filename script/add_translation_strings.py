@@ -81,6 +81,7 @@ def _respell(name: str) -> str:
 def state_name(option_name: str, key: str) -> str:
     """Convert an OpenEMS option name to a sentence case state name."""
     name = re.sub(r",(?=[A-Za-z])", ", ", " ".join(option_name.split()))
+    name = name.replace("FENECON", "Fenecon")
     if not re.search("[a-z]", name):
         # Java enum names like BASELINE_MIN_MISSING, keep multi word names
         if " " in name or name in ACRONYMS:
