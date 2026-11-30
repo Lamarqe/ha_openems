@@ -86,7 +86,7 @@
               "url": "Custom URL"
             },
             "data_description": {
-              "type": "How Home Assistant connects to the system: directly to the edge, via the local monitoring, via the FENECON portal or via a custom websocket URL",
+              "type": "How Home Assistant connects to the system: directly to the edge, via the local monitoring, via the Fenecon portal or via a custom Websocket URL",
               "url": "Custom Websocket URL, eg: ws://192.168.1.100:8888/websocket"
             },
             "name": "More options"
@@ -843,14 +843,14 @@
       },
       "goodwe_type": {
         "state": {
-          "fenecon_100k": "FENECON 100K",
-          "fenecon_50k": "FENECON 50K",
-          "fenecon_et_gen2_10k": "FENECON ET Gen2 10K",
-          "fenecon_et_gen2_15k": "FENECON ET Gen2 15K",
-          "fenecon_et_gen2_6k": "FENECON ET Gen2 6K",
-          "fenecon_fhi_10_dah": "FENECON FHI 10 DAH",
-          "fenecon_fhi_20_dah": "FENECON FHI 20 DAH",
-          "fenecon_fhi_30_dah": "FENECON FHI 30 DAH",
+          "fenecon_100k": "Fenecon 100K",
+          "fenecon_50k": "Fenecon 50K",
+          "fenecon_et_gen2_10k": "Fenecon ET Gen2 10K",
+          "fenecon_et_gen2_15k": "Fenecon ET Gen2 15K",
+          "fenecon_et_gen2_6k": "Fenecon ET Gen2 6K",
+          "fenecon_fhi_10_dah": "Fenecon FHI 10 DAH",
+          "fenecon_fhi_20_dah": "Fenecon FHI 20 DAH",
+          "fenecon_fhi_30_dah": "Fenecon FHI 30 DAH",
           "goodwe_gw10k-bt": "GoodWe GW10K-BT",
           "goodwe_gw10k-et": "GoodWe GW10K-ET",
           "goodwe_gw5k-bt": "GoodWe GW5K-BT",
