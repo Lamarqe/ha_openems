@@ -129,7 +129,10 @@ async def test_setup_check_refuses_changed_hostname(
     store_edge_config(hass_storage, mock_config_entry, edge_config)
     current = {**edge_config, "_host": {**edge_config["_host"], "Hostname": "openems2"}}
     mock_openems_client.check_edge_config.side_effect = None
-    mock_openems_client.check_edge_config.return_value = (current, EdgeConfigChange())
+    mock_openems_client.check_edge_config.return_value = (
+        current,
+        EdgeConfigChange(hostname="openems2"),
+    )
     mock_openems_client.read_edge_config.side_effect = None
     mock_openems_client.read_edge_config.return_value = current
 
