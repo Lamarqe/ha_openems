@@ -209,7 +209,10 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                 map_user_input(user_input), async_get_clientsession(self.hass)
             )
         except ValueError:
-            errors[CONF_HOST] = "invalid_host"
+            if user_input[CONF_TYPE] == CONN_TYPE_CUSTOM_URL:
+                errors[CONF_URL] = "invalid_url"
+            else:
+                errors[CONF_HOST] = "invalid_host"
             return self._show_form(step_id, user_input, errors)
 
         self._config_data = user_input
@@ -373,7 +376,12 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                     await client.connect()
                     hostname = await client.read_edge_hostname(edge_id)
                 except OpenEMSAuthError:
-                    errors[CONF_BASE] = "invalid_auth"
+                    # the edges form has no credentials, they are entered in the first step
+                    return self._show_form(
+                        "reconfigure" if self.source == SOURCE_RECONFIGURE else "user",
+                        self._config_data,
+                        {CONF_BASE: "invalid_auth"},
+                    )
                 except OpenEMSError:
                     errors[c.CONF_EDGES] = "error_processing_edge"
                 except Exception:
