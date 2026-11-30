@@ -43,6 +43,7 @@ from .conftest import (
     ENTRY_OPTIONS,
     HOST,
     HOSTNAME,
+    fake_connection,
     setup_integration,
     store_edge_config,
 )
@@ -294,7 +295,7 @@ async def test_setup_failure_stops_backend(
         await setup_integration(hass, mock_config_entry)
 
     assert mock_config_entry.state is ConfigEntryState.SETUP_ERROR
-    mock_openems_client.backend.connection.stop.assert_awaited_once()
+    assert fake_connection(mock_openems_client).stopped
 
 
 async def test_unload_stops_backend(
@@ -306,7 +307,7 @@ async def test_unload_stops_backend(
     assert await hass.config_entries.async_unload(init_integration.entry_id)
 
     assert init_integration.state is ConfigEntryState.NOT_LOADED
-    mock_openems_client.backend.connection.stop.assert_awaited_once()
+    assert fake_connection(mock_openems_client).stopped
 
 
 async def test_remove_entry_removes_cached_configuration(
@@ -452,7 +453,7 @@ async def test_rejected_reconnect_login_starts_reauth(
     hass: HomeAssistant, mock_openems_client: MagicMock
 ) -> None:
     """A login rejected during a reconnect starts the reauthentication."""
-    mock_openems_client.backend.connection.enable_reconnect.call_args.args[1]()
+    fake_connection(mock_openems_client).reject_login()
     await hass.async_block_till_done()
 
     flows = hass.config_entries.flow.async_progress_by_handler(DOMAIN)

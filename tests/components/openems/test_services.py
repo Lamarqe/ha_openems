@@ -5,6 +5,7 @@ from unittest.mock import MagicMock
 
 from aiohttp import ClientError
 import probatio
+from openems_client.exceptions import OpenEMSConnectionError
 import pytest
 
 from custom_components.openems.const import DOMAIN, OpenEMSService
@@ -14,7 +15,12 @@ from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
-from .conftest import HOST, HOSTNAME
+from .conftest import (
+    HOST,
+    HOSTNAME,
+    component_updates,
+    fake_connection,
+)
 
 REST_URL = f"http://{HOST}:8084/rest/channel/ess0/SetActivePowerEquals"
 
@@ -84,9 +90,7 @@ async def test_update_component_config(
         },
     )
 
-    assert mock_openems_client.backend.connection.rpc_server.component_updates() == [
-        ("ctrlEvcs0", expected)
-    ]
+    assert component_updates(mock_openems_client) == [("ctrlEvcs0", expected)]
 
 
 async def test_update_component_config_error(
@@ -95,7 +99,9 @@ async def test_update_component_config_error(
     mock_openems_client: MagicMock,
 ) -> None:
     """An update the edge does not receive raises a translated error."""
-    mock_openems_client.backend.connection.rpc_server.connected = False
+    fake_connection(mock_openems_client).set_result(
+        "updateComponentConfig", OpenEMSConnectionError("not received")
+    )
 
     with pytest.raises(HomeAssistantError) as exc_info:
         await _update(
@@ -161,7 +167,7 @@ async def test_update_component_config_invalid(
         )
 
     assert exc_info.value.translation_key == translation_key
-    assert mock_openems_client.backend.connection.rpc_server.component_updates() == []
+    assert component_updates(mock_openems_client) == []
 
 
 @pytest.mark.parametrize(

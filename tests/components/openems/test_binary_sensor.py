@@ -10,6 +10,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry, snapshot_platform
 
+from .conftest import fake_connection
+
 
 @pytest.fixture
 def platforms() -> list[Platform]:
@@ -33,7 +35,7 @@ async def test_state_follows_channel_data(
     hass: HomeAssistant, mock_openems_client: MagicMock
 ) -> None:
     """Channel data sent by the edge updates the state."""
-    mock_openems_client.backend.connection.rpc_server.push_current_data(
+    fake_connection(mock_openems_client).push_current_data(
         {"ctrlEssLimiter14a0/RestrictionMode": 1}
     )
     await hass.async_block_till_done()

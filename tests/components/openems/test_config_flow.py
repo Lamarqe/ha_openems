@@ -1,7 +1,7 @@
 """Tests for the OpenEMS config flow and options flow."""
 
 from typing import Any
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from openems_client.client import EdgeInfo
 from openems_client.exceptions import (
@@ -269,21 +269,20 @@ async def test_user_flow_strips_host(hass: HomeAssistant) -> None:
     assert result["result"].unique_id == HOSTNAME
 
 
-@pytest.mark.usefixtures("mock_setup_entry")
-async def test_user_flow_invalid_host(
-    hass: HomeAssistant, mock_openems_client: MagicMock
-) -> None:
+@pytest.mark.usefixtures("mock_openems_client", "mock_setup_entry")
+async def test_user_flow_invalid_host(hass: HomeAssistant) -> None:
     """A host the client rejects is shown as invalid."""
     result = await _start_user_flow(hass)
-    mock_openems_client.init_error = ValueError("invalid host")
-
-    result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], USER_INPUT
-    )
+    with patch(
+        "custom_components.openems.config_flow.OpenEMSClient",
+        side_effect=ValueError("invalid host"),
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], USER_INPUT
+        )
 
     assert result["errors"] == {CONF_HOST: "invalid_host"}
 
-    mock_openems_client.init_error = None
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], USER_INPUT
     )

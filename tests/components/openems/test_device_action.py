@@ -19,7 +19,11 @@ from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 from pytest_homeassistant.typing import WebSocketGenerator
 
-from .conftest import HOST, HOSTNAME
+from .conftest import (
+    HOST,
+    HOSTNAME,
+    component_updates,
+)
 
 
 @pytest.fixture
@@ -135,7 +139,7 @@ async def test_update_component_config_action(
         },
     )
 
-    assert mock_openems_client.backend.connection.rpc_server.component_updates() == [
+    assert component_updates(mock_openems_client) == [
         ("ctrlEvcs0", {"enabledCharging": True, "chargeMode": "FORCE_CHARGE"})
     ]
 
@@ -155,7 +159,7 @@ async def test_update_component_config_action_with_stale_field(
         },
     )
 
-    assert mock_openems_client.backend.connection.rpc_server.component_updates() == []
+    assert component_updates(mock_openems_client) == []
 
 
 async def test_write_channel_action(

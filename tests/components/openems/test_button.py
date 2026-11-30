@@ -14,6 +14,8 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry, snapshot_platform
 
+from .conftest import fake_connection, request_methods
+
 RESTART = "button.fems12345_restart"
 
 
@@ -41,9 +43,7 @@ async def test_restart(hass: HomeAssistant, mock_openems_client: MagicMock) -> N
         BUTTON_DOMAIN, SERVICE_PRESS, {ATTR_ENTITY_ID: RESTART}, blocking=True
     )
 
-    assert mock_openems_client.backend.connection.rpc_server.request_methods()[-1] == (
-        "executeSystemRestart"
-    )
+    assert request_methods(mock_openems_client)[-1] == ("executeSystemRestart")
 
 
 @pytest.mark.usefixtures("entity_registry_enabled_by_default", "init_integration")
@@ -51,9 +51,9 @@ async def test_restart_error(
     hass: HomeAssistant, mock_openems_client: MagicMock
 ) -> None:
     """A failed restart request raises a translated error."""
-    mock_openems_client.backend.connection.rpc_server.results[
-        "executeSystemRestart"
-    ] = OpenEMSError("rejected")
+    fake_connection(mock_openems_client).set_result(
+        "executeSystemRestart", OpenEMSError("rejected")
+    )
 
     with pytest.raises(HomeAssistantError) as exc_info:
         await hass.services.async_call(

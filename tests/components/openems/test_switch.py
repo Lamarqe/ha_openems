@@ -16,6 +16,8 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant.common import MockConfigEntry, snapshot_platform
 
+from .conftest import component_updates
+
 RESERVE_SOC_ENABLED = (
     "switch.fems12345_ctrlemergencycapacityreserve0_reserve_soc_enabled"
 )
@@ -54,6 +56,6 @@ async def test_turn_on_off(
         SWITCH_DOMAIN, service, {ATTR_ENTITY_ID: RESERVE_SOC_ENABLED}, blocking=True
     )
 
-    assert mock_openems_client.backend.connection.rpc_server.component_updates() == [
+    assert component_updates(mock_openems_client) == [
         ("ctrlEmergencyCapacityReserve0", {"isReserveSocEnabled": value})
     ]

@@ -5,6 +5,7 @@ from unittest.mock import MagicMock
 
 from openems_client.exceptions import OpenEMSError, OpenEMSTimeoutError
 from openems_client.fems import FEMS_CHANGELOG_URL
+from openems_client.testing import FakeConnection
 import pytest
 from syrupy.assertion import SnapshotAssertion
 
@@ -38,7 +39,11 @@ from pytest_homeassistant.common import MockConfigEntry, snapshot_platform
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 from pytest_homeassistant.typing import WebSocketGenerator
 
-from .conftest import INSTALLED_VERSION
+from .conftest import (
+    INSTALLED_VERSION,
+    fake_connection,
+    request_methods,
+)
 
 ENTITY_ID = "update.fems12345_firmware"
 LATEST_VERSION = "2026.12.0"
@@ -53,9 +58,11 @@ def platforms() -> list[Platform]:
     return [Platform.UPDATE]
 
 
-async def _refresh(hass: HomeAssistant, rpc_server: Any, result: Any) -> None:
+async def _refresh(
+    hass: HomeAssistant, connection: FakeConnection, result: Any
+) -> None:
     """Let the edge report the given update state and refresh the entity."""
-    rpc_server.results["getSystemUpdateState"] = result
+    connection.set_result("getSystemUpdateState", result)
     await async_setup_component(hass, HOMEASSISTANT_DOMAIN, {})
     await hass.services.async_call(
         HOMEASSISTANT_DOMAIN,
@@ -107,7 +114,7 @@ async def test_update_state(
     attributes: dict[str, Any],
 ) -> None:
     """The entity shows the update state reported by the edge."""
-    await _refresh(hass, mock_openems_client.backend.connection.rpc_server, result)
+    await _refresh(hass, fake_connection(mock_openems_client), result)
 
     entity_state = hass.states.get(ENTITY_ID)
     assert entity_state.state == state
@@ -119,14 +126,14 @@ async def test_follows_the_connection(
     hass: HomeAssistant, mock_openems_client: MagicMock, channel_data: dict[str, Any]
 ) -> None:
     """The entity is unavailable while disconnected and refreshed after reconnecting."""
-    connection = mock_openems_client.backend.connection
+    connection = fake_connection(mock_openems_client)
 
-    connection.enable_reconnect.call_args.args[0]()
+    connection.lose_connection()
     await hass.async_block_till_done()
     assert hass.states.get(ENTITY_ID).state == STATE_UNAVAILABLE
 
-    connection.rpc_server.results["getSystemUpdateState"] = UPDATE_AVAILABLE
-    connection.rpc_server.push_current_data(channel_data)
+    connection.set_result("getSystemUpdateState", UPDATE_AVAILABLE)
+    connection.push_current_data(channel_data)
     await hass.async_block_till_done()
     assert hass.states.get(ENTITY_ID).state == STATE_ON
 
@@ -134,17 +141,17 @@ async def test_follows_the_connection(
 @pytest.mark.usefixtures("init_integration")
 async def test_install(hass: HomeAssistant, mock_openems_client: MagicMock) -> None:
     """Installing the update waits until the edge reports to be up to date."""
-    rpc_server = mock_openems_client.backend.connection.rpc_server
-    await _refresh(hass, rpc_server, UPDATE_AVAILABLE)
-    rpc_server.results["getSystemUpdateState"] = {
-        "updated": {"version": LATEST_VERSION}
-    }
+    connection = fake_connection(mock_openems_client)
+    await _refresh(hass, connection, UPDATE_AVAILABLE)
+    connection.set_result(
+        "getSystemUpdateState", {"updated": {"version": LATEST_VERSION}}
+    )
 
     await hass.services.async_call(
         UPDATE_DOMAIN, SERVICE_INSTALL, {ATTR_ENTITY_ID: ENTITY_ID}, blocking=True
     )
 
-    assert "executeSystemUpdate" in rpc_server.request_methods()
+    assert "executeSystemUpdate" in request_methods(mock_openems_client)
     state = hass.states.get(ENTITY_ID)
     assert state.state == STATE_OFF
     assert state.attributes[ATTR_INSTALLED_VERSION] == LATEST_VERSION
@@ -167,9 +174,9 @@ async def test_install_error(
     translation_key: str,
 ) -> None:
     """A failed installation raises a translated error."""
-    rpc_server = mock_openems_client.backend.connection.rpc_server
-    await _refresh(hass, rpc_server, UPDATE_AVAILABLE)
-    rpc_server.results["executeSystemUpdate"] = error
+    connection = fake_connection(mock_openems_client)
+    await _refresh(hass, connection, UPDATE_AVAILABLE)
+    connection.set_result("executeSystemUpdate", error)
 
     with pytest.raises(HomeAssistantError) as exc_info:
         await hass.services.async_call(
@@ -196,9 +203,7 @@ async def test_release_notes(
             {"version": INSTALLED_VERSION, "entries": {"en": ["Installed"]}},
         ],
     )
-    await _refresh(
-        hass, mock_openems_client.backend.connection.rpc_server, UPDATE_AVAILABLE
-    )
+    await _refresh(hass, fake_connection(mock_openems_client), UPDATE_AVAILABLE)
     client = await hass_ws_client(hass)
 
     await client.send_json_auto_id(

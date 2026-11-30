@@ -2,12 +2,13 @@
 
 from collections.abc import AsyncGenerator, Generator
 from copy import deepcopy
-from typing import Any
+from typing import Any, cast
 from unittest.mock import AsyncMock, MagicMock, patch
 
 from openems_client.client import EdgeInfo, LoginInfo
 from openems_client.edge_config import EdgeConfigChange
 from openems_client.openems import OpenEMSBackend
+from openems_client.testing import FakeConnection
 import pytest
 from yarl import URL
 
@@ -47,86 +48,6 @@ ENTRY_OPTIONS = {
         CONF_FORWARD_INTERVAL: 0,
     }
 }
-
-
-class FakeRpcServer:
-    """Stand-in for the jsonrpc websocket server of the connection.
-
-    Like jsonrpc_base, assigning a method registers a handler for requests of the
-    edge, while calling it sends a request to the edge.
-    """
-
-    def __init__(self) -> None:
-        """Initialize the server, connected and answering with empty results."""
-        object.__setattr__(self, "_handlers", {})
-        self.connected = True
-        self.subscribeEdges = AsyncMock()
-        # results of the componentJsonApi requests, by method of the inner request
-        self.results: dict[str, Any] = {
-            "getSystemUpdateState": {"updated": {"version": INSTALLED_VERSION}},
-        }
-        self.edge_rpc = AsyncMock(side_effect=self._answer)
-
-    def __setattr__(self, name: str, value: Any) -> None:
-        """Register edgeRpc as handler, set other attributes."""
-        if name == "edgeRpc":
-            self._handlers[name] = value
-        else:
-            object.__setattr__(self, name, value)
-
-    def __getattr__(self, name: str) -> Any:
-        """Send edgeRpc requests to the mock."""
-        if name == "edgeRpc":
-            return self.edge_rpc
-        raise AttributeError(name)
-
-    async def _answer(self, edgeId: str, payload: dict[str, Any]) -> dict[str, Any]:  # noqa: N803
-        inner = payload.get("params", {}).get("payload", {})
-        result = self.results.get(inner.get("method"), {})
-        if isinstance(result, Exception):
-            raise result
-        return {"payload": {"result": result}}
-
-    def push_current_data(self, data: dict[str, Any]) -> None:
-        """Send channel data like the edge does for subscribed channels."""
-        self._handlers["edgeRpc"](
-            edgeId=EDGE_ID, payload={"method": "currentData", "params": data}
-        )
-
-    def component_updates(self) -> list[tuple[str, dict[str, Any]]]:
-        """Return component and property values of the updateComponentConfig requests."""
-        return [
-            (
-                payload["params"]["componentId"],
-                {
-                    prop["name"]: prop["value"]
-                    for prop in payload["params"]["properties"]
-                },
-            )
-            for call in self.edge_rpc.call_args_list
-            if (payload := call.kwargs["payload"])["method"] == "updateComponentConfig"
-        ]
-
-    def request_methods(self) -> list[str]:
-        """Return the methods of the requests sent, of componentJsonApi the inner one."""
-        methods = []
-        for call in self.edge_rpc.call_args_list:
-            payload = call.kwargs["payload"]
-            inner = payload.get("params", {}).get("payload")
-            methods.append(inner["method"] if inner else payload["method"])
-        return methods
-
-
-def _make_connection(session: Any) -> MagicMock:
-    connection = MagicMock()
-    connection.conn_url = URL(f"ws://{HOST}:8085/websocket")
-    connection.conn_type = "direct_edge"
-    connection.username = ENTRY_DATA[CONF_USERNAME]
-    connection.password = ENTRY_DATA[CONF_PASSWORD]
-    connection.session = session
-    connection.rpc_server = FakeRpcServer()
-    connection.stop = AsyncMock()
-    return connection
 
 
 @pytest.fixture
@@ -198,19 +119,25 @@ async def mock_openems_client(
     client.close = AsyncMock()
     client.__aenter__ = AsyncMock(return_value=client)
     client.__aexit__ = AsyncMock(return_value=None)
-    # raised when the client is created, eg ValueError for an invalid host
-    client.init_error = None
 
     def _client_class(conn_props: dict[str, Any], session: Any) -> MagicMock:
-        if client.init_error is not None:
-            raise client.init_error
         client.conn_props = conn_props
         client.session = session
         return client
 
     def _create_backend(edge_id: str, components: dict[str, Any]) -> OpenEMSBackend:
+        connection = FakeConnection(
+            edge_id=edge_id,
+            host=HOST,
+            username=ENTRY_DATA[CONF_USERNAME],
+            password=ENTRY_DATA[CONF_PASSWORD],
+            session=client.session,
+        )
+        connection.set_result(
+            "getSystemUpdateState", {"updated": {"version": INSTALLED_VERSION}}
+        )
         backend = OpenEMSBackend(
-            _make_connection(client.session),
+            connection,
             edge_id,
             client.connect.return_value.multi_edge,
             components,
@@ -250,7 +177,7 @@ async def init_integration(
 ) -> MockConfigEntry:
     """Set up the integration and send the channel data of the edge."""
     await setup_integration(hass, mock_config_entry, platforms)
-    mock_openems_client.backend.connection.rpc_server.push_current_data(channel_data)
+    fake_connection(mock_openems_client).push_current_data(channel_data)
     await hass.async_block_till_done()
     return mock_config_entry
 
@@ -282,3 +209,25 @@ def mock_setup_entry() -> Generator[AsyncMock]:
         "custom_components.openems.async_setup_entry", return_value=None
     ) as mock_setup_entry:
         yield mock_setup_entry
+
+
+def fake_connection(client: MagicMock) -> FakeConnection:
+    """Return the fake connection of the backend the client created last."""
+    return cast(FakeConnection, client.backend.connection)
+
+
+def component_updates(client: MagicMock) -> list[tuple[str, dict[str, Any]]]:
+    """Return component and property values of the updateComponentConfig requests."""
+    return [
+        (
+            request.params["componentId"],
+            {prop["name"]: prop["value"] for prop in request.params["properties"]},
+        )
+        for request in fake_connection(client).requests
+        if request.method == "updateComponentConfig"
+    ]
+
+
+def request_methods(client: MagicMock) -> list[str]:
+    """Return the methods of the requests sent to the edge."""
+    return [request.method for request in fake_connection(client).requests]
