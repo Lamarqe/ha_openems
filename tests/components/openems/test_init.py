@@ -153,7 +153,7 @@ async def test_setup_check_refuses_changed_hostname(
         DOMAIN, f"hostname_changed_{mock_config_entry.entry_id}"
     )
     assert issue.translation_placeholders == {
-        "title": HOST,
+        "title": mock_config_entry.unique_id,
         "hostname": mock_config_entry.unique_id,
         "new_hostname": new_hostname,
     }
@@ -169,7 +169,7 @@ async def test_setup_fails_on_changed_hostname(
     """Without a cache, a changed hostname stops the setup until it matches again."""
     entry = MockConfigEntry(
         domain=DOMAIN,
-        title=HOST,
+        title="openems1",
         version=5,
         minor_version=1,
         unique_id="openems1",
@@ -326,7 +326,7 @@ async def test_remove_entry_removes_cached_configuration(
         severity=ir.IssueSeverity.ERROR,
         translation_key="hostname_changed",
         translation_placeholders={
-            "title": HOST,
+            "title": HOSTNAME,
             "hostname": HOSTNAME,
             "new_hostname": "openems2",
         },

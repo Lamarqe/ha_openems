@@ -62,13 +62,15 @@ def mock_config_entry(
 ) -> MockConfigEntry:
     """Return the config entry of the edge, parametrize the advanced options."""
     hostname = edge_config["_host"]["Hostname"]
+    if multi_edge:
+        hostname += f" {EDGE_ID}"
+    # like the config flow, the hostname of the edge is unique ID and title
     return MockConfigEntry(
         domain=DOMAIN,
-        title=HOST,
+        title=hostname,
         version=5,
         minor_version=1,
-        # like the config flow, from the hostname of the edge
-        unique_id=hostname + f" {EDGE_ID}" if multi_edge else hostname,
+        unique_id=hostname,
         data=ENTRY_DATA,
         options={
             CONF_ADVANCED_OPTIONS: {

@@ -215,7 +215,7 @@ async def async_setup_entry(
 
     entity_registry = er.async_get(hass)
 
-    # Core removes the entities of a disabled device, and reloads the entry when it
+    # Core disables the entities of a disabled device and reloads the entry when it
     # enables them again. Devices disabled during the setup have no entities yet.
     @callback
     def _handle_component_device_update(
