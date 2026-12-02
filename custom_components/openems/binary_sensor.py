@@ -28,7 +28,9 @@ async def async_setup_entry(
 ) -> None:
     """Set up OpenEMS binary sensor entities."""
 
-    def _create_sensor_entities(component: OpenEMSComponent) -> None:
+    def _create_sensor_entities(
+        component: OpenEMSComponent,
+    ) -> list[OpenEMSBinarySensorEntity]:
         """Create binary sensor entities from channel list."""
         device = component_device(entry.runtime_data.edge_device.entry, component)
 
@@ -57,11 +59,13 @@ async def async_setup_entry(
                     device,
                 )
             )
-        async_add_entities(entities)
+        return entities
 
-    component: OpenEMSComponent
-    for component in entry.runtime_data.enabled_components:
-        _create_sensor_entities(component)
+    async_add_entities(
+        entity
+        for component in entry.runtime_data.enabled_components
+        for entity in _create_sensor_entities(component)
+    )
 
 
 @dataclass(frozen=True, kw_only=True)

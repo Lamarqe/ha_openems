@@ -26,7 +26,9 @@ async def async_setup_entry(
 ) -> None:
     """Set up OpenEMS select entities."""
 
-    def _create_select_entities(component: OpenEMSComponent) -> None:
+    def _create_select_entities(
+        component: OpenEMSComponent,
+    ) -> list[OpenEMSSelectEntity]:
         """Create select entities from channel list."""
         device = component_device(entry.runtime_data.edge_device.entry, component)
 
@@ -53,11 +55,13 @@ async def async_setup_entry(
                     device,
                 )
             )
-        async_add_entities(entities)
+        return entities
 
-    component: OpenEMSComponent
-    for component in entry.runtime_data.enabled_components:
-        _create_select_entities(component)
+    async_add_entities(
+        entity
+        for component in entry.runtime_data.enabled_components
+        for entity in _create_select_entities(component)
+    )
 
 
 @dataclass(frozen=True, kw_only=True)
