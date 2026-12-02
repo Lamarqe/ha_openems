@@ -1,4 +1,4 @@
-"""Diagnostics for the HA OpenEMS integration."""
+"""Diagnostics for the Fenecon FEMS & OpenEMS integration."""
 
 import re
 from typing import Any

@@ -1,4 +1,4 @@
-"""The HA OpenEMS integration."""
+"""The Fenecon FEMS & OpenEMS integration."""
 
 from functools import partial
 import logging
@@ -75,7 +75,7 @@ async def async_setup_entry(
     hass: HomeAssistant,
     config_entry: OpenEMSConfigEntry,
 ) -> None:
-    """Set up HA OpenEMS from a config entry."""
+    """Set up Fenecon FEMS & OpenEMS from a config entry."""
     client = OpenEMSClient(
         map_user_input(dict(config_entry.data)), async_get_clientsession(hass)
     )
@@ -126,6 +126,7 @@ async def async_setup_entry(
     config_entry.async_on_unload(backend.stop)
 
     # devices and entities are identified by the hostname, keep them on a change
+    # entries migrated from version 4 without an edge device have no unique ID
     if (
         config_entry.unique_id is not None
         and backend.the_edge.hostname != config_entry.unique_id

@@ -1,4 +1,4 @@
-"""Constants for the HA OpenEMS integration."""
+"""Constants for the Fenecon FEMS & OpenEMS integration."""
 
 from enum import StrEnum
 
