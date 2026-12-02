@@ -74,7 +74,7 @@ async def test_user_flow(hass: HomeAssistant, mock_setup_entry: AsyncMock) -> No
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == HOST
+    assert result["title"] == HOSTNAME
     assert result["result"].unique_id == HOSTNAME
     assert result["data"] == ENTRY_DATA
     assert result["options"] == ENTRY_OPTIONS
@@ -264,7 +264,7 @@ async def test_user_flow_strips_host(hass: HomeAssistant) -> None:
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == HOST
+    assert result["title"] == HOSTNAME
     assert result["data"][CONF_HOST] == HOST
     assert result["result"].unique_id == HOSTNAME
 
@@ -329,13 +329,10 @@ async def test_user_flow_without_edges(
     assert result["type"] is FlowResultType.CREATE_ENTRY
 
 
-@pytest.mark.usefixtures("mock_setup_entry")
-async def test_user_flow_custom_url(
-    hass: HomeAssistant, mock_openems_client: MagicMock
-) -> None:
-    """A custom URL is stored without the host, the title is the host of the URL."""
+@pytest.mark.usefixtures("mock_openems_client", "mock_setup_entry")
+async def test_user_flow_custom_url(hass: HomeAssistant) -> None:
+    """A custom URL is stored without the host."""
     url = "ws://myserver.example.com:8085/openems-backend-ui"
-    mock_openems_client.host = "myserver.example.com"
     result = await _start_user_flow(hass)
 
     result = await hass.config_entries.flow.async_configure(
@@ -344,7 +341,7 @@ async def test_user_flow_custom_url(
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == "myserver.example.com"
+    assert result["title"] == HOSTNAME
     assert result["result"].unique_id == HOSTNAME
     assert result["data"] == {
         CONF_USERNAME: "x",
@@ -474,7 +471,7 @@ async def test_multi_edge_flow(
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == "FEMS Web: user@example.com 2"
+    assert result["title"] == f"{HOSTNAME} 2"
     assert result["result"].unique_id == f"{HOSTNAME} 2"
     assert result["data"] == {
         CONF_USERNAME: "user@example.com",
