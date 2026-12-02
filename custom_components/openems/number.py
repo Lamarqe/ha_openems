@@ -45,7 +45,9 @@ async def async_setup_entry(
 ) -> None:
     """Set up OpenEMS number entities."""
 
-    def _create_number_entities(component: OpenEMSComponent) -> None:
+    def _create_number_entities(
+        component: OpenEMSComponent,
+    ) -> list[OpenEMSNumberEntity]:
         """Create number entities from channel list."""
         device = component_device(entry.runtime_data.edge_device.entry, component)
 
@@ -80,11 +82,13 @@ async def async_setup_entry(
                     device,
                 )
             )
-        async_add_entities(entities)
+        return entities
 
-    component: OpenEMSComponent
-    for component in entry.runtime_data.enabled_components:
-        _create_number_entities(component)
+    async_add_entities(
+        entity
+        for component in entry.runtime_data.enabled_components
+        for entity in _create_number_entities(component)
+    )
 
 
 @dataclass(frozen=True, kw_only=True)

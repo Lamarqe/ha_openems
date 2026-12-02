@@ -59,7 +59,9 @@ async def async_setup_entry(
 ) -> None:
     """Set up OpenEMS sensor entities."""
 
-    def _create_sensor_entities(component: OpenEMSComponent) -> None:
+    def _create_sensor_entities(
+        component: OpenEMSComponent,
+    ) -> list[OpenEMSSensorEntity]:
         """Create sensor entities from channel list."""
         device = component_device(entry.runtime_data.edge_device.entry, component)
 
@@ -103,14 +105,16 @@ async def async_setup_entry(
             )
             for channel in component.channels_of(ChannelKind.TEXT_SENSOR)
         )
-        async_add_entities(entities)
+        return entities
 
     ignore_decreasing: bool = entry.options[CONF_ADVANCED_OPTIONS][
         CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING
     ]
-    component: OpenEMSComponent
-    for component in entry.runtime_data.enabled_components:
-        _create_sensor_entities(component)
+    async_add_entities(
+        entity
+        for component in entry.runtime_data.enabled_components
+        for entity in _create_sensor_entities(component)
+    )
 
 
 @dataclass(frozen=True, kw_only=True)
