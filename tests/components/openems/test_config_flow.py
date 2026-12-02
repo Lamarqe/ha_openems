@@ -522,7 +522,7 @@ async def test_multi_edge_flow_rejected_login(
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], WEB_FENECON_INPUT
     )
-    mock_openems_client.read_edge_hostname.side_effect = OpenEMSAuthError("rejected")
+    mock_openems_client.connect.side_effect = OpenEMSAuthError("rejected")
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_EDGES: EDGE_ID}
@@ -531,7 +531,7 @@ async def test_multi_edge_flow_rejected_login(
     assert result["step_id"] == "user"
     assert result["errors"] == {CONF_BASE: "invalid_auth"}
 
-    mock_openems_client.read_edge_hostname.side_effect = None
+    mock_openems_client.connect.side_effect = None
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], WEB_FENECON_INPUT
     )
@@ -545,27 +545,48 @@ async def test_multi_edge_flow_rejected_login(
 
 @pytest.mark.parametrize("multi_edge", [True])
 @pytest.mark.parametrize(
-    ("error", "errors"),
+    ("method", "error", "errors"),
     [
         pytest.param(
-            OpenEMSError("internal"), {CONF_EDGES: "error_processing_edge"}, id="error"
+            "connect",
+            OpenEMSConnectionError("unreachable"),
+            {CONF_BASE: "cannot_connect"},
+            id="unreachable",
         ),
-        pytest.param(RuntimeError("bug"), {CONF_BASE: "unknown"}, id="unexpected"),
+        pytest.param(
+            "connect",
+            RuntimeError("bug"),
+            {CONF_BASE: "unknown"},
+            id="login_unexpected",
+        ),
+        pytest.param(
+            "read_edge_hostname",
+            OpenEMSError("internal"),
+            {CONF_EDGES: "error_processing_edge"},
+            id="edge_error",
+        ),
+        pytest.param(
+            "read_edge_hostname",
+            RuntimeError("bug"),
+            {CONF_BASE: "unknown"},
+            id="edge_unexpected",
+        ),
     ],
 )
 @pytest.mark.usefixtures("mock_setup_entry")
 async def test_multi_edge_flow_errors(
     hass: HomeAssistant,
     mock_openems_client: MagicMock,
+    method: str,
     error: Exception,
     errors: dict[str, str],
 ) -> None:
-    """Errors reading the selected edge are shown, the flow recovers."""
+    """Errors connecting or reading the selected edge are shown, the flow recovers."""
     result = await _start_user_flow(hass)
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], WEB_FENECON_INPUT
     )
-    mock_openems_client.read_edge_hostname.side_effect = error
+    getattr(mock_openems_client, method).side_effect = error
 
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_EDGES: EDGE_ID}
@@ -574,7 +595,7 @@ async def test_multi_edge_flow_errors(
     assert result["step_id"] == "edges"
     assert result["errors"] == errors
 
-    mock_openems_client.read_edge_hostname.side_effect = None
+    getattr(mock_openems_client, method).side_effect = None
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], {CONF_EDGES: EDGE_ID}
     )

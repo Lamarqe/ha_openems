@@ -356,7 +356,6 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             ) as client:
                 try:
                     await client.connect()
-                    hostname = await client.read_edge_hostname(edge_id)
                 except OpenEMSAuthError:
                     # the edges form has no credentials, they are entered in the first step
                     return self._show_form(
@@ -365,12 +364,20 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                         {CONF_BASE: "invalid_auth"},
                     )
                 except OpenEMSError:
-                    errors[c.CONF_EDGES] = "error_processing_edge"
+                    errors[CONF_BASE] = "cannot_connect"
                 except Exception:
-                    _LOGGER.exception("Unexpected error while reading the edge")
+                    _LOGGER.exception("Unexpected error while connecting")
                     errors[CONF_BASE] = "unknown"
                 else:
-                    return await self._create_or_update_entry(hostname)
+                    try:
+                        hostname = await client.read_edge_hostname(edge_id)
+                    except OpenEMSError:
+                        errors[c.CONF_EDGES] = "error_processing_edge"
+                    except Exception:
+                        _LOGGER.exception("Unexpected error while reading the edge")
+                        errors[CONF_BASE] = "unknown"
+                    else:
+                        return await self._create_or_update_entry(hostname)
 
         return self.async_show_form(
             step_id="edges", data_schema=self._step_edges_data_schema(), errors=errors
