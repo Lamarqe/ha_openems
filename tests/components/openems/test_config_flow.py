@@ -11,13 +11,12 @@ from openems_client.exceptions import (
 )
 import pytest
 
+from custom_components.openems.config_flow import CONF_EDGES, CONF_MORE_OPTIONS
 from custom_components.openems.const import (
     CONF_ADVANCED_OPTIONS,
     CONF_EDGE,
-    CONF_EDGES,
     CONF_FORWARD_INTERVAL,
     CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING,
-    CONF_MORE_OPTIONS,
     DOMAIN,
 )
 from homeassistant.config_entries import SOURCE_USER
