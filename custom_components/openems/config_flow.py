@@ -53,6 +53,9 @@ from .helpers import OpenEMSConfigEntry, component_store, map_user_input
 
 _LOGGER = logging.getLogger(__name__)
 
+CONF_EDGES: str = "edges"
+CONF_MORE_OPTIONS: str = "more_options"
+
 PASSWORD_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
@@ -90,7 +93,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                 ): str,
                 # never sent back to the frontend, also not the stored one on reconfigure
                 probatio.Required(CONF_PASSWORD): PASSWORD_SELECTOR,
-                probatio.Required(c.CONF_MORE_OPTIONS): section(
+                probatio.Required(CONF_MORE_OPTIONS): section(
                     probatio.Schema(
                         {
                             probatio.Required(
@@ -131,7 +134,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         return probatio.Schema(
             {
                 probatio.Required(
-                    c.CONF_EDGES,
+                    CONF_EDGES,
                     default=default_edge,
                 ): SelectSelector(
                     SelectSelectorConfig(
@@ -169,7 +172,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
     ) -> ConfigFlowResult:
         """Validate the connection data, create or update the entry."""
         errors: dict[str, str] = {}
-        more_options = user_input.pop(c.CONF_MORE_OPTIONS, {})
+        more_options = user_input.pop(CONF_MORE_OPTIONS, {})
         user_input.update(more_options)
         for key in (CONF_HOST, CONF_URL):
             if key in user_input:
@@ -349,7 +352,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         """Handle edges selection by user."""
         errors: dict[str, str] = {}
         if user_input is not None:
-            edge_id = user_input[c.CONF_EDGES]
+            edge_id = user_input[CONF_EDGES]
             self._config_data[c.CONF_EDGE] = edge_id
             async with OpenEMSClient(
                 map_user_input(self._config_data), async_get_clientsession(self.hass)
@@ -372,7 +375,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                     try:
                         hostname = await client.read_edge_hostname(edge_id)
                     except OpenEMSError:
-                        errors[c.CONF_EDGES] = "error_processing_edge"
+                        errors[CONF_EDGES] = "error_processing_edge"
                     except Exception:
                         _LOGGER.exception("Unexpected error while reading the edge")
                         errors[CONF_BASE] = "unknown"
