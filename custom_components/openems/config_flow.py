@@ -1,4 +1,4 @@
-"""Config flow for the HA OpenEMS integration."""
+"""Config flow for the Fenecon FEMS & OpenEMS integration."""
 
 from collections.abc import Mapping
 import logging
@@ -65,7 +65,7 @@ def _address(data: Mapping[str, Any]) -> str | None:
 
 
 class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
-    """Handle a config flow for HA OpenEMS."""
+    """Handle a config flow for Fenecon FEMS & OpenEMS."""
 
     VERSION = 5
     MINOR_VERSION = 1
