@@ -289,7 +289,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         if (
             entry is None
             or entry.data[CONF_TYPE] != conn_type
-            or not is_fems(conn_type, hostname.split(" ", 1)[0], {})
+            or not is_fems(conn_type, hostname, {})
         ):
             return None
         return {
@@ -307,9 +307,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         entry = self.hass.config_entries.async_entry_for_domain_unique_id(
             c.DOMAIN, hostname
         )
-        if entry is None or is_fems(
-            self._config_data[CONF_TYPE], hostname.split(" ", 1)[0], {}
-        ):
+        if entry is None or is_fems(self._config_data[CONF_TYPE], hostname, {}):
             return
         if _address(entry.data) != _address(self._config_data):
             raise AbortFlow(
