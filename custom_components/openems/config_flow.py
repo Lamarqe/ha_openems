@@ -263,9 +263,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                 _LOGGER.exception("Unexpected error while reading the edge")
                 errors[CONF_BASE] = "unknown"
                 return self._show_form(step_id, user_input, errors)
-            return await self._create_or_update_entry(
-                hostname, client.host, multi_edge=False
-            )
+            return await self._create_or_update_entry(hostname)
 
     def _show_form(
         self, step_id: str, user_input: dict[str, Any] | None, errors: dict[str, str]
@@ -316,9 +314,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                 description_placeholders={"hostname": hostname, "title": entry.title},
             )
 
-    async def _create_or_update_entry(
-        self, hostname: str, host: str | None, multi_edge: bool
-    ) -> ConfigFlowResult:
+    async def _create_or_update_entry(self, hostname: str) -> ConfigFlowResult:
         # system hostname of the edge (_host/Hostname), not a network address
         await self.async_set_unique_id(hostname)  # pylint: disable=home-assistant-unique-id-ip-based
 
@@ -343,22 +339,8 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             },
         }
 
-        title: str = ""
-        if self._config_data[CONF_TYPE] in (
-            CONN_TYPE_DIRECT_EDGE,
-            CONN_TYPE_LOCAL_FEMS,
-            CONN_TYPE_LOCAL_OPENEMS,
-        ):
-            title = self._config_data[CONF_HOST]
-        elif self._config_data[CONF_TYPE] == CONN_TYPE_WEB_FENECON:
-            title = "FEMS Web: " + self._config_data[CONF_USERNAME]
-        elif host is not None:
-            title = host
-        if multi_edge:
-            title += " " + self._config_data[c.CONF_EDGE]
-
         return self.async_create_entry(
-            title=title, data=self._config_data, options=options
+            title=hostname, data=self._config_data, options=options
         )
 
     async def async_step_edges(
@@ -388,9 +370,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                     _LOGGER.exception("Unexpected error while reading the edge")
                     errors[CONF_BASE] = "unknown"
                 else:
-                    return await self._create_or_update_entry(
-                        hostname, client.host, multi_edge=True
-                    )
+                    return await self._create_or_update_entry(hostname)
 
         return self.async_show_form(
             step_id="edges", data_schema=self._step_edges_data_schema(), errors=errors
