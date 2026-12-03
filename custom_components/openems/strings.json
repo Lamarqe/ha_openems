@@ -86,8 +86,8 @@
               "url": "Custom URL"
             },
             "data_description": {
-              "type": "How Home Assistant connects to the system: directly to the edge, via the local monitoring, via the Fenecon portal or via a custom Websocket URL",
-              "url": "Custom Websocket URL, eg: ws://192.168.1.100:8888/websocket"
+              "type": "How Home Assistant connects to the system: directly to the edge, via the local monitoring, via the Fenecon portal or via a custom WebSocket URL",
+              "url": "Custom WebSocket URL, eg: ws://192.168.1.100:8888/websocket"
             },
             "name": "More options"
           }
@@ -1748,11 +1748,11 @@
     },
     "connection_type": {
       "options": {
-        "custom_url": "Custom Websocket URL (hostname option will not be used)",
-        "direct_edge": "Direct edge Websocket connection (port 8085)",
+        "custom_url": "Custom WebSocket URL (host option will not be used)",
+        "direct_edge": "Direct edge WebSocket connection (port 8085)",
         "local_fems": "FEMS local monitoring (port 80)",
         "local_openems": "OpenEMS local monitoring (port 8082)",
-        "web_fenecon": "Fenecon online monitoring at portal.fenecon.de (hostname option will not be used)"
+        "web_fenecon": "Fenecon online monitoring at portal.fenecon.de (host option will not be used)"
       }
     },
     "default_level": {
