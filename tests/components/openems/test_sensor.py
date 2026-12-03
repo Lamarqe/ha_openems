@@ -1,10 +1,14 @@
 """Tests for the OpenEMS sensor platform."""
 
+import json
+from pathlib import Path
 from unittest.mock import MagicMock
 
+from openems_client.model import ChannelKind
 import pytest
 from syrupy.assertion import SnapshotAssertion
 
+from custom_components import openems
 from custom_components.openems.const import CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING
 from homeassistant.const import STATE_UNAVAILABLE, Platform
 from homeassistant.core import HomeAssistant
@@ -80,3 +84,16 @@ async def test_decreasing_total_increasing_value(
     await hass.async_block_till_done()
 
     assert hass.states.get(GRID_BUY_ENERGY).state == expected
+
+
+@pytest.mark.usefixtures("init_integration")
+async def test_enum_options_are_translated(mock_openems_client: MagicMock) -> None:
+    """Every option of the enum sensors has a translated state."""
+    strings = json.loads(
+        (Path(openems.__file__).parent / "strings.json").read_text(encoding="utf-8")
+    )
+    sensors = strings["entity"]["sensor"]
+    for component in mock_openems_client.backend.the_edge.components.values():
+        for channel in component.channels_of(ChannelKind.ENUM_SENSOR):
+            missing = set(channel.option_keys) - set(sensors[channel.key]["state"])
+            assert not missing, (channel.unique_id, missing)
