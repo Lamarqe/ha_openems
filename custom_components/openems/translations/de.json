@@ -12,7 +12,7 @@
       "cannot_read_components": "Edge Komponenten konnten nicht geladen werden",
       "custom_url_missing": "Individuelle URL nicht angegeben",
       "error_processing_edge": "Fehler beim Lesen der Edge Konfiguration",
-      "host_missing": "Bitte Hostnamen für die Verbindung angeben",
+      "host_missing": "Gib den Host für eine lokale Verbindung ein.",
       "invalid_auth": "Fehler während der Authentifizierung",
       "invalid_url": "Ungültige URL angegeben",
       "unknown": "Unerwarter Fehler",
