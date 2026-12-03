@@ -11,8 +11,8 @@
       "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
       "cannot_read_components": "Cannot read edge components",
       "custom_url_missing": "Custom URL must not be empty",
-      "error_processing_edge": "Error during processing the selected edge",
-      "host_missing": "Please provide host for local connection",
+      "error_processing_edge": "Cannot read the selected edge",
+      "host_missing": "Enter the host for a local connection",
       "invalid_auth": "[%key:common::config_flow::error::invalid_auth%]",
       "invalid_host": "Invalid host",
       "invalid_url": "Invalid URL provided",
@@ -78,7 +78,7 @@
           "password": "For local monitoring, common values are \"user\" or \"owner\"",
           "username": "The username to access the system. Use \"x\" for local monitoring access"
         },
-        "description": "Set required parameter to connect to your FEMS / OpenEMS system",
+        "description": "Enter the parameters to connect to your FEMS / OpenEMS system",
         "sections": {
           "more_options": {
             "data": {
@@ -87,7 +87,7 @@
             },
             "data_description": {
               "type": "How Home Assistant connects to the system: directly to the edge, via the local monitoring, via the Fenecon portal or via a custom WebSocket URL",
-              "url": "Custom WebSocket URL, eg: ws://192.168.1.100:8888/websocket"
+              "url": "Custom WebSocket URL, for example ws://192.168.1.100:8888/websocket"
             },
             "name": "More options"
           }
@@ -1290,7 +1290,7 @@
         "state": {
           "fault": "Fault",
           "info": "Info",
-          "ok": "Ok",
+          "ok": "OK",
           "warning": "Warning"
         }
       },
