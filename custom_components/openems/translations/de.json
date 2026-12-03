@@ -60,8 +60,8 @@
               "url": "Individuelle URL"
             },
             "data_description": {
-              "url": "Individuelle Websocket URL, z.B.: ws://192.168.1.100:8888/websocket",
-              "type": "Wie Home Assistant sich mit dem System verbindet: direkt mit dem Edge, über das lokale Monitoring, über das Fenecon Portal oder über eine individuelle Websocket URL"
+              "url": "Individuelle WebSocket URL, z.B.: ws://192.168.1.100:8888/websocket",
+              "type": "Wie Home Assistant sich mit dem System verbindet: direkt mit dem Edge, über das lokale Monitoring, über das Fenecon Portal oder über eine individuelle WebSocket URL"
             },
             "name": "Erweiterte Optionen"
           }
@@ -86,8 +86,8 @@
               "url": "Individuelle URL"
             },
             "data_description": {
-              "url": "Individuelle Websocket URL, z.B.: ws://192.168.1.100:8888/websocket",
-              "type": "Wie Home Assistant sich mit dem System verbindet: direkt mit dem Edge, über das lokale Monitoring, über das Fenecon Portal oder über eine individuelle Websocket URL"
+              "url": "Individuelle WebSocket URL, z.B.: ws://192.168.1.100:8888/websocket",
+              "type": "Wie Home Assistant sich mit dem System verbindet: direkt mit dem Edge, über das lokale Monitoring, über das Fenecon Portal oder über eine individuelle WebSocket URL"
             },
             "name": "Erweiterte Optionen"
           }
@@ -1678,11 +1678,11 @@
     },
     "connection_type": {
       "options": {
-        "custom_url": "Individuelle Websocket URL (angegebener Hostname wird nicht verwendet)",
-        "direct_edge": "Direkte Edge Websocket Verbindung (Port 8085)",
+        "custom_url": "Individuelle WebSocket URL (angegebener Host wird nicht verwendet)",
+        "direct_edge": "Direkte Edge WebSocket Verbindung (Port 8085)",
         "local_fems": "FEMS lokales Monitoring (Port 80)",
         "local_openems": "OpenEMS lokales Monitoring (Port 8082)",
-        "web_fenecon": "Fenecon Online Monitoring auf portal.fenecon.de (angegebener Hostname wird nicht verwendet)"
+        "web_fenecon": "Fenecon Online Monitoring auf portal.fenecon.de (angegebener Host wird nicht verwendet)"
       }
     },
     "default_level": {

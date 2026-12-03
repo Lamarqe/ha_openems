@@ -18,7 +18,7 @@ The protocol implementation lives in the [`openems-client`](https://github.com/L
 | Module | Responsibility |
 | --- | --- |
 | `openems_client.client` | `OpenEMSClient`, the entry point: connect and log in, list edges, read the hostname and configuration of an edge, create the backend. |
-| `openems_client.connection` | Websocket connection (`OpenEMSWebSocketConnection`, reconnect logic) and reading the edge configuration (`OpenEMSConfigReader`), used by the client. |
+| `openems_client.connection` | WebSocket connection (`OpenEMSWebSocketConnection`, reconnect logic) and reading the edge configuration (`OpenEMSConfigReader`), used by the client. |
 | `openems_client.openems` | Backend object model: `OpenEMSBackend` → `OpenEMSEdge` → `OpenEMSComponent` → channels/properties (`OpenEMSDataHandler` subclasses). |
 | `openems_client.helpers_openems`, `openems_client.helpers` | Pure helpers. |
 | `openems_client.config`, `config/*.json` | Channel type and constraint knowledge missing in the OpenEMS metadata: enum options, time properties, number limits/multiplier/step, update groups. |
@@ -32,7 +32,7 @@ The protocol implementation lives in the [`openems-client`](https://github.com/L
 - The edge parses the component JSON into `OpenEMSComponent`s. The library classifies every channel: `kind` (`openems_client.model.ChannelKind`: `SENSOR`, `ENUM_SENSOR`, `TEXT_SENSOR`, `BINARY_SENSOR`, `NUMBER`, `SELECT`, `SWITCH`, `TIME`), `key`, `display_name`, normalised `unit`, `quantity`, `cumulative`, `measurement` (has a unit and is no counter; sensors without get no state class), `primary`, `severity` and `option_keys`. Platforms get their channels with `component.channels_of(ChannelKind.<KIND>[, <channel class>])` and only map these attributes to HA concepts (device class, state class, ...). OpenEMS knowledge (units, default channels, enum options) belongs in the library, not in the integration.
 - Primary channels, the channels enabled by default, are defined in the library (`config/primary_channels.json`). Derived channels, eg the battery cell voltage differences, are created by the library (`openems.DERIVED_CHANNELS`) and are `SENSOR` channels of their component.
 - Runtime data lives in `entry.runtime_data` (`RuntimeData`): `backend`, `edge_device` (`info`: `DeviceInfo`, `entry`: `DeviceEntry`) and `enabled_components`.
-- Value updates are push-based: the websocket calls `OpenEMSBackend.edgeRpc` → `OpenEMSEdge.currentData` → registered `OpenEMSDataHandler`s → their listeners (the entity's `async_schedule_update_ha_state`). Channel entities therefore never poll.
+- Value updates are push-based: the WebSocket calls `OpenEMSBackend.edgeRpc` → `OpenEMSEdge.currentData` → registered `OpenEMSDataHandler`s → their listeners (the entity's `async_schedule_update_ha_state`). Channel entities therefore never poll.
 
 ### Devices
 
