@@ -11,6 +11,7 @@ from openems_client.exceptions import (
     OpenEMSConnectionError,
     OpenEMSError,
 )
+from openems_client.helpers import base_hostname
 from openems_client.openems import CONFIG, OpenEMSBackend, OpenEMSComponent
 
 from homeassistant.config_entries import ConfigEntryState
@@ -123,8 +124,8 @@ async def async_setup_entry(
             translation_domain=c.DOMAIN,
             translation_key="hostname_changed",
             translation_placeholders={
-                "hostname": config_entry.unique_id,
-                "new_hostname": hostname,
+                "hostname": base_hostname(config_entry.unique_id),
+                "new_hostname": base_hostname(hostname),
             },
         )
     ir.async_delete_issue(hass, c.DOMAIN, _hostname_issue_id(config_entry))
@@ -276,8 +277,8 @@ def _async_create_hostname_issue(
         translation_key="hostname_changed",
         translation_placeholders={
             "title": config_entry.title,
-            "hostname": str(config_entry.unique_id),
-            "new_hostname": new_hostname,
+            "hostname": base_hostname(str(config_entry.unique_id)),
+            "new_hostname": base_hostname(new_hostname),
         },
     )
 
