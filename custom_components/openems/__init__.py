@@ -221,7 +221,8 @@ async def async_setup_entry(
     entity_registry = er.async_get(hass)
 
     # Core disables the entities of a disabled device and reloads the entry when it
-    # enables them again. Devices disabled during the setup have no entities yet.
+    # enables them again. Reload when core won't: the device has no entities yet, or
+    # only entities which stay disabled, e.g. non-primary channels.
     @callback
     def _handle_component_device_update(
         event: Event[dr.EventDeviceRegistryUpdatedData],
@@ -231,8 +232,11 @@ async def async_setup_entry(
             and "disabled_by" in event.data["changes"]
             and (device_entry := device_registry.async_get(event.data["device_id"]))
             and not device_entry.disabled
-            and not er.async_entries_for_device(
-                entity_registry, device_entry.id, include_disabled_entities=True
+            and not any(
+                entity_entry.disabled_by in (None, er.RegistryEntryDisabler.DEVICE)
+                for entity_entry in er.async_entries_for_device(
+                    entity_registry, device_entry.id, include_disabled_entities=True
+                )
             )
         ):
             hass.config_entries.async_schedule_reload(config_entry.entry_id)
