@@ -507,7 +507,7 @@ async def test_enabling_device_with_disabled_entities_reloads(
         disabled_by=dr.DeviceEntryDisabler.USER,
     )
     entity_registry.async_get_or_create(
-        "sensor",
+        Platform.SENSOR,
         DOMAIN,
         f"{HOSTNAME}/0/ess0/Soc",
         config_entry=mock_config_entry,
@@ -902,7 +902,7 @@ async def test_migrate_v4_sets_unique_id_from_edge_device(
         via_device_id=edge_device.id,
     )
     soc = entity_registry.async_get_or_create(
-        "sensor",
+        Platform.SENSOR,
         DOMAIN,
         f"{old_identifier}/0/ess0/Soc",
         config_entry=entry,
