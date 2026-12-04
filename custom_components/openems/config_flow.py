@@ -277,12 +277,11 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             step_id=step_id, data_schema=data_schema, errors=errors
         )
 
-    def _fems_address_updates(self, hostname: str) -> dict[str, Any] | None:
-        """Return the address and edge ID for an existing entry of the same FEMS.
+    def _known_fems_entry(self, hostname: str) -> OpenEMSConfigEntry | None:
+        """Return the existing entry of the same FEMS with the same connection type.
 
         A FEMS keeps its unique FEMS number, so a known FEMS at another address
         takes the new address over, including its edge ID on another backend.
-        Only connections of the same type are updated.
         """
         entry = self.hass.config_entries.async_entry_for_domain_unique_id(
             c.DOMAIN, hostname
@@ -294,11 +293,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             or not is_fems(conn_type, hostname, {})
         ):
             return None
-        return {
-            key: self._config_data[key]
-            for key in (CONF_HOST, CONF_URL, c.CONF_EDGE)
-            if key in self._config_data
-        }
+        return entry
 
     def _abort_if_hostname_in_use(self, hostname: str) -> None:
         """Abort with a hint if an entry with another address has the same hostname.
@@ -334,9 +329,20 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             )
 
         self._abort_if_hostname_in_use(hostname)
-        self._abort_if_unique_id_configured(
-            updates=self._fems_address_updates(hostname)
-        )
+        if (entry := self._known_fems_entry(hostname)) is not None:
+            # also reloads an entry which failed to set up, e.g. because its old
+            # address leads to another edge now
+            return self.async_update_reload_and_abort(
+                entry,
+                data_updates={
+                    key: self._config_data[key]
+                    for key in (CONF_HOST, CONF_URL, c.CONF_EDGE)
+                    if key in self._config_data
+                },
+                reason="already_configured",
+                reload_even_if_entry_is_unchanged=False,
+            )
+        self._abort_if_unique_id_configured()
         # initialize options with default settings
         options = {
             c.CONF_ADVANCED_OPTIONS: {
