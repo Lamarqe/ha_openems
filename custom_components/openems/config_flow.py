@@ -189,17 +189,17 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
 
         if user_input[CONF_TYPE] == CONN_TYPE_CUSTOM_URL:
             if not user_input.get(CONF_URL):
-                errors[CONF_URL] = "custom_url_missing"
+                errors[CONF_MORE_OPTIONS] = "custom_url_missing"
                 return self._show_form(step_id, user_input, errors)
 
             try:
                 conn_url = URL(user_input[CONF_URL])
             except ValueError:
-                errors[CONF_URL] = "invalid_url"
+                errors[CONF_MORE_OPTIONS] = "invalid_url"
                 return self._show_form(step_id, user_input, errors)
 
             if not conn_url.absolute:
-                errors[CONF_URL] = "url_not_absolute"
+                errors[CONF_MORE_OPTIONS] = "url_not_absolute"
                 return self._show_form(step_id, user_input, errors)
 
         # avoid storing inactive config options in the config entry, also empty ones
@@ -214,7 +214,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             )
         except ValueError:
             if user_input[CONF_TYPE] == CONN_TYPE_CUSTOM_URL:
-                errors[CONF_URL] = "invalid_url"
+                errors[CONF_MORE_OPTIONS] = "invalid_url"
             else:
                 errors[CONF_HOST] = "invalid_host"
             return self._show_form(step_id, user_input, errors)
