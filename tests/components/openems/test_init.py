@@ -458,6 +458,36 @@ async def test_component_device_enabled_with_primary_channels(
     assert mock_openems_client.create_backend.call_count == 1
 
 
+async def test_enabling_device_with_disabled_entities_reloads(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    entity_registry: er.EntityRegistry,
+    mock_config_entry: MockConfigEntry,
+    mock_openems_client: MagicMock,
+) -> None:
+    """Core enables no entity disabled by the integration, so the entry reloads."""
+    mock_config_entry.add_to_hass(hass)
+    ess = device_registry.async_get_or_create(
+        config_entry_id=mock_config_entry.entry_id,
+        identifiers={(DOMAIN, f"{HOSTNAME} ess0")},
+        disabled_by=dr.DeviceEntryDisabler.USER,
+    )
+    entity_registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        f"{HOSTNAME}/0/ess0/Soc",
+        config_entry=mock_config_entry,
+        device_id=ess.id,
+        disabled_by=er.RegistryEntryDisabler.INTEGRATION,
+    )
+    await setup_integration(hass, mock_config_entry)
+
+    device_registry.async_update_device(ess.id, disabled_by=None)
+    await hass.async_block_till_done()
+
+    assert mock_openems_client.create_backend.call_count == 2
+
+
 async def test_disabling_component_device_with_entities(
     hass: HomeAssistant,
     device_registry: dr.DeviceRegistry,
