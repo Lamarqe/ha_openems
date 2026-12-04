@@ -7,6 +7,7 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 from openems_client.client import EdgeInfo, LoginInfo
 from openems_client.edge_config import EdgeConfigChange
+from openems_client.helpers import edge_identifier
 from openems_client.openems import OpenEMSBackend
 from openems_client.testing import FakeConnection
 import pytest
@@ -61,10 +62,8 @@ def mock_config_entry(
     request: pytest.FixtureRequest, multi_edge: bool, edge_config: dict[str, Any]
 ) -> MockConfigEntry:
     """Return the config entry of the edge, parametrize the advanced options."""
-    hostname = edge_config["_host"]["Hostname"]
-    if multi_edge:
-        hostname += f" {EDGE_ID}"
-    # like the config flow, the hostname of the edge is unique ID and title
+    hostname = edge_identifier(edge_config["_host"]["Hostname"], EDGE_ID, multi_edge)
+    # like the config flow, the identifier of the edge is unique ID and title
     return MockConfigEntry(
         domain=DOMAIN,
         title=hostname,
@@ -109,11 +108,11 @@ async def mock_openems_client(
     client.host = HOST
     client.connect = AsyncMock(return_value=LoginInfo(multi_edge=multi_edge))
     client.read_edges = AsyncMock(return_value=[EdgeInfo(id=EDGE_ID, online=True)])
-    # like the library, the hostname of the edge configuration, with the edge ID on
-    # multi edge backends
-    hostname = edge_config["_host"]["Hostname"]
+    # like the library, the identifier of the edge configuration
     client.read_edge_hostname = AsyncMock(
-        return_value=f"{hostname} {EDGE_ID}" if multi_edge else hostname
+        return_value=edge_identifier(
+            edge_config["_host"]["Hostname"], EDGE_ID, multi_edge
+        )
     )
     client.read_edge_config = AsyncMock(
         side_effect=lambda edge_id: deepcopy(edge_config)

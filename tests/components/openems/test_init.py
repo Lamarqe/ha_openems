@@ -607,11 +607,11 @@ async def test_remove_device(
 @pytest.mark.parametrize(
     ("identifier", "removable"),
     [
-        pytest.param(f"{HOSTNAME} 0", False, id="edge"),
-        pytest.param(f"{HOSTNAME} 0 ess0", False, id="component"),
-        pytest.param(f"{HOSTNAME} 0 meter1", True, id="removed_component"),
-        pytest.param(f"{HOSTNAME} 1", True, id="other_edge"),
-        pytest.param(f"{HOSTNAME} 1 ess0", True, id="component_of_other_edge"),
+        pytest.param(HOSTNAME, False, id="edge"),
+        pytest.param(f"{HOSTNAME} ess0", False, id="component"),
+        pytest.param(f"{HOSTNAME} meter1", True, id="removed_component"),
+        pytest.param(f"{HOSTNAME} 0 ess0", True, id="identifier_with_edge_id"),
+        pytest.param("fems54321", True, id="other_edge"),
     ],
 )
 async def test_remove_device_multi_edge(
@@ -622,7 +622,7 @@ async def test_remove_device_multi_edge(
     identifier: str,
     removable: bool,
 ) -> None:
-    """Identifiers containing the edge ID are compared as a whole."""
+    """A FEMS keeps its identifier without edge ID on multi edge backends."""
     response = await _remove_device(
         hass, hass_ws_client, device_registry, init_integration, identifier
     )
@@ -835,17 +835,22 @@ async def test_migrate_v4_moves_configuration_to_store(
 
 
 @pytest.mark.parametrize(
-    "edge_identifier",
+    ("old_identifier", "identifier"),
     [
-        pytest.param(HOSTNAME, id="single_edge"),
-        pytest.param(f"{HOSTNAME} 0", id="multi_edge"),
+        pytest.param(HOSTNAME, HOSTNAME, id="single_edge"),
+        pytest.param(f"{HOSTNAME} 0", HOSTNAME, id="multi_edge_fems"),
+        pytest.param("openems 0", "openems 0", id="multi_edge_openems"),
     ],
 )
 @pytest.mark.usefixtures("mock_setup_entry")
 async def test_migrate_v4_sets_unique_id_from_edge_device(
-    hass: HomeAssistant, device_registry: dr.DeviceRegistry, edge_identifier: str
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    entity_registry: er.EntityRegistry,
+    old_identifier: str,
+    identifier: str,
 ) -> None:
-    """The unique ID is taken from the identifier of the edge device."""
+    """The unique ID comes from the edge device, a FEMS keeps no edge ID."""
     entry = MockConfigEntry(
         domain=DOMAIN,
         version=4,
@@ -854,18 +859,57 @@ async def test_migrate_v4_sets_unique_id_from_edge_device(
     )
     entry.add_to_hass(hass)
     edge_device = device_registry.async_get_or_create(
-        config_entry_id=entry.entry_id, identifiers={(DOMAIN, edge_identifier)}
+        config_entry_id=entry.entry_id, identifiers={(DOMAIN, old_identifier)}
     )
-    device_registry.async_get_or_create(
+    ess = device_registry.async_get_or_create(
         config_entry_id=entry.entry_id,
-        identifiers={(DOMAIN, f"{edge_identifier} ess0")},
+        identifiers={(DOMAIN, f"{old_identifier} ess0")},
         via_device_id=edge_device.id,
+    )
+    soc = entity_registry.async_get_or_create(
+        "sensor",
+        DOMAIN,
+        f"{old_identifier}/0/ess0/Soc",
+        config_entry=entry,
+        device_id=ess.id,
     )
 
     await _migrate(hass, entry)
 
     assert (entry.version, entry.minor_version) == (5, 1)
-    assert entry.unique_id == edge_identifier
+    assert entry.unique_id == identifier
+    assert device_registry.async_get(edge_device.id).identifiers == {
+        (DOMAIN, identifier)
+    }
+    assert device_registry.async_get(ess.id).identifiers == {
+        (DOMAIN, f"{identifier} ess0")
+    }
+    assert (
+        entity_registry.async_get(soc.entity_id).unique_id == f"{identifier}/0/ess0/Soc"
+    )
+
+
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_migrate_v4_refuses_duplicate_fems(
+    hass: HomeAssistant, device_registry: dr.DeviceRegistry
+) -> None:
+    """A FEMS which is already set up in another entry is not migrated."""
+    MockConfigEntry(domain=DOMAIN, title="local", unique_id=HOSTNAME).add_to_hass(hass)
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        version=4,
+        data=V4_DATA,
+        options={"components": {}, **ENTRY_OPTIONS},
+    )
+    entry.add_to_hass(hass)
+    device_registry.async_get_or_create(
+        config_entry_id=entry.entry_id, identifiers={(DOMAIN, f"{HOSTNAME} 0")}
+    )
+
+    await _migrate(hass, entry)
+
+    assert entry.state is ConfigEntryState.MIGRATION_ERROR
+    assert entry.version == 4
 
 
 @pytest.mark.usefixtures("mock_setup_entry")
