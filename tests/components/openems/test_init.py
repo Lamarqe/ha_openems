@@ -239,23 +239,42 @@ async def test_setup_fails_on_changed_hostname(
     assert not issue_registry.async_get_issue(DOMAIN, issue_id)
 
 
-async def test_setup_check_error_keeps_configuration(
+async def test_setup_check_error_retries(
     hass: HomeAssistant,
     hass_storage: dict[str, Any],
+    freezer: FrozenDateTimeFactory,
     mock_config_entry: MockConfigEntry,
     mock_openems_client: MagicMock,
     edge_config: dict[str, Any],
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    """A failed check keeps the cached configuration."""
+    """A failed check keeps the cached configuration and is retried."""
     store_edge_config(hass_storage, mock_config_entry, edge_config)
-    mock_openems_client.check_edge_config.side_effect = OpenEMSError("no answer")
+    current = {**edge_config, "meter1": edge_config["meter0"]}
+    mock_openems_client.check_edge_config.side_effect = [
+        OpenEMSError("no answer"),
+        OpenEMSError("no answer"),
+        (current, EdgeConfigChange(added=frozenset({"meter1"}))),
+        # the check after the reload
+        (current, EdgeConfigChange()),
+    ]
 
     await setup_integration(hass, mock_config_entry)
 
     assert _cached(hass_storage, mock_config_entry) == edge_config
     assert mock_config_entry.state is ConfigEntryState.LOADED
     assert f"Cannot check the configuration of edge {HOSTNAME}" in caplog.text
+
+    for _ in range(2):
+        freezer.tick(timedelta(seconds=60))
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done()
+
+    assert mock_openems_client.check_edge_config.await_count == 4
+    assert _cached(hass_storage, mock_config_entry) == current
+    # the changed configuration reloads the entry
+    assert mock_openems_client.create_backend.call_count == 2
+    assert mock_config_entry.state is ConfigEntryState.LOADED
 
 
 @pytest.mark.parametrize(

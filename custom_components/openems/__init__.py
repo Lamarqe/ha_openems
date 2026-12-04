@@ -1,5 +1,6 @@
 """The Fenecon FEMS & OpenEMS integration."""
 
+import asyncio
 from functools import partial
 import logging
 from typing import Any
@@ -52,6 +53,9 @@ CONFIG_SCHEMA = cv.empty_config_schema(c.DOMAIN)
 CONF_COMPONENTS = "components"
 
 _LOGGER = logging.getLogger(__name__)
+
+# seconds between checks of a cached edge configuration which failed
+_CHECK_RETRY_INTERVAL = 60
 
 
 _PLATFORMS: list[Platform] = [
@@ -299,17 +303,23 @@ async def _async_check_edge_components(
 ) -> None:
     """Read the edge configuration again, save it and reload if it changed."""
     backend: OpenEMSBackend = config_entry.runtime_data.backend
-    try:
-        components, change = await client.check_edge_config(
-            config_entry.data[c.CONF_EDGE], cached
-        )
-    except OpenEMSError as err:
-        _LOGGER.warning(
-            "Cannot check the configuration of edge %s: %s",
-            backend.the_edge.hostname,
-            err,
-        )
-        return
+    failed = False
+    while True:
+        try:
+            components, change = await client.check_edge_config(
+                config_entry.data[c.CONF_EDGE], cached
+            )
+        except OpenEMSError as err:
+            _LOGGER.log(
+                logging.DEBUG if failed else logging.WARNING,
+                "Cannot check the configuration of edge %s, retrying: %s",
+                backend.the_edge.hostname,
+                err,
+            )
+            failed = True
+            await asyncio.sleep(_CHECK_RETRY_INTERVAL)
+        else:
+            break
     if change.hostname is not None:
         # the setup reads the configuration again and refuses the new hostname
         _LOGGER.warning(
