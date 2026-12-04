@@ -1810,6 +1810,9 @@
     },
     "hostname_changed": {
       "message": "Das Edge meldet den Hostnamen {new_hostname} statt {hostname}. Geräte und Entitäten werden über den Hostnamen identifiziert: ändere ihn zurück und lade die Integration neu, oder entferne den Integrationseintrag und füge das System erneut hinzu, wodurch neue Geräte und Entitäten angelegt werden."
+    },
+    "migration_duplicate": {
+      "message": "Das FEMS {hostname} ist bereits in {title} eingerichtet. Entferne einen der beiden Einträge, um die Migration abzuschließen."
     }
   },
   "issues": {

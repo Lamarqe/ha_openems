@@ -11,7 +11,7 @@ from openems_client.exceptions import (
     OpenEMSConnectionError,
     OpenEMSError,
 )
-from openems_client.helpers import base_hostname
+from openems_client.helpers import base_hostname, edge_identifier
 from openems_client.openems import CONFIG, OpenEMSBackend, OpenEMSComponent
 
 from homeassistant.config_entries import ConfigEntryState
@@ -466,8 +466,9 @@ async def _async_migrate_v4(
 
     The component selection moves from the options to the device registry and the
     edge configuration from the entry data to a store. The edge hostname becomes the
-    unique ID. Entities of the removed refresh configuration button and of write-only
-    channels are removed, and the devices are no web services anymore.
+    unique ID; a FEMS keeps no edge ID, also on multi edge backends. Entities of the
+    removed refresh configuration button and of write-only channels are removed, and
+    the devices are no web services anymore.
     """
     device_registry = dr.async_get(hass)
     entity_registry = er.async_get(hass)
@@ -486,7 +487,25 @@ async def _async_migrate_v4(
     )
     hostname: str | None = None
     if edge_device is not None:
-        hostname = next(iter(edge_device.identifiers))[1]
+        old_identifier = next(iter(edge_device.identifiers))[1]
+        hostname = _fems_identifier(
+            old_identifier, config_entry.data["user_input"][c.CONF_EDGE]
+        )
+        if hostname != old_identifier:
+            if (
+                other := hass.config_entries.async_entry_for_domain_unique_id(
+                    c.DOMAIN, hostname
+                )
+            ) is not None:
+                raise ConfigEntryError(
+                    translation_domain=c.DOMAIN,
+                    translation_key="migration_duplicate",
+                    translation_placeholders={
+                        "hostname": hostname,
+                        "title": other.title,
+                    },
+                )
+            _rename_identifier(hass, config_entry, old_identifier, hostname)
         for component_name, enabled in components_options.items():
             device = device_registry.async_get_or_create(
                 config_entry_id=config_entry.entry_id,
@@ -534,6 +553,44 @@ async def _async_migrate_v4(
         version=5,
         minor_version=1,
     )
+
+
+def _fems_identifier(identifier: str, edge_id: str) -> str:
+    """Return the identifier without the edge ID if it belongs to a FEMS."""
+    hostname = base_hostname(identifier)
+    if (
+        identifier != hostname
+        and edge_identifier(hostname, edge_id, multi_edge=True) == hostname
+    ):
+        return hostname
+    return identifier
+
+
+def _rename_identifier(
+    hass: HomeAssistant, config_entry: OpenEMSConfigEntry, old: str, new: str
+) -> None:
+    """Replace the edge identifier in the device identifiers and entity unique IDs."""
+    device_registry = dr.async_get(hass)
+    for device in dr.async_entries_for_config_entry(
+        device_registry, config_entry.entry_id
+    ):
+        identifiers = {
+            (domain, new + value.removeprefix(old))
+            if value == old or value.startswith(old + " ")
+            else (domain, value)
+            for domain, value in device.identifiers
+        }
+        if identifiers != device.identifiers:
+            device_registry.async_update_device(device.id, new_identifiers=identifiers)
+    entity_registry = er.async_get(hass)
+    for entity in er.async_entries_for_config_entry(
+        entity_registry, config_entry.entry_id
+    ):
+        if entity.unique_id.startswith(old + "/"):
+            entity_registry.async_update_entity(
+                entity.entity_id,
+                new_unique_id=new + entity.unique_id.removeprefix(old),
+            )
 
 
 async def async_remove_config_entry_device(

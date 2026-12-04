@@ -449,7 +449,7 @@ async def test_multi_edge_flow(
         EdgeInfo(id="1", online=False),
         EdgeInfo(id="2", online=True),
     ]
-    mock_openems_client.read_edge_hostname.return_value = f"{HOSTNAME} 2"
+    mock_openems_client.read_edge_hostname.return_value = HOSTNAME
     result = await _start_user_flow(hass)
 
     result = await hass.config_entries.flow.async_configure(
@@ -470,8 +470,8 @@ async def test_multi_edge_flow(
     )
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == f"{HOSTNAME} 2"
-    assert result["result"].unique_id == f"{HOSTNAME} 2"
+    assert result["title"] == HOSTNAME
+    assert result["result"].unique_id == HOSTNAME
     assert result["data"] == {
         CONF_USERNAME: "user@example.com",
         CONF_PASSWORD: "password",
@@ -493,9 +493,7 @@ async def test_multi_edge_flow_already_configured(
             if key != CONF_MORE_OPTIONS
         }
     )
-    entry = MockConfigEntry(
-        domain=DOMAIN, unique_id=f"{HOSTNAME} {EDGE_ID}", data=entry_data
-    )
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=HOSTNAME, data=entry_data)
     entry.add_to_hass(hass)
     result = await _start_user_flow(hass)
     result = await hass.config_entries.flow.async_configure(
@@ -539,7 +537,7 @@ async def test_multi_edge_flow_rejected_login(
         result["flow_id"], {CONF_EDGES: EDGE_ID}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["result"].unique_id == f"{HOSTNAME} {EDGE_ID}"
+    assert result["result"].unique_id == HOSTNAME
 
 
 @pytest.mark.parametrize("multi_edge", [True])
@@ -626,7 +624,7 @@ async def test_multi_edge_flow_without_online_edges(
         result["flow_id"], {CONF_EDGES: "0"}
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["result"].unique_id == f"{HOSTNAME} 0"
+    assert result["result"].unique_id == HOSTNAME
 
 
 @pytest.mark.usefixtures("mock_openems_client", "mock_setup_entry")

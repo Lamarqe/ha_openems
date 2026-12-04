@@ -1,4 +1,4 @@
-openems-client==0.19.2
+openems-client==0.20.0
 pytest
 pytest-asyncio
 pytest-cov
