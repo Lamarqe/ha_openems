@@ -19,7 +19,7 @@ from custom_components.openems.const import (
     CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING,
     DOMAIN,
 )
-from homeassistant.config_entries import SOURCE_USER
+from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
 from homeassistant.const import (
     CONF_BASE,
     CONF_HOST,
@@ -38,6 +38,7 @@ from .conftest import (
     ENTRY_OPTIONS,
     HOST,
     HOSTNAME,
+    setup_integration,
     store_edge_config,
 )
 
@@ -367,6 +368,7 @@ async def test_user_flow_custom_url(hass: HomeAssistant) -> None:
         ),
     ],
 )
+@pytest.mark.usefixtures("mock_setup_entry")
 async def test_user_flow_already_configured(
     hass: HomeAssistant,
     mock_openems_client: MagicMock,
@@ -410,6 +412,7 @@ async def test_user_flow_already_configured(
         ),
     ],
 )
+@pytest.mark.usefixtures("mock_setup_entry")
 async def test_user_flow_known_system_at_new_address(
     hass: HomeAssistant,
     mock_openems_client: MagicMock,
@@ -438,7 +441,35 @@ async def test_user_flow_known_system_at_new_address(
     assert entry.data[CONF_HOST] == expected_host
 
 
+async def test_fems_at_new_address_sets_up_failed_entry(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    mock_openems_client: MagicMock,
+) -> None:
+    """A FEMS which failed to set up at its old address is set up at the new one."""
+    # another FEMS answers at the old address, the known one at the new address
+    mock_openems_client.read_edge_hostname.side_effect = [
+        "fems99999",
+        HOSTNAME,
+        HOSTNAME,
+    ]
+    await setup_integration(hass, mock_config_entry)
+    assert mock_config_entry.state is ConfigEntryState.SETUP_ERROR
+    result = await _start_user_flow(hass)
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**USER_INPUT, CONF_HOST: "192.0.2.9"}
+    )
+    await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert mock_config_entry.data[CONF_HOST] == "192.0.2.9"
+    assert mock_config_entry.state is ConfigEntryState.LOADED
+
+
 @pytest.mark.parametrize("multi_edge", [True])
+@pytest.mark.usefixtures("mock_setup_entry")
 async def test_fems_at_new_custom_url_takes_edge_over(
     hass: HomeAssistant, mock_openems_client: MagicMock
 ) -> None:
@@ -517,6 +548,7 @@ async def test_multi_edge_flow(
 
 
 @pytest.mark.parametrize("multi_edge", [True])
+@pytest.mark.usefixtures("mock_setup_entry")
 async def test_multi_edge_flow_already_configured(
     hass: HomeAssistant, mock_openems_client: MagicMock
 ) -> None:
