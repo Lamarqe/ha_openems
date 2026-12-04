@@ -109,8 +109,11 @@ async def mock_openems_client(
     client.host = HOST
     client.connect = AsyncMock(return_value=LoginInfo(multi_edge=multi_edge))
     client.read_edges = AsyncMock(return_value=[EdgeInfo(id=EDGE_ID, online=True)])
+    # like the library, the hostname of the edge configuration, with the edge ID on
+    # multi edge backends
+    hostname = edge_config["_host"]["Hostname"]
     client.read_edge_hostname = AsyncMock(
-        return_value=f"{HOSTNAME} {EDGE_ID}" if multi_edge else HOSTNAME
+        return_value=f"{hostname} {EDGE_ID}" if multi_edge else hostname
     )
     client.read_edge_config = AsyncMock(
         side_effect=lambda edge_id: deepcopy(edge_config)

@@ -136,6 +136,11 @@ async def test_setup_check_refuses_changed_hostname(
     )
     mock_openems_client.read_edge_config.side_effect = None
     mock_openems_client.read_edge_config.return_value = current
+    # the edge reports the new hostname only after the first setup
+    mock_openems_client.read_edge_hostname.side_effect = [
+        mock_config_entry.unique_id,
+        new_hostname,
+    ]
 
     await setup_integration(hass, mock_config_entry)
     await hass.async_block_till_done(wait_background_tasks=True)
@@ -157,6 +162,43 @@ async def test_setup_check_refuses_changed_hostname(
         "hostname": mock_config_entry.unique_id,
         "new_hostname": new_hostname,
     }
+
+
+async def test_setup_refuses_other_edge_despite_cache(
+    hass: HomeAssistant,
+    hass_storage: dict[str, Any],
+    issue_registry: ir.IssueRegistry,
+    mock_config_entry: MockConfigEntry,
+    mock_openems_client: MagicMock,
+    edge_config: dict[str, Any],
+) -> None:
+    """The live hostname is checked before the cached configuration is used."""
+    store_edge_config(hass_storage, mock_config_entry, edge_config)
+    mock_openems_client.read_edge_hostname.return_value = "openems2"
+
+    await setup_integration(hass, mock_config_entry)
+
+    assert mock_config_entry.state is ConfigEntryState.SETUP_ERROR
+    mock_openems_client.create_backend.assert_not_called()
+    assert _cached(hass_storage, mock_config_entry) == edge_config
+    assert issue_registry.async_get_issue(
+        DOMAIN, f"hostname_changed_{mock_config_entry.entry_id}"
+    )
+
+
+async def test_setup_retries_when_hostname_cannot_be_read(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    mock_openems_client: MagicMock,
+) -> None:
+    """Without the identity of the edge, the setup is retried."""
+    mock_openems_client.read_edge_hostname.side_effect = OpenEMSError("no answer")
+
+    await setup_integration(hass, mock_config_entry)
+
+    assert mock_config_entry.state is ConfigEntryState.SETUP_RETRY
+    assert mock_config_entry.error_reason_translation_key == "cannot_read_configuration"
+    mock_openems_client.create_backend.assert_not_called()
 
 
 async def test_setup_fails_on_changed_hostname(
