@@ -453,6 +453,15 @@
             'unit': '',
           }),
           dict({
+            'accessMode': 'RO',
+            'category': 'OPENEMS_TYPE',
+            'id': 'MaxCellTemperature',
+            'persistencePriority': 'HIGH',
+            'text': '',
+            'type': 'INTEGER',
+            'unit': '°C',
+          }),
+          dict({
             'accessMode': 'WO',
             'category': 'OPENEMS_TYPE',
             'id': 'SetActivePowerEquals',
@@ -631,6 +640,7 @@
       'ctrlGridOptimizedCharge0/_PropertyManualTargetTime': 'time.**REDACTED**_ctrlgridoptimizedcharge0_manual_target_time',
       'ctrlGridOptimizedCharge0/_PropertyMode': 'select.**REDACTED**_ctrlgridoptimizedcharge0_mode',
       'ess0/Capacity': 'sensor.**REDACTED**_ess0_capacity',
+      'ess0/MaxCellTemperature': 'sensor.**REDACTED**_ess0_max_cell_temperature',
       'ess0/RunFailed': 'binary_sensor.**REDACTED**_ess0_run_failed',
       'ess0/Soc': 'sensor.**REDACTED**_ess0_soc',
       'evcs0/ActivePower': 'sensor.**REDACTED**_evcs0_active_power',
