@@ -278,10 +278,11 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         )
 
     def _fems_address_updates(self, hostname: str) -> dict[str, Any] | None:
-        """Return the address for an existing entry of the same FEMS.
+        """Return the address and edge ID for an existing entry of the same FEMS.
 
         A FEMS keeps its unique FEMS number, so a known FEMS at another address
-        takes the new address over. Only connections of the same type are updated.
+        takes the new address over, including its edge ID on another backend.
+        Only connections of the same type are updated.
         """
         entry = self.hass.config_entries.async_entry_for_domain_unique_id(
             c.DOMAIN, hostname
@@ -295,7 +296,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
             return None
         return {
             key: self._config_data[key]
-            for key in (CONF_HOST, CONF_URL)
+            for key in (CONF_HOST, CONF_URL, c.CONF_EDGE)
             if key in self._config_data
         }
 

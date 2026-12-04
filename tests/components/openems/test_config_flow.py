@@ -439,6 +439,42 @@ async def test_user_flow_known_system_at_new_address(
 
 
 @pytest.mark.parametrize("multi_edge", [True])
+async def test_fems_at_new_custom_url_takes_edge_over(
+    hass: HomeAssistant, mock_openems_client: MagicMock
+) -> None:
+    """A known FEMS on another backend takes the URL and its edge ID there over."""
+    entry_data = {
+        CONF_USERNAME: "x",
+        CONF_PASSWORD: "user",
+        CONF_TYPE: "custom_url",
+        CONF_URL: "ws://old.example.com:8085/websocket",
+        CONF_EDGE: "0",
+    }
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=HOSTNAME, data=entry_data)
+    entry.add_to_hass(hass)
+    mock_openems_client.read_edges.return_value = [EdgeInfo(id="5", online=True)]
+    mock_openems_client.read_edge_hostname.return_value = HOSTNAME
+    new_url = "ws://new.example.com:8085/websocket"
+    result = await _start_user_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        {
+            CONF_USERNAME: "x",
+            CONF_PASSWORD: "user",
+            CONF_MORE_OPTIONS: {CONF_TYPE: "custom_url", CONF_URL: new_url},
+        },
+    )
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_EDGES: "5"}
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert entry.data == {**entry_data, CONF_URL: new_url, CONF_EDGE: "5"}
+
+
+@pytest.mark.parametrize("multi_edge", [True])
 @pytest.mark.usefixtures("mock_setup_entry")
 async def test_multi_edge_flow(
     hass: HomeAssistant, mock_openems_client: MagicMock
