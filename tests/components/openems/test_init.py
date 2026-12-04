@@ -26,7 +26,12 @@ from homeassistant.config_entries import (
     SOURCE_REAUTH,
     ConfigEntryState,
 )
-from homeassistant.const import CONF_HOST, CONF_TYPE, Platform
+from homeassistant.const import (
+    CONF_HOST,
+    CONF_TYPE,
+    EVENT_HOMEASSISTANT_STOP,
+    Platform,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import (
@@ -348,6 +353,17 @@ async def test_unload_stops_backend(
     assert await hass.config_entries.async_unload(init_integration.entry_id)
 
     assert init_integration.state is ConfigEntryState.NOT_LOADED
+    assert fake_connection(mock_openems_client).stopped
+
+
+@pytest.mark.usefixtures("init_integration")
+async def test_homeassistant_stop_stops_backend(
+    hass: HomeAssistant, mock_openems_client: MagicMock
+) -> None:
+    """Stopping Home Assistant stops the backend, the entry is not unloaded then."""
+    hass.bus.async_fire(EVENT_HOMEASSISTANT_STOP)
+    await hass.async_block_till_done()
+
     assert fake_connection(mock_openems_client).stopped
 
 

@@ -211,7 +211,10 @@ async def test_release_notes(
     )
 
     result = await client.receive_json()
-    assert result["result"] == f"## {LATEST_VERSION}\n\n- New feature"
+    assert result["result"] == {
+        "release_notes": f"## {LATEST_VERSION}\n\n- New feature",
+        "messages": [],
+    }
 
 
 @pytest.mark.parametrize(

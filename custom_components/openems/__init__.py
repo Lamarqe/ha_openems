@@ -15,7 +15,7 @@ from openems_client.helpers import base_hostname, edge_identifier
 from openems_client.openems import CONFIG, OpenEMSBackend, OpenEMSComponent
 
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import CONF_HOST, CONF_TYPE, Platform
+from homeassistant.const import CONF_HOST, CONF_TYPE, EVENT_HOMEASSISTANT_STOP, Platform
 from homeassistant.core import Event, HomeAssistant, callback
 from homeassistant.exceptions import (
     ConfigEntryAuthFailed,
@@ -149,6 +149,14 @@ async def async_setup_entry(
     backend = client.create_backend(edge_id, components)
     # also called when the setup fails, after unloading the platforms otherwise
     config_entry.async_on_unload(backend.stop)
+
+    async def _async_stop_backend(event: Event) -> None:
+        await backend.stop()
+
+    # entries are not unloaded when Home Assistant stops
+    config_entry.async_on_unload(
+        hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, _async_stop_backend)
+    )
 
     backend.the_edge.set_forward_interval(
         config_entry.options[c.CONF_ADVANCED_OPTIONS][c.CONF_FORWARD_INTERVAL]
