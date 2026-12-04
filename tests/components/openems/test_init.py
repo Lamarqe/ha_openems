@@ -146,9 +146,8 @@ async def test_setup_check_refuses_changed_hostname(
     await hass.async_block_till_done(wait_background_tasks=True)
 
     assert mock_config_entry.state is ConfigEntryState.SETUP_ERROR
-    assert mock_config_entry.reason == _hostname_changed_reason(
-        mock_config_entry.unique_id, new_hostname
-    )
+    # the messages show the hostname, without the edge ID of multi edge backends
+    assert mock_config_entry.reason == _hostname_changed_reason(HOSTNAME, "openems2")
     assert f"{DOMAIN}.{mock_config_entry.entry_id}" not in hass_storage
     # the devices of the previous setup are kept
     assert device_registry.async_get_device_by_identifier(
@@ -159,8 +158,8 @@ async def test_setup_check_refuses_changed_hostname(
     )
     assert issue.translation_placeholders == {
         "title": mock_config_entry.unique_id,
-        "hostname": mock_config_entry.unique_id,
-        "new_hostname": new_hostname,
+        "hostname": HOSTNAME,
+        "new_hostname": "openems2",
     }
 
 

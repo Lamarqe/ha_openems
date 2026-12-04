@@ -14,6 +14,7 @@ from openems_client.const import (
 )
 from openems_client.exceptions import OpenEMSAuthError, OpenEMSError
 from openems_client.fems import is_fems
+from openems_client.helpers import base_hostname
 import probatio
 from yarl import URL
 
@@ -312,7 +313,10 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         if _address(entry.data) != _address(self._config_data):
             raise AbortFlow(
                 "hostname_in_use",
-                description_placeholders={"hostname": hostname, "title": entry.title},
+                description_placeholders={
+                    "hostname": base_hostname(hostname),
+                    "title": entry.title,
+                },
             )
 
     async def _create_or_update_entry(self, hostname: str) -> ConfigFlowResult:
