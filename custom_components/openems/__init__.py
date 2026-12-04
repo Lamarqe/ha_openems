@@ -106,6 +106,29 @@ async def async_setup_entry(
     # also called when the setup fails, a no-op once the backend took over the connection
     config_entry.async_on_unload(client.close)
 
+    # the address may lead to another edge now, check it before the cache is used
+    try:
+        hostname = await client.read_edge_hostname(edge_id)
+    except OpenEMSError as ex:
+        raise ConfigEntryNotReady(
+            translation_domain=c.DOMAIN,
+            translation_key="cannot_read_configuration",
+            translation_placeholders=placeholders,
+        ) from ex
+    # devices and entities are identified by the hostname, keep them on a change
+    # entries migrated from version 4 without an edge device have no unique ID
+    if config_entry.unique_id is not None and hostname != config_entry.unique_id:
+        _async_create_hostname_issue(hass, config_entry, hostname)
+        raise ConfigEntryError(
+            translation_domain=c.DOMAIN,
+            translation_key="hostname_changed",
+            translation_placeholders={
+                "hostname": config_entry.unique_id,
+                "new_hostname": hostname,
+            },
+        )
+    ir.async_delete_issue(hass, c.DOMAIN, _hostname_issue_id(config_entry))
+
     # Read the edge configuration only if there is no cached one yet,
     # a cached one is checked in the background after the setup.
     store = component_store(hass, config_entry.entry_id)
@@ -120,29 +143,11 @@ async def async_setup_entry(
                 translation_key="cannot_read_configuration",
                 translation_placeholders=placeholders,
             ) from ex
+        await store.async_save(components)
 
     backend = client.create_backend(edge_id, components)
     # also called when the setup fails, after unloading the platforms otherwise
     config_entry.async_on_unload(backend.stop)
-
-    # devices and entities are identified by the hostname, keep them on a change
-    # entries migrated from version 4 without an edge device have no unique ID
-    if (
-        config_entry.unique_id is not None
-        and backend.the_edge.hostname != config_entry.unique_id
-    ):
-        _async_create_hostname_issue(hass, config_entry, backend.the_edge.hostname)
-        raise ConfigEntryError(
-            translation_domain=c.DOMAIN,
-            translation_key="hostname_changed",
-            translation_placeholders={
-                "hostname": config_entry.unique_id,
-                "new_hostname": backend.the_edge.hostname,
-            },
-        )
-    ir.async_delete_issue(hass, c.DOMAIN, _hostname_issue_id(config_entry))
-    if not cached:
-        await store.async_save(components)
 
     backend.the_edge.set_forward_interval(
         config_entry.options[c.CONF_ADVANCED_OPTIONS][c.CONF_FORWARD_INTERVAL]
