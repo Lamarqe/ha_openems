@@ -8,16 +8,24 @@ on:
       prerelease:
         description: "Mark as pre-release"
         type: boolean
-        default: false
+        default: true
 
-permissions:
-  contents: write
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   release:
+    name: Create release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the release and its tag
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Validate manifest version
         env:
@@ -25,9 +33,11 @@ jobs:
         run: |
           EXPECTED="${TAG#v}"            # v1.8.1_RC4 -> 1.8.1_RC4
           EXPECTED="${EXPECTED//_/-}"    # -> 1.8.1-RC4
+          BASE="${EXPECTED%%-*}"         # -> 1.8.1
           ACTUAL="$(jq -r .version custom_components/openems/manifest.json)"
-          if [ "$ACTUAL" != "$EXPECTED" ]; then
-            echo "::error::manifest.json has version '$ACTUAL' but tag $TAG expects '$EXPECTED'"
+          # An RC tag may be built from the final version, so the manifest needs no change for the release
+          if [ "$ACTUAL" != "$EXPECTED" ] && [ "$ACTUAL" != "$BASE" ]; then
+            echo "::error::manifest.json has version '$ACTUAL' but tag $TAG expects '$EXPECTED' or '$BASE'"
             exit 1
           fi
 
@@ -45,4 +55,4 @@ jobs:
           FLAGS=""
           [ "$PRERELEASE" = "true" ] && FLAGS="--prerelease"
           gh release create "$TAG" ha_openems.zip \
-            --target "${{ github.sha }}" --title "$TAG" --generate-notes $FLAGS
+            --target "$GITHUB_SHA" --title "$TAG" --generate-notes $FLAGS

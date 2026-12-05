@@ -1,0 +1,100 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+
+  "enabledManagers": [
+    "pip_requirements",
+    "pre-commit",
+    "npm",
+    "github-actions",
+    "homeassistant-manifest"
+  ],
+
+  "ignorePaths": ["**/node_modules/**", "pyproject.toml"],
+
+  "pre-commit": {
+    "enabled": true,
+    "managerFilePatterns": ["/^\\.github/pre-commit-config\\.yaml$/"]
+  },
+
+  "pip_requirements": {
+    "managerFilePatterns": ["/(^|/)requirements[\\w_-]*\\.txt$/"]
+  },
+
+  "homeassistant-manifest": {
+    "managerFilePatterns": ["/^custom_components/openems/manifest\\.json$/"]
+  },
+
+  "minimumReleaseAge": "7 days",
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 2,
+  "schedule": ["before 6am"],
+
+  "semanticCommits": "disabled",
+  "commitMessageAction": "Update",
+  "commitMessageTopic": "{{depName}}",
+  "commitMessageExtra": "to {{newVersion}}",
+
+  "automerge": false,
+
+  "packageRules": [
+    {
+      "description": "Own libraries (no cooldown). The manifest and requirements_test.txt pins are updated in the same PR.",
+      "matchPackageNames": ["jsonrpc-websocket", "openems-client"],
+      "minimumReleaseAge": null,
+      "labels": ["dependency"]
+    },
+    {
+      "matchPackageNames": ["jsonrpc-websocket"],
+      "groupName": "jsonrpc-websocket"
+    },
+    {
+      "matchPackageNames": ["openems-client"],
+      "groupName": "openems-client"
+    },
+    {
+      "description": "Home Assistant and its test plugin are released together and must stay on the same version",
+      "matchPackageNames": ["homeassistant", "pytest-homeassistant"],
+      "groupName": "Home Assistant",
+      "labels": ["dependency"]
+    },
+    {
+      "description": "Pinned to the version the Home Assistant release uses (see the link in requirements_core_min.txt); update it by hand with homeassistant",
+      "matchPackageNames": ["home-assistant-frontend"],
+      "enabled": false
+    },
+    {
+      "description": "Keep each pre-commit hook and its pip pin in requirements_lint.txt on the same version",
+      "matchPackageNames": ["ruff", "astral-sh/ruff-pre-commit"],
+      "groupName": "ruff",
+      "labels": ["dependency"]
+    },
+    {
+      "matchPackageNames": ["codespell", "codespell-project/codespell"],
+      "groupName": "codespell",
+      "labels": ["dependency"]
+    },
+    {
+      "matchPackageNames": ["pre-commit-hooks", "pre-commit/pre-commit-hooks"],
+      "groupName": "pre-commit-hooks",
+      "labels": ["dependency"]
+    },
+    {
+      "description": "Keep prettier for the editor (package.json) and the pre-commit hook on the same version",
+      "matchPackageNames": ["prettier", "rbubley/mirrors-prettier"],
+      "groupName": "prettier",
+      "labels": ["dependency"]
+    },
+    {
+      "description": "GitHub Actions used in our workflows",
+      "matchManagers": ["github-actions"],
+      "labels": ["dependency", "github_actions"]
+    },
+    {
+      "description": "No cooldown for Home Assistant's own actions",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["home-assistant/**"],
+      "minimumReleaseAge": null
+    }
+  ]
+}
