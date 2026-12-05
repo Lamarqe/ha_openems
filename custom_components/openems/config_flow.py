@@ -317,7 +317,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
 
     async def _create_or_update_entry(self, hostname: str) -> ConfigFlowResult:
         # system hostname of the edge (_host/Hostname), not a network address
-        await self.async_set_unique_id(hostname)  # pylint: disable=home-assistant-unique-id-ip-based
+        await self.async_set_unique_id(hostname)  # pylint: disable=unknown-option-value,home-assistant-unique-id-ip-based
 
         if self.source == SOURCE_RECONFIGURE:
             self._abort_if_unique_id_mismatch()
@@ -425,7 +425,7 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
                     _LOGGER.exception("Unexpected error during reauthentication")
                     errors[CONF_BASE] = "unknown"
                 else:
-                    await self.async_set_unique_id(hostname)  # pylint: disable=home-assistant-unique-id-ip-based
+                    await self.async_set_unique_id(hostname)  # pylint: disable=unknown-option-value,home-assistant-unique-id-ip-based
                     self._abort_if_unique_id_mismatch()
                     return self.async_update_reload_and_abort(
                         reauth_entry, data_updates=user_input

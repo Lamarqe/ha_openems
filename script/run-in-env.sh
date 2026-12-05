@@ -13,13 +13,16 @@ if [ -s .python-version ]; then
     export PYENV_VERSION
 fi
 
-if [ -n "${VIRTUAL_ENV-}" ] && [ -f "${VIRTUAL_ENV}/bin/activate" ]; then
+my_path=$(git rev-parse --show-toplevel)
+
+# Prefer the repository's own environment over an active one of another project
+if [ -f "${my_path}/.venv/bin/activate" ]; then
+  . "${my_path}/.venv/bin/activate"
+elif [ -n "${VIRTUAL_ENV-}" ] && [ -f "${VIRTUAL_ENV}/bin/activate" ]; then
   . "${VIRTUAL_ENV}/bin/activate"
 else
   # other common virtualenvs
-  my_path=$(git rev-parse --show-toplevel)
-
-  for venv in .venv venv .; do
+  for venv in venv .; do
     if [ -f "${my_path}/${venv}/bin/activate" ]; then
       . "${my_path}/${venv}/bin/activate"
       break
