@@ -2,8 +2,10 @@
 
 from dataclasses import dataclass
 import logging
+from typing import override
 
-import jsonrpc_base
+from openems_client.exceptions import OpenEMSError
+from openems_client.openems import OpenEMSBackend, OpenEMSEdge
 
 from homeassistant.components.button import (
     ButtonDeviceClass,
@@ -17,10 +19,11 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .const import DOMAIN
-from .helpers_ha import OpenEMSConfigEntry
-from .openems import OpenEMSBackend, OpenEMSEdge
+from .helpers import OpenEMSConfigEntry
 
 _LOGGER = logging.getLogger(__name__)
+
+PARALLEL_UPDATES = 1
 
 
 async def async_setup_entry(
@@ -30,11 +33,11 @@ async def async_setup_entry(
 ) -> None:
     """Set up OpenEMS button entities."""
     backend: OpenEMSBackend = entry.runtime_data.backend
-    entity_description = OpenEMSRestartButtonDescription(
+    restart_description = OpenEMSRestartButtonDescription(
         key=backend.the_edge.hostname + "/" + backend.the_edge.id + "/restart"
     )
     restart_entity = OpenEMSRestartButtonEntity(
-        backend.the_edge, entity_description, entry.runtime_data.edge_device.info
+        backend.the_edge, restart_description, entry.runtime_data.edge_device.info
     )
     async_add_entities([restart_entity])
 
@@ -43,7 +46,6 @@ async def async_setup_entry(
 class OpenEMSRestartButtonDescription(ButtonEntityDescription):
     """Definition of OpenEMS restart button attributes."""
 
-    has_entity_name = True
     translation_key = "restart"
     device_class = ButtonDeviceClass.RESTART
     entity_category = EntityCategory.CONFIG
@@ -52,6 +54,8 @@ class OpenEMSRestartButtonDescription(ButtonEntityDescription):
 
 class OpenEMSRestartButtonEntity(ButtonEntity):
     """Button entity to restart the OpenEMS edge."""
+
+    _attr_has_entity_name = True
 
     entity_description: OpenEMSRestartButtonDescription
 
@@ -67,14 +71,12 @@ class OpenEMSRestartButtonEntity(ButtonEntity):
         self._attr_unique_id = entity_description.key
         self._attr_device_info = device_info
 
+    @override
     async def async_press(self) -> None:
         """Trigger a hard restart of the edge."""
         try:
             await self._edge.execute_system_restart()
-        except (
-            jsonrpc_base.jsonrpc.TransportError,
-            jsonrpc_base.jsonrpc.ProtocolError,
-        ) as ex:
+        except OpenEMSError as ex:
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="restart_failed",
