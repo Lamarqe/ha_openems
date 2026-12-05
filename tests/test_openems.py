@@ -207,6 +207,39 @@ def test_channel_register_unregister_and_notify() -> None:
     assert chan.callback is None
 
 
+@pytest.mark.parametrize(
+    "value",
+    [
+        pytest.param(355.4, id="float"),
+        pytest.param(355, id="integral"),
+    ],
+)
+def test_double_channel_forwards_value(value: float) -> None:
+    """Test that a DOUBLE channel like _sum/GridBuyPrice reports its value."""
+    backend = _make_backend()
+    edge = openems.OpenEMSEdge(backend, "e1", {"_host": {"Hostname": "h1"}})
+    try:
+        comp = _make_component_with_edge("_sum")
+        # Channel definition taken from config entry diagnostics.
+        chan_json = {
+            "id": "GridBuyPrice",
+            "accessMode": "RO",
+            "persistencePriority": "VERY_HIGH",
+            "text": "",
+            "type": "DOUBLE",
+            "unit": "€/MWh",
+            "category": "OPENEMS_TYPE",
+        }
+        ch = openems.OpenEMSChannel(component=comp, channel_json=chan_json)
+        edge._registered_handlers["_sum/GridBuyPrice"] = {ch}
+
+        edge._forward_current_channel_data({"_sum/GridBuyPrice": value})
+
+        assert ch.native_value == value
+    finally:
+        edge.stop()
+
+
 def test_set_unavailable_clears_values() -> None:
     """Test that set_unavailable calls handle_data_update(None) for active channels."""
     backend = _make_backend()
