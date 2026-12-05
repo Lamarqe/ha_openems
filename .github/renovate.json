@@ -37,6 +37,8 @@
 
   "automerge": false,
 
+  "dependencyDashboard": false,
+
   "packageRules": [
     {
       "description": "Own libraries (no cooldown). The manifest and requirements_test.txt pins are updated in the same PR.",
