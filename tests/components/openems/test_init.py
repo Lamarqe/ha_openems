@@ -685,6 +685,7 @@ async def test_remove_device_while_not_loaded(
 
 
 V4_DATA = {"user_input": ENTRY_DATA, "components": {"ess0": {"channels": []}}}
+V1_OPTIONS_KEY = f"openems_options_{HOST}"
 
 
 async def _migrate(hass: HomeAssistant, entry: MockConfigEntry) -> None:
@@ -693,11 +694,29 @@ async def _migrate(hass: HomeAssistant, entry: MockConfigEntry) -> None:
     await hass.async_block_till_done()
 
 
+@pytest.mark.parametrize(
+    "options_storage",
+    [
+        pytest.param({}, id="default_options"),
+        pytest.param(
+            {
+                V1_OPTIONS_KEY: {
+                    "version": 1,
+                    "minor_version": 1,
+                    "key": V1_OPTIONS_KEY,
+                    "data": {"ess0": True},
+                }
+            },
+            id="stored_options",
+        ),
+    ],
+)
 @pytest.mark.usefixtures("mock_setup_entry")
 async def test_migrate_v1(
     hass: HomeAssistant,
     hass_storage: dict[str, Any],
     entity_registry: er.EntityRegistry,
+    options_storage: dict[str, Any],
 ) -> None:
     """Version 1 entries are migrated through all versions."""
     entry = MockConfigEntry(
@@ -711,9 +730,15 @@ async def test_migrate_v1(
         "key": "openems_config",
         "data": {"0": {"components": {"ess0": {"channels": []}}}},
     }
+    hass_storage.update(options_storage)
     entry.add_to_hass(hass)
     entity_registry.async_get_or_create(
         Platform.SENSOR, DOMAIN, f"{HOSTNAME}/edge0/ess0/Soc", config_entry=entry
+    )
+    # only channel entities have 4-part unique IDs with an edge ID to migrate
+    other_unique_id = f"{HOSTNAME}/edge0/update"
+    entity_registry.async_get_or_create(
+        Platform.UPDATE, DOMAIN, other_unique_id, config_entry=entry
     )
 
     await _migrate(hass, entry)
@@ -724,9 +749,11 @@ async def test_migrate_v1(
     assert entry.options == ENTRY_OPTIONS
     assert _cached(hass_storage, entry) == {"ess0": {"channels": []}}
     assert "openems_config" not in hass_storage
+    assert V1_OPTIONS_KEY not in hass_storage
     assert entity_registry.async_get_entity_id(
         Platform.SENSOR, DOMAIN, f"{HOSTNAME}/0/ess0/Soc"
     )
+    assert entity_registry.async_get_entity_id(Platform.UPDATE, DOMAIN, other_unique_id)
 
 
 @pytest.mark.parametrize(
