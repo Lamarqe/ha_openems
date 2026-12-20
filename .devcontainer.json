@@ -1,7 +1,11 @@
 {
   "name": "ha_openems",
   "image": "mcr.microsoft.com/devcontainers/python:3.14",
-  "postCreateCommand": "script/setup",
+  "postCreateCommand": "git config --global --add safe.directory ${containerWorkspaceFolder} && script/setup",
+  "remoteEnv": {
+    "VIRTUAL_ENV": "/home/vscode/.local/ha-openems-venv",
+    "PATH": "/home/vscode/.local/ha-openems-venv/bin:${containerEnv:PATH}"
+  },
   "forwardPorts": [8123],
   "portsAttributes": {
     "8123": {
@@ -24,12 +28,15 @@
         "redhat.vscode-yaml",
         "ms-python.python",
         "ms-python.vscode-pylance",
+        "ms-python.pylint",
         "github.vscode-pull-request-github",
         "ryanluker.vscode-coverage-gutters",
         "GitHub.copilot"
       ],
       "settings": {
-        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.defaultInterpreterPath": "/home/vscode/.local/ha-openems-venv/bin/python",
+        "python.terminal.activateEnvInCurrentTerminal": true,
+        "pylint.importStrategy": "fromEnvironment",
         "python.analysis.typeCheckingMode": "off",
         "ruff.importStrategy": "fromEnvironment",
         "editor.formatOnPaste": false,

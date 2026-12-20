@@ -1,4 +1,4 @@
-jsonrpc-websocket==4.1.0
+openems-client==0.20.1
 pytest
 pytest-asyncio
 pytest-cov

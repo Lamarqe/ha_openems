@@ -1,17 +1,50 @@
 #!/usr/bin/env bash
+# Set up the development environment, in the ha_openems devcontainer or with
+# this repository mounted into the Home Assistant core devcontainer.
+# The virtual environment lives on local disk, as the repository may be on a
+# network share; .venv links to it. Run again after rebuilding the container.
 
 set -e
 
 cd "$(dirname "$0")/.."
 
-script/install/pip_packages "pip<23.2,>=21.3.1"
-script/install/pip_packages setuptools wheel
-script/install/pip_packages \
-    --requirement requirements_lint.txt \
-    --requirement requirements_core_min.txt \
+VENV_DIR="${OPENEMS_VENV_DIR:-$HOME/.local/ha-openems-venv}"
+REQUIREMENTS=(
+    --requirement requirements_lint.txt
+    --requirement requirements_core_min.txt
     --requirement requirements_test.txt
+)
+
+UV="$(command -v uv || true)"
+
+# Create the environment from a base interpreter, not from this environment
+# itself or the active one of another project, e.g. HA core
+PATH="$(echo "${PATH}" | tr ':' '\n' \
+    | grep -vxF -e "${VENV_DIR}/bin" -e "${VIRTUAL_ENV:-/nonexistent}/bin" \
+    | paste -sd: -)"
+unset VIRTUAL_ENV
+
+echo "Creating virtual environment in ${VENV_DIR}"
+if [ -n "${UV}" ]; then
+    "${UV}" venv --clear --python 3.14 "${VENV_DIR}"
+    "${UV}" pip install --python "${VENV_DIR}/bin/python" setuptools wheel "${REQUIREMENTS[@]}"
+else
+    python3 -m venv --clear "${VENV_DIR}"
+    "${VENV_DIR}/bin/python" -m pip install --upgrade --disable-pip-version-check \
+        pip setuptools wheel "${REQUIREMENTS[@]}"
+fi
+
+if [ -d .venv ] && [ ! -L .venv ]; then
+    echo "Replacing the .venv folder with a link to ${VENV_DIR}"
+    rm -rf .venv
+fi
+ln -sfn "${VENV_DIR}" .venv
 
 # prettier + prettier-plugin-sort-json for the VS Code prettier extension
-npm ci --no-audit --no-fund
+if command -v npm > /dev/null; then
+    npm ci --no-audit --no-fund
+else
+    echo "npm not found, skipping prettier for the editor (the pre-commit hook brings its own)"
+fi
 
-pre-commit  install --config .github/pre-commit-config.yaml
+"${VENV_DIR}/bin/pre-commit" install --config .github/pre-commit-config.yaml

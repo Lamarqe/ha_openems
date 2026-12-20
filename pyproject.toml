@@ -97,6 +97,10 @@ include-package-data = true
 [tool.setuptools.packages.find]
 include = ["homeassistant*"]
 
+[tool.mypy]
+# Local disk: the repository may be on a network share, where mypy's SQLite cache is very slow
+cache_dir = "~/.cache/mypy/ha_openems"
+
 [tool.pylint.MAIN]
 py-version = "3.14"
 # Use a conservative default here; 2 should speed up most setups and not hurt

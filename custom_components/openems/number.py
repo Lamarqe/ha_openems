@@ -1,28 +1,41 @@
 """Component providing support for OpenEMS number entities."""
 
 from dataclasses import dataclass
-import logging
+from typing import override
+
+from openems_client.model import ChannelKind, Quantity
+from openems_client.openems import OpenEMSComponent, OpenEMSNumberProperty
 
 from homeassistant.components.number import (
+    NumberDeviceClass,
     NumberEntity,
     NumberEntityDescription,
     NumberMode,
 )
-from homeassistant.const import EntityCategory, Platform
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.typing import UNDEFINED
 
-from .helpers_ha import (
-    OpenEMSConfigEntry,
-    OpenEMSUnitClass,
-    component_device,
-    translation_key,
-    unit_description,
-)
-from .openems import CONFIG, OpenEMSBackend, OpenEMSComponent, OpenEMSNumberProperty
+from .entity import OpenEMSChannelEntity
+from .helpers import OpenEMSConfigEntry, component_device, handle_write_errors
 
-_LOGGER = logging.getLogger(__name__)
+# writes of update groups also send the current values of other properties
+PARALLEL_UPDATES = 1
+
+DEVICE_CLASSES: dict[Quantity, NumberDeviceClass] = {
+    Quantity.APPARENT_POWER: NumberDeviceClass.APPARENT_POWER,
+    Quantity.CURRENT: NumberDeviceClass.CURRENT,
+    Quantity.DURATION: NumberDeviceClass.DURATION,
+    Quantity.ENERGY: NumberDeviceClass.ENERGY,
+    Quantity.FREQUENCY: NumberDeviceClass.FREQUENCY,
+    Quantity.POWER: NumberDeviceClass.POWER,
+    Quantity.PRESSURE: NumberDeviceClass.PRESSURE,
+    Quantity.REACTIVE_POWER: NumberDeviceClass.REACTIVE_POWER,
+    Quantity.STATE_OF_CHARGE: NumberDeviceClass.BATTERY,
+    Quantity.TEMPERATURE: NumberDeviceClass.TEMPERATURE,
+    Quantity.VOLTAGE: NumberDeviceClass.VOLTAGE,
+}
 
 
 async def async_setup_entry(
@@ -32,30 +45,35 @@ async def async_setup_entry(
 ) -> None:
     """Set up OpenEMS number entities."""
 
-    def _create_number_entities(component: OpenEMSComponent) -> None:
-        """Create Number Entities from channel list."""
+    def _create_number_entities(
+        component: OpenEMSComponent,
+    ) -> list[OpenEMSNumberEntity]:
+        """Create number entities from channel list."""
         device = component_device(entry.runtime_data.edge_device.entry, component)
-        # create empty device explicitly, in case their are no entities
-        device_registry = dr.async_get(hass)
-        device_registry.async_get_or_create(**device, config_entry_id=entry.entry_id)
 
         entities: list[OpenEMSNumberEntity] = []
         channel: OpenEMSNumberProperty
-        channel_list: list[OpenEMSNumberProperty] = component.number_properties
+        channel_list: list[OpenEMSNumberProperty] = component.channels_of(
+            ChannelKind.NUMBER, OpenEMSNumberProperty
+        )
         for channel in channel_list:
-            entity_enabled = CONFIG.is_channel_enabled(component.name, channel.name)
-            unit_desc: OpenEMSUnitClass = unit_description(channel.unit)
-            number_mode = CONFIG.get_number_mode(component.name, channel.name)
+            entity_enabled = channel.primary
+            # a fixed step is configured for precise values, which a slider cannot handle
+            number_mode = (
+                NumberMode.BOX if channel.fixed_step is not None else NumberMode.AUTO
+            )
             entity_description = OpenEMSNumberDescription(
-                key=channel.unique_id(),
+                key=channel.unique_id,
                 entity_category=EntityCategory.CONFIG,
                 entity_registry_enabled_default=entity_enabled,
-                mode=NumberMode.BOX if number_mode == "box" else NumberMode.SLIDER,
-                # remove "_Property" prefix
-                name=channel.name[9:],
-                device_class=unit_desc.number_device_class,
-                native_unit_of_measurement=unit_desc.unit,
-                translation_key=translation_key(channel),
+                mode=number_mode,
+                # primary channels have a translated name, others a generated one
+                name=UNDEFINED if entity_enabled else channel.display_name,
+                device_class=DEVICE_CLASSES.get(channel.quantity)
+                if channel.quantity
+                else None,
+                native_unit_of_measurement=channel.unit,
+                translation_key=channel.key,
             )
             entities.append(
                 OpenEMSNumberEntity(
@@ -64,19 +82,12 @@ async def async_setup_entry(
                     device,
                 )
             )
-        async_add_entities(entities)
+        return entities
 
-    ############ END MARKER _create_number_entities ##############
-
-    backend: OpenEMSBackend = entry.runtime_data.backend
-    component: OpenEMSComponent
-    for component in backend.the_edge.components.values():
-        if component.create_entities:
-            _create_number_entities(component)
-
-    # prepare callback for creating in new entities during options config flow
-    entry.runtime_data.add_component_callbacks[Platform.NUMBER.value] = (
-        _create_number_entities
+    async_add_entities(
+        entity
+        for component in entry.runtime_data.enabled_components
+        for entity in _create_number_entities(component)
     )
 
 
@@ -84,61 +95,39 @@ async def async_setup_entry(
 class OpenEMSNumberDescription(NumberEntityDescription):
     """Definition of OpenEMS number attributes."""
 
-    has_entity_name = True
 
-
-class OpenEMSNumberEntity(NumberEntity):
+class OpenEMSNumberEntity(OpenEMSChannelEntity[OpenEMSNumberProperty], NumberEntity):
     """Number entity class for OpenEMS channels."""
 
     entity_description: OpenEMSNumberDescription
 
-    def __init__(
-        self,
-        channel: OpenEMSNumberProperty,
-        entity_description,
-        device_info: dr.DeviceInfo,
-    ) -> None:
-        """Initialize OpenEMS number entity."""
-        self._channel: OpenEMSNumberProperty = channel
-        self.entity_description = entity_description
-        self._attr_unique_id = channel.unique_id()
-        self._attr_device_info = device_info
-        self._attr_should_poll = False
-        self._attr_extra_state_attributes = channel.orig_json
-
     @property
-    def native_min_value(self):
+    @override
+    def native_min_value(self) -> float:
         """Return minimum value."""
         return self._channel.lower_limit
 
     @property
-    def native_max_value(self):
+    @override
+    def native_max_value(self) -> float:
         """Return maximum value."""
         return self._channel.upper_limit
 
     @property
-    def native_step(self):
+    @override
+    def native_step(self) -> float:
         """Return step size."""
         return self._channel.step
 
     @property
+    @override
     def native_value(self) -> float | None:
         """Return the value of the number entity."""
-        return self._channel.native_value
+        return self._channel.value
 
+    @handle_write_errors
+    @override
     async def async_set_native_value(self, value: float) -> None:
         """Change the current value."""
         await self._channel.update_value(value)
         self.async_write_ha_state()
-
-    async def async_added_to_hass(self) -> None:
-        """Entity created."""
-        self._channel.register_callback(
-            self.async_schedule_update_ha_state,
-        )
-        await super().async_added_to_hass()
-
-    async def async_will_remove_from_hass(self) -> None:
-        """Entity removed."""
-        self._channel.unregister_callback()
-        await super().async_will_remove_from_hass()

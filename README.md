@@ -232,17 +232,32 @@ Here you find the grids frequency.\
 
 ### REST Write App
 
-Use the service **rest_write_sensor** to cyclically send REST commands to the backend:
+Channels that can only be written (`"accessMode": "WO"`), e.g. the power setpoints of `ess0` like `SetActivePowerEquals`, are written via the REST API of the edge. This requires the REST app with write access (`Controller.Api.Rest.ReadWrite`). These channels have no entities, as the edge does not report their values.
+
+Use the action **openems.write_channel** with the component device and the channel name:
+
+```yaml
+action: openems.write_channel
+data:
+  device_id: <device id of the component, e.g. ess0>
+  channel: SetActivePowerEquals
+  value: -2000
+  update_cycle: 30
+  timeout: 600
+```
 
 <table>
   <tr><th>Parameter</th><th>Meaning</th><th>Default value</th></tr>
-  <tr><td>entity</td><td>The channel to update</td><td></td></tr>
-  <tr><td>value</td><td>The new target value</td><td></td></tr>
-  <tr><td>timeout</td><td>Duration until when cyclic updates will be sent.<br> Use 0 for sending values until the next service call for the same entity.</td><td>0</td></tr>
-  <tr><td>update cycle</td><td>Cycle in which a new request will be sent.<br> This is necessary because by default, FEMS will reset REST value requests after 60 seconds by default. Setting update cycle to 0 will trigger a single REST call only.<br> </td><td>30</td></tr>
+  <tr><td>device_id</td><td>The component device</td><td></td></tr>
+  <tr><td>channel</td><td>The name of the write-only channel</td><td></td></tr>
+  <tr><td>value</td><td>The value to write, numbers in the unit of the channel</td><td></td></tr>
+  <tr><td>update_cycle</td><td>Writes the value again every given number of seconds. This is necessary because FEMS resets values written via REST after 60 seconds by default. 0 writes the value once.</td><td>0</td></tr>
+  <tr><td>timeout</td><td>Stops the repeated writes after the given number of seconds. 0 writes until the same channel is written again or the integration is reloaded.</td><td>0</td></tr>
 </table>
 
-_Note: Values sent via REST write are not reflected by the backend and thus not visible in Home Assistant._
+In automations, the device action **Write channel** of the component device offers the write-only channels in a list.
+
+_Note: Values written via REST are not reported back by the edge and thus not visible in Home Assistant._
 
 ### Update multiple component properties at once
 
@@ -278,8 +293,8 @@ Parameter | Description
 Host | The hostname or IP address of your Fenecon or OpenEMS system. E.g. `fems12345` or `192.168.1.100`
 Username | The username to access the system. Use `x` for local monitoring access. For FEMS online monitoring, your Email address is used as username
 Password | For local monitoring of FEMS systems, common values are `user` (read-only access) or `owner` (write access)
-Connection Type<br> | Choose 1 of the 5 supported connection types:<br><li>FEMS local monitoring (port 80)</li><li>OpenEMS local monitoring (port 8082)</li><li>Direct edge Websocket connection (port 8085). This is the standard connection type and preselected by default</li><li>Fenecon online monitoring at portal.fenecon.de (hostname option will not be used)</li><li>Custom Websocket URL (hostname option will not be used)</li>
-Custom URL\* | Custom Websocket URL, eg: `ws://192.168.1.100:8888/websocket`
+Connection Type<br> | Choose 1 of the 5 supported connection types:<br><li>FEMS local monitoring (port 80)</li><li>OpenEMS local monitoring (port 8082)</li><li>Direct edge WebSocket connection (port 8085). This is the standard connection type and preselected by default</li><li>Fenecon online monitoring at portal.fenecon.de (host option will not be used)</li><li>Custom WebSocket URL (host option will not be used)</li>
+Custom URL\* | Custom WebSocket URL, eg: `ws://192.168.1.100:8888/websocket`
 
 \*Options _Connection Type_ and _Custom URL_ are visible only after expanding the **More options** section.
 
@@ -288,7 +303,7 @@ Custom URL\* | Custom Websocket URL, eg: `ws://192.168.1.100:8888/websocket`
 In order to change advanced options, start the options flow by selecting the Configure option right next to the config entry name:
 
 <img src="screenshots/options_flow.jpg" width="400"/>
-Afterwards, a menu will show up. Here, select "advanced options. A dialog will appear which allows to change advanced options. The following options are available currently:
+Afterwards, a dialog will appear which allows to change advanced options. The following options are available currently:
 
 | Parameter                             | Description                                                                                                                                                                                                                                                    |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -297,14 +312,9 @@ Afterwards, a menu will show up. Here, select "advanced options. A dialog will a
 
 #### Selection of components and channels to be integrated
 
-After setting up the config entry, there is a [default list](https://github.com/Lamarqe/ha_openems/blob/main/custom_components/openems/config/default_channels.json) of entities which is enabled. Entities for channels outside of these components are initially not created. Other entities within the created components are disabled by default.
+Each component of the configured system is represented by a device. After setting up the config entry, a [default list](https://github.com/Lamarqe/openems-client/blob/main/src/openems_client/config/primary_channels.json) of the openems-client library defines which components and entities are enabled. Devices of components outside of this list are disabled, and no entities are created for them. Entities of enabled components which are not in the list are disabled by default.
 
-In order to add or remove entities of additional or unwanted components, start the options flow by selecting the Configure option right next to the config entry name:
-
-<img src="screenshots/options_flow.jpg" width="400"/>
-Afterwards, a menu will show up. Choose the component selection option. A dialog will appear which allows to enable or disable each component in the configured system (screenshot shortened. Depending on your system configuration, there can be 20 to 50 components available in the list):
-
-<img src="screenshots/options_dialog.jpg" width="200"/>
+In order to add or remove the entities of a component, enable or disable its device: open the devices of the config entry (depending on your system configuration, there can be 20 to 50 of them), select a device and enable or disable it in the device settings. Home Assistant then reloads the integration, which creates or removes the entities of the component.
 
 #### Select entities that will be active in Home Assistant
 
@@ -316,10 +326,9 @@ This will open the entities dialog. In this dialog, (1) activate multi-select, (
 
 #### Check the backend for configuration changes, change connection details
 
-In case of changes in the backend, users can check the backend for changes and with that update the config entries list of components and channels.
-In order to do so, select the 3 dots next to the config entry. From the resulting menu, select **Reload**
+The list of components and channels is read from the backend once and then cached, so that the integration starts quickly. After each start, the integration reads the components and channels again in the background. If components or channels were added, removed or changed, it updates the cache and reloads. To check for changes immediately, e.g. after a software update or when new battery modules were installed, select **Reload** in the menu of the config entry.
 
-Furthermore, in case the connection details shall be adjusted, you can use the same menu and select **Reconfigure**. This will bring up the main config dialog and allow you to make all necessary changes.
+In case the connection details shall be adjusted, select the 3 dots next to the config entry and select **Reconfigure** from the resulting menu. This will bring up the main config dialog and allow you to make all necessary changes. After a reconfiguration, the components and channels are read again as well.
 
 <img src="screenshots/reload_reconfigure.jpg" width="600"/>
 
