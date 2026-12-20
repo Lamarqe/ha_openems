@@ -48,6 +48,7 @@ from homeassistant.helpers.selector import (
     TextSelectorConfig,
     TextSelectorType,
 )
+from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 
 from . import const as c
 from .helpers import OpenEMSConfigEntry, component_store, map_user_input
@@ -57,6 +58,8 @@ _LOGGER = logging.getLogger(__name__)
 CONF_EDGES: str = "edges"
 CONF_MORE_OPTIONS: str = "more_options"
 
+# user of the local access every FEMS has, its passwords depend on the access rights
+FEMS_LOCAL_USERNAME = "x"
 PASSWORD_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
@@ -76,6 +79,8 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         self._config_data: dict[str, Any] = {}
         # online edges of a multi edge backend, offered in the edges step
         self._edges: list[EdgeInfo] = []
+        # form defaults of a discovered system
+        self._discovered: dict[str, str] = {}
 
     def _step_user_data_schema(
         self, user_input: dict[str, Any] | None = None
@@ -153,8 +158,27 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
     ) -> ConfigFlowResult:
         """Handle the initial step."""
         if user_input is None:
-            return self._show_form("user", user_input=None, errors={})
+            # the frontend runs the step again when it opens a discovered flow
+            return self._show_form("user", self._discovered, {})
         return await self._async_validate_connection("user", user_input)
+
+    async def async_step_dhcp(
+        self, discovery_info: DhcpServiceInfo
+    ) -> ConfigFlowResult:
+        """Handle a FEMS found by its hostname, its FEMS number."""
+        entry = await self.async_set_unique_id(discovery_info.hostname)
+        # entries via the FENECON portal or a custom URL have no host to update
+        self._abort_if_unique_id_configured(
+            updates={CONF_HOST: discovery_info.ip}
+            if entry is not None and CONF_HOST in entry.data
+            else None
+        )
+        self.context["title_placeholders"] = {"name": discovery_info.hostname}
+        self._discovered = {
+            CONF_HOST: discovery_info.ip,
+            CONF_USERNAME: FEMS_LOCAL_USERNAME,
+        }
+        return await self.async_step_user()
 
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
@@ -317,7 +341,8 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
 
     async def _create_or_update_entry(self, hostname: str) -> ConfigFlowResult:
         # system hostname of the edge (_host/Hostname), not a network address
-        await self.async_set_unique_id(hostname)  # pylint: disable=unknown-option-value,home-assistant-unique-id-ip-based
+        # a user flow wins over a pending discovery of the same system
+        await self.async_set_unique_id(hostname, raise_on_progress=False)  # pylint: disable=unknown-option-value,home-assistant-unique-id-ip-based
 
         if self.source == SOURCE_RECONFIGURE:
             self._abort_if_unique_id_mismatch()

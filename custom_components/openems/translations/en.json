@@ -20,6 +20,7 @@
             "unknown": "Unexpected error",
             "url_not_absolute": "Custom URL must be absolute"
         },
+        "flow_title": "{name}",
         "step": {
             "edges": {
                 "data": {

@@ -59,14 +59,12 @@ rules:
   # Gold
   devices: done
   diagnostics: done
-  discovery-update-info:
-    status: todo
-    comment: Depends on discovery.
+  discovery-update-info: done
   discovery:
-    status: todo
+    status: done
     comment: |
-      No discovery yet. Candidate: DHCP discovery by the hostname of FEMS
-      (fems<number>).
+      DHCP discovery of FEMS by their hostname, the FEMS number. Plain OpenEMS
+      edges announce no service and keep any hostname.
   docs-data-update:
     status: todo
     comment: Documentation pull request for home-assistant.io.

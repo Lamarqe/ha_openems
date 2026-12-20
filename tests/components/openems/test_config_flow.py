@@ -19,7 +19,7 @@ from custom_components.openems.const import (
     CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING,
     DOMAIN,
 )
-from homeassistant.config_entries import SOURCE_USER, ConfigEntryState
+from homeassistant.config_entries import SOURCE_DHCP, SOURCE_USER, ConfigEntryState
 from homeassistant.const import (
     CONF_BASE,
     CONF_HOST,
@@ -30,6 +30,7 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers.service_info.dhcp import DhcpServiceInfo
 from pytest_homeassistant.common import MockConfigEntry
 
 from .conftest import (
@@ -48,6 +49,7 @@ USER_INPUT = {
     CONF_PASSWORD: "user",
     CONF_MORE_OPTIONS: {CONF_TYPE: "direct_edge"},
 }
+DHCP_DISCOVERY = DhcpServiceInfo(ip=HOST, hostname=HOSTNAME, macaddress="aabbccddeeff")
 WEB_FENECON_INPUT = {
     CONF_USERNAME: "user@example.com",
     CONF_PASSWORD: "password",
@@ -79,6 +81,79 @@ async def test_user_flow(hass: HomeAssistant, mock_setup_entry: AsyncMock) -> No
     assert result["data"] == ENTRY_DATA
     assert result["options"] == ENTRY_OPTIONS
     assert len(mock_setup_entry.mock_calls) == 1
+
+
+@pytest.mark.usefixtures("mock_openems_client")
+async def test_dhcp_flow(hass: HomeAssistant, mock_setup_entry: AsyncMock) -> None:
+    """A discovered FEMS is offered with its address and local user."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_DHCP}, data=DHCP_DISCOVERY
+    )
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "user"
+    (flow,) = hass.config_entries.flow.async_progress()
+    assert flow["context"]["title_placeholders"] == {"name": HOSTNAME}
+    password = {k: USER_INPUT[k] for k in (CONF_PASSWORD, CONF_MORE_OPTIONS)}
+    defaults = {CONF_HOST: HOST, CONF_USERNAME: "x"}
+    assert result["data_schema"](password).items() >= defaults.items()
+    # the frontend runs the step again when the user opens the discovery
+    result = await hass.config_entries.flow.async_configure(result["flow_id"])
+    assert result["data_schema"](password).items() >= defaults.items()
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], USER_INPUT
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["result"].unique_id == HOSTNAME
+    assert result["data"] == ENTRY_DATA
+    assert len(mock_setup_entry.mock_calls) == 1
+
+
+@pytest.mark.parametrize(
+    ("data", "expected_data"),
+    [
+        pytest.param(
+            {**ENTRY_DATA, CONF_HOST: "192.0.2.9"}, ENTRY_DATA, id="local_connection"
+        ),
+        pytest.param(
+            {CONF_USERNAME: "user@example.com", CONF_TYPE: "web_fenecon"},
+            {CONF_USERNAME: "user@example.com", CONF_TYPE: "web_fenecon"},
+            id="fenecon_portal",
+        ),
+    ],
+)
+@pytest.mark.usefixtures("mock_setup_entry")
+async def test_dhcp_flow_already_configured(
+    hass: HomeAssistant, data: dict[str, Any], expected_data: dict[str, Any]
+) -> None:
+    """A known FEMS aborts, a local connection takes the discovered address over."""
+    entry = MockConfigEntry(domain=DOMAIN, unique_id=HOSTNAME, data=data)
+    entry.add_to_hass(hass)
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_DHCP}, data=DHCP_DISCOVERY
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert entry.data == expected_data
+
+
+@pytest.mark.usefixtures("mock_openems_client", "mock_setup_entry")
+async def test_user_flow_with_pending_dhcp_flow(hass: HomeAssistant) -> None:
+    """Adding a discovered FEMS manually ends its discovery."""
+    await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_DHCP}, data=DHCP_DISCOVERY
+    )
+    result = await _start_user_flow(hass)
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], USER_INPUT
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert not hass.config_entries.flow.async_progress()
 
 
 @pytest.mark.parametrize(

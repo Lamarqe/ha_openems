@@ -20,6 +20,7 @@
       "invalid_host": "Ungültiger Host",
       "no_edges": "Für dieses Konto ist kein System verfügbar"
     },
+    "flow_title": "{name}",
     "step": {
       "edges": {
         "data": {
