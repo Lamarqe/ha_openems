@@ -174,7 +174,7 @@ async def async_setup_entry(
     )
     edge_device_entry: dr.DeviceEntry = device_registry.async_get_or_create(
         config_entry_id=config_entry.entry_id,
-        **edge_device_info,
+        **edge_device_info.as_dict(),
     )
 
     @callback
@@ -199,7 +199,7 @@ async def async_setup_entry(
                 if component.has_primary_channels
                 else dr.DeviceEntryDisabler.INTEGRATION
             ),
-            **component_device(edge_device_entry, component),
+            **component_device(edge_device_entry, component).as_dict(),
         )
         # a component may gain primary channels, eg with a newer library version
         if (
