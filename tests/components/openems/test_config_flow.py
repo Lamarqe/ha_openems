@@ -797,6 +797,17 @@ async def test_reconfigure(
     assert f"{DOMAIN}.{mock_config_entry.entry_id}" not in hass_storage
 
 
+async def test_reconfigure_after_failed_migration(hass: HomeAssistant) -> None:
+    """The data of an entry which is not migrated has another format, keep it."""
+    entry = MockConfigEntry(domain=DOMAIN, version=4)
+    entry.add_to_hass(hass)
+
+    result = await entry.start_reconfigure_flow(hass)
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "migration_failed"
+
+
 async def test_reconfigure_other_system(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,

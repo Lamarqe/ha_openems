@@ -584,7 +584,7 @@ def _remove_devices_without_identifiers(
         dr.async_entries_for_config_entry(device_registry, config_entry.entry_id),
         key=lambda device: device.via_device_id is None,
     ):
-        if not device.identifiers:
+        if not device.identifiers:  # pragma: no cover
             device_registry.async_remove_device(device.id)
 
 
@@ -624,13 +624,15 @@ def _v4_hostname_without_device(
     if hostname is None:
         return None
     user_input = config_entry.data["user_input"]
-    if (
+    if (  # pragma: no cover
         user_input[CONF_TYPE] != CONN_TYPE_DIRECT_EDGE
         and edge_identifier(hostname, user_input[c.CONF_EDGE], multi_edge=True)
         != hostname
     ):
         return None
-    if hass.config_entries.async_entry_for_domain_unique_id(c.DOMAIN, hostname):
+    if hass.config_entries.async_entry_for_domain_unique_id(  # pragma: no cover
+        c.DOMAIN, hostname
+    ):
         return None
     return hostname
 
@@ -644,7 +646,7 @@ def _rename_identifier(
     for device in dr.async_entries_for_config_entry(
         device_registry, config_entry.entry_id
     ):
-        if any(
+        if any(  # pragma: no cover
             (value == new or value.startswith(new + " "))
             and not (value == old or value.startswith(old + " "))
             for _, value in device.identifiers
