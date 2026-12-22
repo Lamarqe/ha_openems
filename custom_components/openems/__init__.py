@@ -7,6 +7,7 @@ from typing import Any
 
 from openems_client.client import OpenEMSClient
 from openems_client.const import CONN_TYPE_DIRECT_EDGE
+from openems_client.edge_config import edge_hostname
 from openems_client.exceptions import (
     OpenEMSAuthError,
     OpenEMSConnectionError,
@@ -493,21 +494,18 @@ async def _async_migrate_v4(
 
     options = dict(config_entry.options)
     components_options: dict[str, bool] = options.pop(CONF_COMPONENTS, {})
-    edge_device = next(
-        (
-            device
-            for device in dr.async_entries_for_config_entry(
-                device_registry, config_entry.entry_id
-            )
-            if device.via_device_id is None
-        ),
-        None,
-    )
-    hostname: str | None = None
-    if edge_device is not None:
-        old_identifier = next(iter(edge_device.identifiers))[1]
-        hostname = _fems_identifier(
-            old_identifier, config_entry.data["user_input"][c.CONF_EDGE]
+    components: dict[str, Any] = config_entry.data["components"]
+    _remove_devices_without_identifiers(hass, config_entry)
+    edge_device, old_identifier = _v4_edge_device(hass, config_entry)
+    hostname: str | None
+    if edge_device is None:
+        hostname = _v4_hostname_without_device(hass, config_entry)
+    else:
+        # a FEMS keeps no edge ID
+        hostname = edge_identifier(
+            base_hostname(old_identifier),
+            config_entry.data["user_input"][c.CONF_EDGE],
+            multi_edge=old_identifier != base_hostname(old_identifier),
         )
         if hostname != old_identifier:
             if (
@@ -535,7 +533,6 @@ async def _async_migrate_v4(
                     device.id, disabled_by=dr.DeviceEntryDisabler.USER
                 )
 
-    components: dict[str, Any] = config_entry.data["components"]
     await component_store(hass, config_entry.entry_id).async_save(components)
 
     write_only_suffixes = tuple(
@@ -573,15 +570,69 @@ async def _async_migrate_v4(
     )
 
 
-def _fems_identifier(identifier: str, edge_id: str) -> str:
-    """Return the identifier without the edge ID if it belongs to a FEMS."""
-    hostname = base_hostname(identifier)
-    if (
-        identifier != hostname
-        and edge_identifier(hostname, edge_id, multi_edge=True) == hostname
+def _remove_devices_without_identifiers(
+    hass: HomeAssistant, config_entry: OpenEMSConfigEntry
+) -> None:
+    """Remove devices which lost their identifiers.
+
+    The migration from version 2 of releases before 2.0.0 emptied the identifiers of
+    some devices. The device registry refuses any update of such devices, also the one
+    of the link when their edge device is removed. So remove linked devices first.
+    """
+    device_registry = dr.async_get(hass)
+    for device in sorted(
+        dr.async_entries_for_config_entry(device_registry, config_entry.entry_id),
+        key=lambda device: device.via_device_id is None,
     ):
-        return hostname
-    return identifier
+        if not device.identifiers:
+            device_registry.async_remove_device(device.id)
+
+
+def _v4_edge_device(
+    hass: HomeAssistant, config_entry: OpenEMSConfigEntry
+) -> tuple[dr.DeviceEntry | None, str]:
+    """Return the edge device of a version 4 entry and its identifier.
+
+    Its identifier contains the edge ID on multi edge backends. Both variants exist if
+    the connection type was changed, the one of the current type is preferred then.
+    """
+    hostname = edge_hostname(config_entry.data["components"])
+    if hostname is None:
+        return None, ""
+    user_input = config_entry.data["user_input"]
+    identifiers = [f"{hostname} {user_input[c.CONF_EDGE]}", hostname]
+    if user_input[CONF_TYPE] == CONN_TYPE_DIRECT_EDGE:
+        identifiers.reverse()
+    device_registry = dr.async_get(hass)
+    for identifier in identifiers:
+        if device := device_registry.async_get_device_by_identifier(
+            (c.DOMAIN, identifier), config_entry.entry_id
+        ):
+            return device, identifier
+    return None, ""
+
+
+def _v4_hostname_without_device(
+    hass: HomeAssistant, config_entry: OpenEMSConfigEntry
+) -> str | None:
+    """Return the unique ID of a version 4 entry without an edge device.
+
+    None if another entry has it already, or if it is unknown whether the edge ID is
+    part of it: only for plain OpenEMS edges which may be behind a multi edge backend.
+    """
+    hostname = edge_hostname(config_entry.data["components"])
+    if hostname is None:
+        return None
+    user_input = config_entry.data["user_input"]
+    if (
+        user_input[CONF_TYPE] != CONN_TYPE_DIRECT_EDGE
+        and edge_identifier(hostname, user_input[c.CONF_EDGE], multi_edge=True)
+        != hostname
+    ):
+        return None
+    if hass.config_entries.async_entry_for_domain_unique_id(c.DOMAIN, hostname):
+        return None
+    return hostname
 
 
 def _rename_identifier(
@@ -589,6 +640,16 @@ def _rename_identifier(
 ) -> None:
     """Replace the edge identifier in the device identifiers and entity unique IDs."""
     device_registry = dr.async_get(hass)
+    # devices of a former connection type already use the new identifier
+    for device in dr.async_entries_for_config_entry(
+        device_registry, config_entry.entry_id
+    ):
+        if any(
+            (value == new or value.startswith(new + " "))
+            and not (value == old or value.startswith(old + " "))
+            for _, value in device.identifiers
+        ):
+            device_registry.async_remove_device(device.id)
     for device in dr.async_entries_for_config_entry(
         device_registry, config_entry.entry_id
     ):

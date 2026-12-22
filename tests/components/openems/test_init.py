@@ -684,7 +684,11 @@ async def test_remove_device_while_not_loaded(
     )
 
 
-V4_DATA = {"user_input": ENTRY_DATA, "components": {"ess0": {"channels": []}}}
+V4_COMPONENTS = {
+    "_host": {"channels": [], "Hostname": HOSTNAME},
+    "ess0": {"channels": []},
+}
+V4_DATA = {"user_input": ENTRY_DATA, "components": V4_COMPONENTS}
 V1_OPTIONS_KEY = f"openems_options_{HOST}"
 
 
@@ -893,7 +897,7 @@ async def test_migrate_v4_moves_configuration_to_store(
 
     assert (entry.version, entry.minor_version) == (5, 1)
     assert entry.data == ENTRY_DATA
-    assert _cached(hass_storage, entry) == {"ess0": {"channels": []}}
+    assert _cached(hass_storage, entry) == V4_COMPONENTS
 
 
 @pytest.mark.parametrize(
@@ -916,7 +920,13 @@ async def test_migrate_v4_sets_unique_id_from_edge_device(
     entry = MockConfigEntry(
         domain=DOMAIN,
         version=4,
-        data=V4_DATA,
+        data={
+            "user_input": ENTRY_DATA,
+            "components": {
+                **V4_COMPONENTS,
+                "_host": {"channels": [], "Hostname": old_identifier.split(" ")[0]},
+            },
+        },
         options={"components": {}, **ENTRY_OPTIONS},
     )
     entry.add_to_hass(hass)

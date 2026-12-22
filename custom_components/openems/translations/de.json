@@ -3,6 +3,7 @@
     "abort": {
       "already_configured": "Gerät bereits konfiguriert",
       "hostname_in_use": "Ein System mit dem Hostnamen {hostname} ist bereits eingerichtet ({title}). Falls es dasselbe System unter einer neuen Adresse ist, ändere die Adresse dieses Eintrags mit „Neu konfigurieren“. Falls es sich um ein anderes OpenEMS-Edge handelt, vergib jedem Edge einen eigenen Hostnamen.",
+      "migration_failed": "Der Eintrag konnte nicht auf die neue Version der Integration migriert werden und lässt sich daher nicht ändern. Der Grund steht im Home-Assistant-Protokoll.",
       "reauth_successful": "Die erneute Authentifizierung war erfolgreich",
       "reconfigure_successful": "Die Neukonfiguration war erfolgreich",
       "unique_id_mismatch": "Die Verbindung führt zu einem anderen System als dem dieses Eintrags."

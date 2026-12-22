@@ -184,6 +184,9 @@ class OpenEMSConfigFlow(ConfigFlow, domain=c.DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Change the connection of the entry."""
+        # the data of an entry whose migration failed still has the old format
+        if self._get_reconfigure_entry().version != self.VERSION:
+            return self.async_abort(reason="migration_failed")
         if user_input is None:
             return self._show_form(
                 "reconfigure",
