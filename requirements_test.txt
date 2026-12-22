@@ -2,4 +2,4 @@ openems-client==0.20.1
 pytest
 pytest-asyncio
 pytest-cov
-pytest-homeassistant==2026.11.2
+pytest-homeassistant[bluetooth]==2026.11.2
