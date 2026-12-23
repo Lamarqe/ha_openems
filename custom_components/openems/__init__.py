@@ -163,8 +163,10 @@ async def async_setup_entry(
         hass.bus.async_listen_once(EVENT_HOMEASSISTANT_STOP, _async_stop_backend)
     )
 
-    backend.the_edge.set_forward_interval(
-        config_entry.options[c.CONF_ADVANCED_OPTIONS][c.CONF_FORWARD_INTERVAL]
+    advanced_options = config_entry.options[c.CONF_ADVANCED_OPTIONS]
+    backend.the_edge.set_forward_interval(advanced_options[c.CONF_FORWARD_INTERVAL])
+    backend.the_edge.set_ignore_counter_drops(
+        advanced_options[c.CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING]
     )
 
     device_registry = dr.async_get(hass)

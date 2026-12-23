@@ -1666,7 +1666,7 @@
         },
         "data_description": {
           "forward_interval": "Intervall in Sekunden für die Veröffentlichung von Kanaldaten. 0 deaktiviert die Begrenzung.",
-          "ignore_decreasing_if_total_increasing": "Behält den letzten Wert von Energiezählern, die nur steigen, falls das System einen kleineren Wert meldet."
+          "ignore_decreasing_if_total_increasing": "Behält den letzten Wert von Energiezählern, die nur steigen, falls das System einen kleineren Wert meldet. Zähler, die wieder bei 0 beginnen, z. B. pro Tag oder Ladevorgang, sind nicht betroffen."
         }
       }
     }

@@ -1745,7 +1745,7 @@
         },
         "data_description": {
           "forward_interval": "Interval in seconds to publish channel data. Set to 0 to disable rate limits.",
-          "ignore_decreasing_if_total_increasing": "Keep the last value of energy counters which only increase, if the system reports a smaller value."
+          "ignore_decreasing_if_total_increasing": "Keep the last value of energy counters which only increase, if the system reports a smaller value. Counters which restart at 0, e.g. per day or charging session, are not affected."
         },
         "title": "Advanced options"
       }

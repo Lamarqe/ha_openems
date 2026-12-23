@@ -307,7 +307,7 @@ Afterwards, a dialog will appear which allows to change advanced options. The fo
 
 | Parameter                             | Description                                                                                                                                                                                                                                                    |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ignore decreasing if total increasing | For entities which are reported with state class "Total increasing", drop values from the backend which are smaller than the current value.                                                                                                                    |
+| Ignore decreasing if total increasing | For entities which are reported with state class "Total increasing", drop values from the backend which are smaller than the current value. Counters which restart at 0, e.g. per day or charging session, are not affected.                                   |
 | Limit data updates                    | In order to reduce the amount of recorder data and the overall system load, this option allows to reduce the update frequency of entity values. Value in seconds. Zero means, values are published immediately after being received (typically 1x per second). |
 
 #### Selection of components and channels to be integrated
