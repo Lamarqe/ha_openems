@@ -13,6 +13,7 @@ from syrupy.assertion import SnapshotAssertion
 
 from custom_components import openems
 from custom_components.openems.const import CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING
+from homeassistant.components.sensor import SensorStateClass
 from homeassistant.config_entries import RELOAD_AFTER_UPDATE_DELAY
 from homeassistant.const import STATE_UNAVAILABLE, Platform
 from homeassistant.core import HomeAssistant
@@ -27,6 +28,7 @@ from .conftest import fake_connection, setup_integration
 
 GRID_BUY_ENERGY = "sensor.fems12345_sum_grid_buy_active_energy"
 GRID_POWER = "sensor.fems12345_sum_grid_active_power"
+EV_SESSION_ENERGY = "sensor.fems12345_evcs0_energy_session"
 # not a primary channel, so disabled by default
 CELL_TEMPERATURE = "sensor.fems12345_ess0_max_cell_temperature"
 
@@ -94,6 +96,37 @@ async def test_decreasing_total_increasing_value(
     await hass.async_block_till_done()
 
     assert hass.states.get(GRID_BUY_ENERGY).state == expected
+
+
+@pytest.mark.parametrize(
+    "mock_config_entry",
+    [
+        pytest.param(
+            {CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING: False}, id="filter-off"
+        ),
+        pytest.param(
+            {CONF_IGNORE_DECREASING_IF_TOTAL_INCREASING: True}, id="filter-on"
+        ),
+    ],
+    indirect=True,
+)
+@pytest.mark.parametrize("channel_data", [{"evcs0/EnergySession": 5000}], indirect=True)
+@pytest.mark.usefixtures("entity_registry_enabled_by_default", "init_integration")
+async def test_ev_session_energy_resets(
+    hass: HomeAssistant, mock_openems_client: MagicMock
+) -> None:
+    """An EV session reset is accepted even with the decrease filter on."""
+    connection = fake_connection(mock_openems_client)
+    readings = (5000, 0, 2000)
+    states = []
+    for value in readings:
+        connection.push_current_data({"evcs0/EnergySession": value})
+        await hass.async_block_till_done()
+        state = hass.states.get(EV_SESSION_ENERGY)
+        assert state is not None
+        assert state.attributes["state_class"] == SensorStateClass.TOTAL_INCREASING
+        states.append(state.state)
+    assert states == [str(value) for value in readings]
 
 
 @pytest.mark.usefixtures("init_integration")
