@@ -58,7 +58,8 @@ if [ ! -f "${complete_marker}" ]; then
     requirements+=("$(grep "^ruff==" "${core_dir}/requirements_test_pre_commit.txt")")
     # constrained to the versions of the installed homeassistant, eg truststore
     constraints=$(python3 -c "import homeassistant, pathlib; print(pathlib.Path(homeassistant.__file__).parent / 'package_constraints.txt')")
-    python3 -m pip install --quiet --target "${deps_dir}" --constraint "${constraints}" "${requirements[@]}"
+    # uv is installed with homeassistant, pip is missing in environments created by uv
+    python3 -m uv pip install --quiet --python "$(command -v python3)" --target "${deps_dir}" --constraint "${constraints}" "${requirements[@]}"
 
     touch "${complete_marker}"
 fi
