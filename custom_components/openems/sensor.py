@@ -87,7 +87,9 @@ async def async_setup_entry(
                     else None,
                     state_class=_state_class(channel),
                     native_unit_of_measurement=channel.unit,
-                    ignore_decreasing=ignore_decreasing,
+                    # An EV charging session counter resets between sessions.
+                    ignore_decreasing=ignore_decreasing
+                    and channel.key != "energy_session",
                 ),
                 device,
             )
