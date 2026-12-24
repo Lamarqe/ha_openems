@@ -1,19 +1,28 @@
 """Services for OpenEMS devices."""
 
 from collections import defaultdict
+from dataclasses import asdict
 from typing import Any
 
 from openems_client.exceptions import OpenEMSError
 from openems_client.openems import OpenEMSComponent, OpenEMSProperty
 import probatio
 
+from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import ATTR_DEVICE_ID
-from homeassistant.core import HomeAssistant, ServiceCall, callback
+from homeassistant.core import (
+    HomeAssistant,
+    ServiceCall,
+    ServiceResponse,
+    SupportsResponse,
+    callback,
+)
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import config_validation as cv
+from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN, OpenEMSService, OpenEMSServiceArgument
-from .helpers import component_from_device, write_only_channels
+from .helpers import OpenEMSConfigEntry, component_from_device, write_only_channels
 
 UPDATE_COMPONENT_CONFIG_SCHEMA = probatio.Schema(
     {
@@ -35,6 +44,13 @@ WRITE_CHANNEL_SCHEMA = probatio.Schema(
         probatio.Required(OpenEMSServiceArgument.VALUE): probatio.Any(str, int, float),
         probatio.Optional(OpenEMSServiceArgument.UPDATE_CYCLE, default=0): _SECONDS,
         probatio.Optional(OpenEMSServiceArgument.TIMEOUT, default=0): _SECONDS,
+    }
+)
+
+GET_SCHEDULE_SCHEMA = probatio.Schema(
+    {
+        probatio.Required(OpenEMSServiceArgument.CONFIG_ENTRY_ID): cv.string,
+        probatio.Optional(OpenEMSServiceArgument.START): cv.datetime,
     }
 )
 
@@ -131,6 +147,40 @@ async def async_write_channel(call: ServiceCall) -> None:
         ) from err
 
 
+async def async_get_schedule_response(call: ServiceCall) -> ServiceResponse:
+    """Return the schedule of the energy scheduler of an edge."""
+    entry: OpenEMSConfigEntry | None = call.hass.config_entries.async_get_entry(
+        call.data[OpenEMSServiceArgument.CONFIG_ENTRY_ID]
+    )
+    if (
+        entry is None
+        or entry.domain != DOMAIN
+        or entry.state is not ConfigEntryState.LOADED
+    ):
+        raise ServiceValidationError(
+            translation_domain=DOMAIN,
+            translation_key="no_loaded_entry",
+        )
+    # a time without time zone is local time
+    start = dt_util.as_utc(
+        call.data.get(OpenEMSServiceArgument.START, dt_util.utcnow())
+    )
+    backend = entry.runtime_data.backend
+    try:
+        periods = await backend.the_edge.get_schedule(start)
+    except OpenEMSError as err:
+        raise HomeAssistantError(
+            translation_domain=DOMAIN,
+            translation_key="get_schedule_failed",
+            translation_placeholders={"edge": backend.the_edge.hostname},
+        ) from err
+    return {
+        "periods": [
+            {**asdict(period), "time": period.time.isoformat()} for period in periods
+        ]
+    }
+
+
 @callback
 def async_setup_services(hass: HomeAssistant) -> None:
     """Register the OpenEMS services."""
@@ -145,4 +195,11 @@ def async_setup_services(hass: HomeAssistant) -> None:
         OpenEMSService.WRITE_CHANNEL,
         async_write_channel,
         schema=WRITE_CHANNEL_SCHEMA,
+    )
+    hass.services.async_register(
+        DOMAIN,
+        OpenEMSService.GET_SCHEDULE,
+        async_get_schedule_response,
+        schema=GET_SCHEDULE_SCHEMA,
+        supports_response=SupportsResponse.ONLY,
     )

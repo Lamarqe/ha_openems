@@ -1815,6 +1815,12 @@
     },
     "migration_duplicate": {
       "message": "Das FEMS {hostname} ist bereits in {title} eingerichtet. Entferne einen der beiden Einträge, um die Migration abzuschließen."
+    },
+    "get_schedule_failed": {
+      "message": "Der Fahrplan von {edge} konnte nicht gelesen werden."
+    },
+    "no_loaded_entry": {
+      "message": "Das gewählte OpenEMS-System ist nicht geladen."
     }
   },
   "issues": {
@@ -1861,6 +1867,20 @@
         "timeout": {
           "name": "Timeout",
           "description": "Beendet das wiederholte Schreiben nach den angegebenen Sekunden. 0 schreibt, bis derselbe Kanal erneut geschrieben oder die Integration neu geladen wird."
+        }
+      }
+    },
+    "get_schedule": {
+      "name": "Fahrplan abrufen",
+      "description": "Liefert den Fahrplan des Energieplaners: Verlauf des Tages sowie vorhergesagte Leistungen, Speichermodus und Preise.",
+      "fields": {
+        "config_entry_id": {
+          "name": "System",
+          "description": "Das OpenEMS-System, das gelesen wird."
+        },
+        "start": {
+          "name": "Beginn",
+          "description": "Beginn des Fahrplans. Standard ist jetzt. Der Verlauf dieses Tages ist enthalten."
         }
       }
     }

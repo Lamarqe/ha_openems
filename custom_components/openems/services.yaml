@@ -45,3 +45,14 @@ write_channel:
           max: 86400
           mode: box
           unit_of_measurement: seconds
+
+get_schedule:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: openems
+    start:
+      selector:
+        datetime:

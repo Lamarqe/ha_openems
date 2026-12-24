@@ -1728,6 +1728,12 @@
         },
         "write_failed": {
             "message": "Failed to write the value of {entity_id}."
+        },
+        "get_schedule_failed": {
+            "message": "Reading the schedule of {edge} failed."
+        },
+        "no_loaded_entry": {
+            "message": "The selected OpenEMS system is not loaded."
         }
     },
     "issues": {
@@ -1863,6 +1869,20 @@
                 }
             },
             "name": "Write channel"
+        },
+        "get_schedule": {
+            "name": "Get schedule",
+            "description": "Returns the schedule of the energy scheduler: history of the day and predicted power, battery mode and prices.",
+            "fields": {
+                "config_entry_id": {
+                    "name": "System",
+                    "description": "The OpenEMS system to read from."
+                },
+                "start": {
+                    "name": "Start",
+                    "description": "Start of the schedule. Defaults to now. The history of that day is included."
+                }
+            }
         }
     }
 }
