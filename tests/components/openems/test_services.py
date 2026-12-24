@@ -350,3 +350,77 @@ async def test_write_channel_schema(hass: HomeAssistant, data: dict[str, Any]) -
     """Device, channel and value are required, update cycle and timeout are positive."""
     with pytest.raises(probatio.Invalid):
         await _write(hass, data)
+
+
+async def test_get_schedule(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_openems_client: MagicMock,
+) -> None:
+    """The schedule is returned with readable battery modes and prices per kWh."""
+    data = [
+        {
+            "timestamp": "2026-12-24T01:30:00Z",
+            "type": "PREDICTION",
+            "_sum": {"GridBuyPrice": 203.8, "ConsumptionActivePower": 11544},
+            "eshs": [
+                {"id": "ctrlEssSingle0", "mode": 25},
+                {"id": "ctrlEvseSingle0", "mode": 2, "managedConsumption": 11040},
+            ],
+        },
+        {"timestamp": "2026-12-25T00:00:00Z", "type": "PREDICTION"},
+    ]
+    connection = fake_connection(mock_openems_client)
+    connection.set_result("getSchedule", {"data": data})
+    response = await hass.services.async_call(
+        DOMAIN,
+        OpenEMSService.GET_SCHEDULE,
+        {
+            "config_entry_id": init_integration.entry_id,
+            "start": "2026-12-23T20:00:00+00:00",
+        },
+        blocking=True,
+        return_response=True,
+    )
+    request = connection.requests[-1]
+    assert request.method == "getSchedule"
+    assert request.params == {"from": "2026-12-23T20:00:00Z"}
+    first, second = response["periods"]
+    assert first["ess_mode"] == "charge_from_grid_50"
+    assert first["wallbox_power"] == 11040
+    assert first["grid_buy_price"] == 0.2038
+    assert second["ess_mode"] is None
+    assert second["pv_power"] is None
+
+
+async def test_get_schedule_unknown_entry(
+    hass: HomeAssistant, init_integration: MockConfigEntry
+) -> None:
+    """An unknown system is rejected."""
+    with pytest.raises(ServiceValidationError):
+        await hass.services.async_call(
+            DOMAIN,
+            OpenEMSService.GET_SCHEDULE,
+            {"config_entry_id": "nope"},
+            blocking=True,
+            return_response=True,
+        )
+
+
+async def test_get_schedule_failed(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_openems_client: MagicMock,
+) -> None:
+    """A rejected request is reported."""
+    fake_connection(mock_openems_client).set_result(
+        "getSchedule", OpenEMSConnectionError("lost")
+    )
+    with pytest.raises(HomeAssistantError):
+        await hass.services.async_call(
+            DOMAIN,
+            OpenEMSService.GET_SCHEDULE,
+            {"config_entry_id": init_integration.entry_id},
+            blocking=True,
+            return_response=True,
+        )

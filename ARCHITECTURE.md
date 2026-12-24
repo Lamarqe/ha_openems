@@ -21,6 +21,7 @@ The protocol implementation lives in the [`openems-client`](https://github.com/L
 | `openems_client.connection` | WebSocket connection (`OpenEMSWebSocketConnection`, reconnect logic) and reading the edge configuration (`OpenEMSConfigReader`), used by the client. |
 | `openems_client.openems` | Backend object model: `OpenEMSBackend` → `OpenEMSEdge` → `OpenEMSComponent` → channels/properties (`OpenEMSDataHandler` subclasses). |
 | `openems_client.helpers_openems`, `openems_client.helpers` | Pure helpers. |
+| `openems_client.schedule` | Schedule of the energy scheduler (`edge.get_schedule(start)`), used by the `get_schedule` action. |
 | `openems_client.config`, `config/*.json` | Channel type and constraint knowledge missing in the OpenEMS metadata: enum options, time properties, number limits/multiplier/step, update groups. |
 | `openems_client.const` | Connection types, timeouts and `SLASH_ESC`. The config entry keys (`CONF_ADVANCED_OPTIONS`, ...) are HA-only and live in the integration's `const.py`. |
 

@@ -10,6 +10,7 @@ class OpenEMSService(StrEnum):
 
     UPDATE_COMPONENT_CONFIG = "update_component_config"
     WRITE_CHANNEL = "write_channel"
+    GET_SCHEDULE = "get_schedule"
 
 
 class OpenEMSServiceArgument(StrEnum):
@@ -20,6 +21,8 @@ class OpenEMSServiceArgument(StrEnum):
     VALUE = "value"
     UPDATE_CYCLE = "update_cycle"
     TIMEOUT = "timeout"
+    CONFIG_ENTRY_ID = "config_entry_id"
+    START = "start"
 
 
 CONF_EDGE: str = "edge"
