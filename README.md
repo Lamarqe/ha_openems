@@ -335,7 +335,7 @@ In case the connection details shall be adjusted, select the 3 dots next to the 
 [license-shield]: https://img.shields.io/github/license/Lamarqe/ha_openems.svg?style=for-the-badge
 [release]: https://github.com/Lamarqe/ha_openems/releases
 [releasebadge]: https://img.shields.io/github/v/release/Lamarqe/ha_openems?style=for-the-badge
-[hainstall]: https://my.home-assistant.io/redirect/config_flow_start/?domain=openems
+[hainstall]: https://my.home-assistant.io/redirect/marketplace_repository/?owner=Lamarqe&repository=ha_openems&category=integration
 [hainstallbadge]: https://img.shields.io/badge/dynamic/json?style=for-the-badge&logo=home-assistant&logoColor=ccc&label=usage&suffix=%20installs&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.openems.total
 [market]: https://my.home-assistant.io/redirect/marketplace_browse/?search=openems
 [marketbadge]: https://img.shields.io/badge/Marketplace-Default-green.svg?style=for-the-badge
