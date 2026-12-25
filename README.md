@@ -332,6 +332,21 @@ In case the connection details shall be adjusted, select the 3 dots next to the 
 
 <img src="screenshots/reload_reconfigure.jpg" width="600"/>
 
+## Schedule
+
+The action **openems.get_schedule** returns the schedule of the energy scheduler, as shown in the OpenEMS UI:
+
+```yaml
+action: openems.get_schedule
+data:
+  config_entry_id: <ID of the OpenEMS entry>
+response_variable: schedule
+```
+
+`schedule.periods` lists the history of the day and the predictions with `time`, `type`, `pv_power`, `consumption_power`, `grid_power`, `ess_discharge_power`, `ess_soc`, `wallbox_power`, `grid_buy_price` (per kWh) and `ess_mode`.
+
+`handlers` lists the plan of each controller with `mode_key`, the name of its mode (e.g. `surplus` for a wallbox).
+
 [license-shield]: https://img.shields.io/github/license/Lamarqe/ha_openems.svg?style=for-the-badge
 [release]: https://github.com/Lamarqe/ha_openems/releases
 [releasebadge]: https://img.shields.io/github/v/release/Lamarqe/ha_openems?style=for-the-badge
