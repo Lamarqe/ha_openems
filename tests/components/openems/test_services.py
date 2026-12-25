@@ -12,7 +12,7 @@ from custom_components.openems.const import DOMAIN, OpenEMSService
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
-from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry, load_json_object_fixture
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
 from .conftest import (
@@ -352,6 +352,31 @@ async def test_write_channel_schema(hass: HomeAssistant, data: dict[str, Any]) -
         await _write(hass, data)
 
 
+def _schedule_config() -> dict[str, Any]:
+    """Return the edge configuration with the controllers of a schedule."""
+    config = load_json_object_fixture("edge_config.json", DOMAIN)
+    for component_id, factory_id, options in (
+        ("ctrlEssSingle0", "Ess.Controller.Single", {"Charge from Grid (50%)": 25}),
+        ("ctrlEvseSingle0", "Evse.Controller.Single", {"Surplus": 2}),
+    ):
+        config[component_id] = {
+            "factoryId": factory_id,
+            "properties": {},
+            "channels": [
+                {
+                    "id": "ActualMode",
+                    "category": "ENUM",
+                    "type": "INTEGER",
+                    "accessMode": "RO",
+                    "unit": "",
+                    "options": options,
+                }
+            ],
+        }
+    return config
+
+
+@pytest.mark.parametrize("edge_config", [_schedule_config()], indirect=True)
 async def test_get_schedule(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,
@@ -388,6 +413,7 @@ async def test_get_schedule(
     first, second = response["periods"]
     assert first["ess_mode"] == "charge_from_grid_50"
     assert first["wallbox_power"] == 11040
+    assert first["handlers"]["ctrlEvseSingle0"]["mode_key"] == "surplus"
     assert first["grid_buy_price"] == 0.2038
     assert second["ess_mode"] is None
     assert second["pv_power"] is None
