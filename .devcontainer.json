@@ -68,6 +68,7 @@
     "ghcr.io/devcontainers/features/github-cli:1": {},
     "ghcr.io/devcontainers/features/node:1": {
       "version": "lts"
-    }
+    },
+    "ghcr.io/va-h/devcontainers-features/uv:1": {}
   }
 }

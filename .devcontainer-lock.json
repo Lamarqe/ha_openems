@@ -9,6 +9,11 @@
       "version": "1.7.1",
       "resolved": "ghcr.io/devcontainers/features/node@sha256:8c0de46939b61958041700ee89e3493f3b2e4131a06dc46b4d9423427d06e5f6",
       "integrity": "sha256:8c0de46939b61958041700ee89e3493f3b2e4131a06dc46b4d9423427d06e5f6"
+    },
+    "ghcr.io/va-h/devcontainers-features/uv:1": {
+      "version": "1.1.5",
+      "resolved": "ghcr.io/va-h/devcontainers-features/uv@sha256:624dc8a8ebc53920e5b68aad1c2ef23f112f5a312fe304df488fe2fd0e684430",
+      "integrity": "sha256:624dc8a8ebc53920e5b68aad1c2ef23f112f5a312fe304df488fe2fd0e684430"
     }
   }
 }

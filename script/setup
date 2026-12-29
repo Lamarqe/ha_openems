@@ -15,14 +15,16 @@ REQUIREMENTS=(
     --requirement requirements_test.txt
 )
 
-UV="$(command -v uv || true)"
-
 # Create the environment from a base interpreter, not from this environment
 # itself or the active one of another project, e.g. HA core
 PATH="$(echo "${PATH}" | tr ':' '\n' \
     | grep -vxF -e "${VENV_DIR}/bin" -e "${VIRTUAL_ENV:-/nonexistent}/bin" \
     | paste -sd: -)"
 unset VIRTUAL_ENV
+
+# Only a uv outside of the environment: --clear deletes the one inside, which is
+# installed with Home Assistant
+UV="$(command -v uv || true)"
 
 echo "Creating virtual environment in ${VENV_DIR}"
 if [ -n "${UV}" ]; then
