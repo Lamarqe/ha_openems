@@ -1,15 +1,10 @@
 # serializer version: 1
-# name: test_devices[fems12345 _host]
+# name: test_devices[_host]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': <DeviceEntryDisabler.INTEGRATION: 'integration'>,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -19,27 +14,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': None,
-    'model_id': 'Core.Host',
-    'name': 'fems12345 _host',
+    'name': '_host',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 _meta]
+# name: test_devices[_meta]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -49,27 +34,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': None,
-    'model_id': 'Core.Meta',
-    'name': 'fems12345 _meta',
+    'name': '_meta',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 _sum]
+# name: test_devices[_sum]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -79,27 +54,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': None,
-    'model_id': 'Core.Sum',
-    'name': 'fems12345 _sum',
+    'name': '_sum',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 charger0]
+# name: test_devices[charger0 (Hausdach)]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -109,27 +74,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': 'Hausdach ',
-    'model_id': 'GoodWe.Charger-PV1',
-    'name': 'fems12345 charger0',
+    'name': 'charger0 (Hausdach)',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 ctrlApiRest0]
+# name: test_devices[ctrlApiRest0 (REST/JSON lesend)]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': <DeviceEntryDisabler.INTEGRATION: 'integration'>,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -139,27 +94,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': 'REST/JSON lesend',
-    'model_id': 'Controller.Api.Rest.ReadOnly',
-    'name': 'fems12345 ctrlApiRest0',
+    'name': 'ctrlApiRest0 (REST/JSON lesend)',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 ctrlEmergencyCapacityReserve0]
+# name: test_devices[ctrlEmergencyCapacityReserve0 (Ansteuerung der Notstromreserve)]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -169,27 +114,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': 'Ansteuerung der Notstromreserve',
-    'model_id': 'Controller.Ess.EmergencyCapacityReserve',
-    'name': 'fems12345 ctrlEmergencyCapacityReserve0',
+    'name': 'ctrlEmergencyCapacityReserve0 (Ansteuerung der Notstromreserve)',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 ctrlEssLimiter14a0]
+# name: test_devices[ctrlEssLimiter14a0 (ESS Limiter für §14a)]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -199,27 +134,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': 'ESS Limiter für §14a',
-    'model_id': 'Controller.Ess.Limiter14a',
-    'name': 'fems12345 ctrlEssLimiter14a0',
+    'name': 'ctrlEssLimiter14a0 (ESS Limiter für §14a)',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 ctrlEvcs0]
+# name: test_devices[ctrlEvcs0 (eCharge Hardy Barth Ladestation)]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -229,27 +154,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': 'eCharge Hardy Barth Ladestation',
-    'model_id': 'Controller.Evcs',
-    'name': 'fems12345 ctrlEvcs0',
+    'name': 'ctrlEvcs0 (eCharge Hardy Barth Ladestation)',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 ctrlGridOptimizedCharge0]
+# name: test_devices[ctrlGridOptimizedCharge0 (Netzdienliche Beladung)]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -259,27 +174,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': 'Netzdienliche Beladung',
-    'model_id': 'Controller.Ess.GridOptimizedCharge',
-    'name': 'fems12345 ctrlGridOptimizedCharge0',
+    'name': 'ctrlGridOptimizedCharge0 (Netzdienliche Beladung)',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 ess0]
+# name: test_devices[ess0 (Speichersystem)]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -289,27 +194,17 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': 'Speichersystem',
-    'model_id': 'Ess.Generic.ManagedSymmetric',
-    'name': 'fems12345 ess0',
+    'name': 'ess0 (Speichersystem)',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
-# name: test_devices[fems12345 evcs0]
+# name: test_devices[evcs0 (eCharge Hardy Barth Ladestation)]
   DeviceRegistryEntrySnapshot({
     'area_id': None,
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
     'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
     'id': <ANY>,
     'identifiers': set({
       tuple(
@@ -319,44 +214,9 @@
     }),
     'labels': set({
     }),
-    'manufacturer': None,
-    'model': 'eCharge Hardy Barth Ladestation',
-    'model_id': 'Evcs.HardyBarth',
-    'name': 'fems12345 evcs0',
+    'name': 'evcs0 (eCharge Hardy Barth Ladestation)',
     'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
-  })
-# ---
-# name: test_devices[fems12345 meter0]
-  DeviceRegistryEntrySnapshot({
-    'area_id': None,
-    'config_entry_id': <ANY>,
-    'config_subentry_id': None,
-    'configuration_url': None,
-    'connections': set({
-    }),
-    'disabled_by': None,
-    'entry_type': None,
-    'hw_version': None,
-    'id': <ANY>,
-    'identifiers': set({
-      tuple(
-        'openems',
-        'fems12345 meter0',
-      ),
-    }),
-    'labels': set({
-    }),
-    'manufacturer': None,
-    'model': 'Netzzähler',
-    'model_id': 'GoodWe.Grid-Meter',
-    'name': 'fems12345 meter0',
-    'name_by_user': None,
-    'serial_number': None,
-    'sw_version': None,
-    'via_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---
 # name: test_devices[fems12345]
@@ -387,5 +247,25 @@
     'serial_number': None,
     'sw_version': '2026.11.1',
     'via_device_id': None,
+  })
+# ---
+# name: test_devices[meter0 (Netzzähler)]
+  DeviceRegistryEntrySnapshot({
+    'area_id': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'disabled_by': None,
+    'id': <ANY>,
+    'identifiers': set({
+      tuple(
+        'openems',
+        'fems12345 meter0',
+      ),
+    }),
+    'labels': set({
+    }),
+    'name': 'meter0 (Netzzähler)',
+    'name_by_user': None,
+    'parent_device_id': <DeviceEntry identifiers=[('openems', 'fems12345')]>,
   })
 # ---

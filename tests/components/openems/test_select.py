@@ -44,7 +44,7 @@ async def test_select_option(
         SELECT_DOMAIN,
         SERVICE_SELECT_OPTION,
         {
-            ATTR_ENTITY_ID: "select.fems12345_ctrlgridoptimizedcharge0_mode",
+            ATTR_ENTITY_ID: "select.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_mode",
             ATTR_OPTION: "automatic",
         },
         blocking=True,

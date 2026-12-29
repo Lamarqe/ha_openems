@@ -68,16 +68,26 @@ def component_identifier(component: OpenEMSComponent) -> tuple[str, str]:
     return (DOMAIN, component.unique_id)
 
 
+def component_device_name(component: OpenEMSComponent) -> str:
+    """Provide the device name of an OpenEMSComponent, including its alias.
+
+    Child devices have no model which could show the alias. The hostname is not part
+    of the name, as HA prefixes it with the name of the parent device.
+    """
+    alias = (component.alias or "").strip()
+    if not alias or alias == component.name:
+        return component.name
+    return f"{component.name} ({alias})"
+
+
 def component_device(
     edge_device: dr.DeviceEntry, component: OpenEMSComponent
-) -> dr.DeviceInfo:
-    """Provide the device of an OpenEMSComponent."""
-    return dr.DeviceInfo(
-        name=component.edge.hostname + " " + component.name,
-        model=component.alias,
-        model_id=component.factory_id,
+) -> dr.ChildDeviceInfo:
+    """Provide the child device of an OpenEMSComponent."""
+    return dr.ChildDeviceInfo(
+        name=component_device_name(component),
         identifiers={component_identifier(component)},
-        via_device_id=edge_device.id,
+        parent_device_id=edge_device.id,
     )
 
 

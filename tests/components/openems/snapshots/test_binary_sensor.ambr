@@ -1,5 +1,5 @@
 # serializer version: 1
-# name: test_entities[binary_sensor.fems12345_ctrlesslimiter14a0_restriction_mode-entry]
+# name: test_entities[binary_sensor.fems12345_ctrlesslimiter14a0_ess_limiter_fur_ss14a_restriction_mode-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -9,11 +9,11 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('openems', 'fems12345 ctrlEssLimiter14a0')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('openems', 'fems12345 ctrlEssLimiter14a0')]>,
     'disabled_by': None,
     'domain': 'binary_sensor',
     'entity_category': None,
-    'entity_id': 'binary_sensor.fems12345_ctrlesslimiter14a0_restriction_mode',
+    'entity_id': 'binary_sensor.fems12345_ctrlesslimiter14a0_ess_limiter_fur_ss14a_restriction_mode',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -36,20 +36,20 @@
     'unit_of_measurement': None,
   })
 # ---
-# name: test_entities[binary_sensor.fems12345_ctrlesslimiter14a0_restriction_mode-state]
+# name: test_entities[binary_sensor.fems12345_ctrlesslimiter14a0_ess_limiter_fur_ss14a_restriction_mode-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 ctrlEssLimiter14a0 Restriction mode',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'ctrlEssLimiter14a0 (ESS Limiter für §14a) Restriction mode',
     }),
     'context': <ANY>,
-    'entity_id': 'binary_sensor.fems12345_ctrlesslimiter14a0_restriction_mode',
+    'entity_id': 'binary_sensor.fems12345_ctrlesslimiter14a0_ess_limiter_fur_ss14a_restriction_mode',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'off',
   })
 # ---
-# name: test_entities[binary_sensor.fems12345_ess0_run_failed-entry]
+# name: test_entities[binary_sensor.fems12345_ess0_speichersystem_run_failed-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -59,11 +59,11 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('openems', 'fems12345 ess0')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('openems', 'fems12345 ess0')]>,
     'disabled_by': None,
     'domain': 'binary_sensor',
     'entity_category': None,
-    'entity_id': 'binary_sensor.fems12345_ess0_run_failed',
+    'entity_id': 'binary_sensor.fems12345_ess0_speichersystem_run_failed',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -86,14 +86,14 @@
     'unit_of_measurement': None,
   })
 # ---
-# name: test_entities[binary_sensor.fems12345_ess0_run_failed-state]
+# name: test_entities[binary_sensor.fems12345_ess0_speichersystem_run_failed-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'problem',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 ess0 Run failed',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'ess0 (Speichersystem) Run failed',
     }),
     'context': <ANY>,
-    'entity_id': 'binary_sensor.fems12345_ess0_run_failed',
+    'entity_id': 'binary_sensor.fems12345_ess0_speichersystem_run_failed',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,

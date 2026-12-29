@@ -38,7 +38,7 @@ import homeassistant.helpers.config_validation as cv
 from homeassistant.helpers.entity_registry import async_migrate_entries
 from homeassistant.helpers.event import async_track_device_registry_updated_event
 from homeassistant.helpers.storage import Store
-from homeassistant.helpers.typing import ConfigType
+from homeassistant.helpers.typing import UNDEFINED, ConfigType
 
 from . import const as c
 from .helpers import (
@@ -215,10 +215,11 @@ async def async_setup_entry(
     enabled_components: list[OpenEMSComponent] = []
     for component in backend.the_edge.components.values():
         # disabled_by only applies to new devices, existing ones keep their state
-        component_device_entry: dr.DeviceEntry = device_registry.async_get_or_create(
+        # main devices of former versions are converted to child devices, keeping their ID
+        component_device_entry = device_registry.async_get_or_create_child(
             config_entry_id=config_entry.entry_id,
             disabled_by=(
-                None
+                UNDEFINED
                 if component.has_primary_channels
                 else dr.DeviceEntryDisabler.INTEGRATION
             ),
@@ -228,20 +229,23 @@ async def async_setup_entry(
         if (
             component.has_primary_channels
             and component_device_entry.disabled_by is dr.DeviceEntryDisabler.INTEGRATION
-            and (
-                enabled_entry := device_registry.async_update_device(
-                    component_device_entry.id, disabled_by=None
-                )
-            )
+            # child devices of a disabled device cannot be enabled
+            and not edge_device_entry.disabled
         ):
-            component_device_entry = enabled_entry
+            component_device_entry = device_registry.async_update_child_device(
+                component_device_entry.id, disabled_by=None
+            )
         if not component_device_entry.disabled:
             enabled_components.append(component)
         component_device_ids.append(component_device_entry.id)
 
     current_device_ids = {edge_device_entry.id, *component_device_ids}
-    for device_entry in dr.async_entries_for_config_entry(
-        device_registry, config_entry.entry_id
+    # child devices first, they are removed together with their parent device
+    for device_entry in (
+        *dr.async_child_entries_for_config_entry(
+            device_registry, config_entry.entry_id
+        ),
+        *dr.async_entries_for_config_entry(device_registry, config_entry.entry_id),
     ):
         if device_entry.id not in current_device_ids:
             device_registry.async_remove_device(device_entry.id)
@@ -545,14 +549,18 @@ async def _async_migrate_v4(
                 )
             _rename_identifier(hass, config_entry, old_identifier, hostname)
         for component_name, enabled in components_options.items():
-            device = device_registry.async_get_or_create(
+            # the setup cannot convert a device which was registered as main device here
+            component_entry = device_registry.async_get_or_create_child(
                 config_entry_id=config_entry.entry_id,
                 identifiers={(c.DOMAIN, hostname + " " + component_name)},
-                via_device_id=edge_device.id,
+                parent_device_id=edge_device.id,
             )
-            if not enabled and not device.disabled:
-                device_registry.async_update_device(
-                    device.id, disabled_by=dr.DeviceEntryDisabler.USER
+            if not enabled and component_entry.disabled_by in (
+                None,
+                dr.DeviceEntryDisabler.DEVICE,
+            ):
+                device_registry.async_update_child_device(
+                    component_entry.id, disabled_by=dr.DeviceEntryDisabler.USER
                 )
 
     await component_store(hass, config_entry.entry_id).async_save(components)

@@ -41,6 +41,6 @@ async def test_state_follows_channel_data(
     await hass.async_block_till_done()
 
     state = hass.states.get(
-        "binary_sensor.fems12345_ctrlesslimiter14a0_restriction_mode"
+        "binary_sensor.fems12345_ctrlesslimiter14a0_ess_limiter_fur_ss14a_restriction_mode"
     )
     assert state.state == STATE_ON

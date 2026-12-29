@@ -43,7 +43,7 @@ async def test_set_value(hass: HomeAssistant, mock_openems_client: MagicMock) ->
         TIME_DOMAIN,
         SERVICE_SET_VALUE,
         {
-            ATTR_ENTITY_ID: "time.fems12345_ctrlgridoptimizedcharge0_manual_target_time",
+            ATTR_ENTITY_ID: "time.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_manual_target_time",
             ATTR_TIME: time(7, 15),
         },
         blocking=True,

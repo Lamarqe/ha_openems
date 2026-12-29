@@ -51,8 +51,17 @@ function deviceEntities(hass, deviceId) {
   return entities;
 }
 
+/**
+ * Return the alias of a component, undefined if it has none.
+ *
+ * Components are child devices, which have no model: Home Assistant shows the
+ * one of the parent device. The alias is part of the name set by the
+ * integration, e.g. "ess0 (Speichersystem)".
+ */
+const componentAlias = (device) => device.name?.match(/^\S+ \((.*)\)$/)?.[1];
+
 /** Return the select options of the devices matching a device role. */
-function deviceOptions(hass, { entities: requiredKeys, modelId }) {
+function deviceOptions(hass, { entities: requiredKeys, deviceName }) {
   const keysByDevice = new Map();
   for (const entity of Object.values(hass.entities)) {
     if (entity.platform !== PLATFORM || !entity.device_id) continue;
@@ -69,15 +78,17 @@ function deviceOptions(hass, { entities: requiredKeys, modelId }) {
       ([deviceId, keys]) =>
         hass.devices[deviceId] &&
         requiredKeys.every((key) => keys.has(key)) &&
-        (!modelId || modelId.test(hass.devices[deviceId].model_id ?? "")),
+        (!deviceName || deviceName.test(hass.devices[deviceId].name ?? "")),
     )
     .map(([deviceId]) => {
       const device = hass.devices[deviceId];
-      const name = device.name_by_user || device.name;
-      return {
-        value: deviceId,
-        label: device.model ? `${device.model} (${name})` : name,
-      };
+      const edge = hass.devices[device.parent_device_id];
+      // the name of the edge distinguishes the components of several systems
+      const label = [edge, device]
+        .map((entry) => entry?.name_by_user || entry?.name)
+        .filter(Boolean)
+        .join(" ");
+      return { value: deviceId, label };
     })
     .sort((a, b) => a.label.localeCompare(b.label));
 }
@@ -100,10 +111,12 @@ function suggestedDevices(hass, deviceRoles) {
   }
   const sameEdge = first.devices.flatMap((a) =>
     second.devices
-      .filter((b) => a.via_device_id === b.via_device_id)
+      .filter((b) => a.parent_device_id === b.parent_device_id)
       .map((b) => [a, b]),
   );
-  const sameAlias = sameEdge.filter(([a, b]) => a.model && a.model === b.model);
+  const sameAlias = sameEdge.filter(
+    ([a, b]) => componentAlias(a) && componentAlias(a) === componentAlias(b),
+  );
   for (const pairs of [sameAlias, sameEdge]) {
     const unique = pairs.find(
       ([a, b]) => pairs.filter(([c, d]) => a === c || b === d).length === 1,
@@ -120,7 +133,8 @@ class OpenEMSCard extends HTMLElement {
   // config key -> how to select the device:
   //   component: name of the OpenEMS component, shown in the label
   //   entities: entities a device must have to be offered
-  //   modelId: optional pattern of the model ID (OpenEMS factory ID)
+  //   deviceName: optional pattern of the device name, which starts with the
+  //     name of the component
   static deviceRoles = {};
 
   static getConfigElement() {
@@ -201,8 +215,8 @@ class OpenEMSCard extends HTMLElement {
 
   _heading(role, icon) {
     const device = this._hass.devices[this._config[role]];
-    // the model is the alias of the component
-    const heading = device.model || device.name_by_user || device.name;
+    const heading =
+      componentAlias(device) || device.name_by_user || device.name;
     return { type: "heading", icon, heading };
   }
 
@@ -372,7 +386,7 @@ class OpenEMSEvseCard extends OpenEMSCard {
       component: "evcs",
       entities: ["sensor.active_power"],
       // meters and inverters have an active power, too
-      modelId: /^Ev(cs|se)\./,
+      deviceName: /^evcs\d+\b/,
     },
     controller_device: {
       component: "ctrlEvseSingle",
@@ -491,13 +505,13 @@ class OpenEMSEmergencyReserveCard extends OpenEMSCard {
   /** Return the switch of the _meta component of the same edge, if it exists. */
   _chargeFromGrid() {
     const { devices, entities } = this._hass;
-    const edge = devices[this._config.device].via_device_id;
+    const edge = devices[this._config.device].parent_device_id;
     return Object.values(entities).find(
       (entity) =>
         entity.platform === PLATFORM &&
         entity.translation_key === "is_ess_charge_from_grid_allowed" &&
         edge &&
-        devices[entity.device_id]?.via_device_id === edge,
+        devices[entity.device_id]?.parent_device_id === edge,
     )?.entity_id;
   }
 }

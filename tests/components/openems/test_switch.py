@@ -18,9 +18,7 @@ from pytest_homeassistant.common import MockConfigEntry, snapshot_platform
 
 from .conftest import component_updates
 
-RESERVE_SOC_ENABLED = (
-    "switch.fems12345_ctrlemergencycapacityreserve0_reserve_soc_enabled"
-)
+RESERVE_SOC_ENABLED = "switch.fems12345_ctrlemergencycapacityreserve0_ansteuerung_der_notstromreserve_reserve_soc_enabled"
 
 
 @pytest.fixture

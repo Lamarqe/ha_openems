@@ -5,7 +5,7 @@ from typing import TypedDict, override
 from openems_client.openems import OpenEMSDataHandler
 
 from homeassistant.core import callback
-from homeassistant.helpers.device_registry import DeviceInfo
+from homeassistant.helpers.device_registry import ChildDeviceInfo
 from homeassistant.helpers.entity import Entity, EntityDescription
 from homeassistant.helpers.typing import UNDEFINED, UndefinedType
 
@@ -40,7 +40,7 @@ class OpenEMSChannelEntity[ChannelT: OpenEMSDataHandler](Entity):
         self,
         channel: ChannelT,
         entity_description: EntityDescription,
-        device_info: DeviceInfo,
+        device_info: ChildDeviceInfo,
     ) -> None:
         """Initialize the entity."""
         self._channel: ChannelT = channel

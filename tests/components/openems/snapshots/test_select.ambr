@@ -1,5 +1,5 @@
 # serializer version: 1
-# name: test_entities[select.fems12345_ctrlevcs0_charge_mode-entry]
+# name: test_entities[select.fems12345_ctrlevcs0_echarge_hardy_barth_ladestation_charge_mode-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -14,11 +14,11 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('openems', 'fems12345 ctrlEvcs0')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('openems', 'fems12345 ctrlEvcs0')]>,
     'disabled_by': None,
     'domain': 'select',
     'entity_category': <EntityCategory.CONFIG: 'config'>,
-    'entity_id': 'select.fems12345_ctrlevcs0_charge_mode',
+    'entity_id': 'select.fems12345_ctrlevcs0_echarge_hardy_barth_ladestation_charge_mode',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -41,24 +41,24 @@
     'unit_of_measurement': None,
   })
 # ---
-# name: test_entities[select.fems12345_ctrlevcs0_charge_mode-state]
+# name: test_entities[select.fems12345_ctrlevcs0_echarge_hardy_barth_ladestation_charge_mode-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 ctrlEvcs0 Charge mode',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'ctrlEvcs0 (eCharge Hardy Barth Ladestation) Charge mode',
       <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
         'force_charge',
         'excess_power',
       ]),
     }),
     'context': <ANY>,
-    'entity_id': 'select.fems12345_ctrlevcs0_charge_mode',
+    'entity_id': 'select.fems12345_ctrlevcs0_echarge_hardy_barth_ladestation_charge_mode',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'force_charge',
   })
 # ---
-# name: test_entities[select.fems12345_ctrlevcs0_priority-entry]
+# name: test_entities[select.fems12345_ctrlevcs0_echarge_hardy_barth_ladestation_priority-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -73,11 +73,11 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('openems', 'fems12345 ctrlEvcs0')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('openems', 'fems12345 ctrlEvcs0')]>,
     'disabled_by': None,
     'domain': 'select',
     'entity_category': <EntityCategory.CONFIG: 'config'>,
-    'entity_id': 'select.fems12345_ctrlevcs0_priority',
+    'entity_id': 'select.fems12345_ctrlevcs0_echarge_hardy_barth_ladestation_priority',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -100,24 +100,24 @@
     'unit_of_measurement': None,
   })
 # ---
-# name: test_entities[select.fems12345_ctrlevcs0_priority-state]
+# name: test_entities[select.fems12345_ctrlevcs0_echarge_hardy_barth_ladestation_priority-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 ctrlEvcs0 Priority',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'ctrlEvcs0 (eCharge Hardy Barth Ladestation) Priority',
       <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
         'car',
         'storage',
       ]),
     }),
     'context': <ANY>,
-    'entity_id': 'select.fems12345_ctrlevcs0_priority',
+    'entity_id': 'select.fems12345_ctrlevcs0_echarge_hardy_barth_ladestation_priority',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'car',
   })
 # ---
-# name: test_entities[select.fems12345_ctrlgridoptimizedcharge0_delay_charge_risk_level-entry]
+# name: test_entities[select.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_delay_charge_risk_level-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -133,11 +133,11 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('openems', 'fems12345 ctrlGridOptimizedCharge0')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('openems', 'fems12345 ctrlGridOptimizedCharge0')]>,
     'disabled_by': None,
     'domain': 'select',
     'entity_category': <EntityCategory.CONFIG: 'config'>,
-    'entity_id': 'select.fems12345_ctrlgridoptimizedcharge0_delay_charge_risk_level',
+    'entity_id': 'select.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_delay_charge_risk_level',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -160,10 +160,10 @@
     'unit_of_measurement': None,
   })
 # ---
-# name: test_entities[select.fems12345_ctrlgridoptimizedcharge0_delay_charge_risk_level-state]
+# name: test_entities[select.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_delay_charge_risk_level-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 ctrlGridOptimizedCharge0 Delay charge risk level',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'ctrlGridOptimizedCharge0 (Netzdienliche Beladung) Delay charge risk level',
       <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
         'low',
         'medium',
@@ -171,14 +171,14 @@
       ]),
     }),
     'context': <ANY>,
-    'entity_id': 'select.fems12345_ctrlgridoptimizedcharge0_delay_charge_risk_level',
+    'entity_id': 'select.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_delay_charge_risk_level',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
     'state': 'high',
   })
 # ---
-# name: test_entities[select.fems12345_ctrlgridoptimizedcharge0_mode-entry]
+# name: test_entities[select.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_mode-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -194,11 +194,11 @@
     'config_entry_id': <ANY>,
     'config_subentry_id': None,
     'device_class': None,
-    'device_id': <DeviceEntry identifiers=[('openems', 'fems12345 ctrlGridOptimizedCharge0')]>,
+    'device_id': <ChildDeviceEntry identifiers=[('openems', 'fems12345 ctrlGridOptimizedCharge0')]>,
     'disabled_by': None,
     'domain': 'select',
     'entity_category': <EntityCategory.CONFIG: 'config'>,
-    'entity_id': 'select.fems12345_ctrlgridoptimizedcharge0_mode',
+    'entity_id': 'select.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_mode',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -221,10 +221,10 @@
     'unit_of_measurement': None,
   })
 # ---
-# name: test_entities[select.fems12345_ctrlgridoptimizedcharge0_mode-state]
+# name: test_entities[select.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_mode-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 ctrlGridOptimizedCharge0 Mode',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'ctrlGridOptimizedCharge0 (Netzdienliche Beladung) Mode',
       <SelectEntityCapabilityAttribute.OPTIONS: 'options'>: list([
         'off',
         'manual',
@@ -232,7 +232,7 @@
       ]),
     }),
     'context': <ANY>,
-    'entity_id': 'select.fems12345_ctrlgridoptimizedcharge0_mode',
+    'entity_id': 'select.fems12345_ctrlgridoptimizedcharge0_netzdienliche_beladung_mode',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,

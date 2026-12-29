@@ -12,7 +12,7 @@ Home Assistant integration that interfaces Fenecon FEMS and OpenEMS systems.
 - The integration provides full read and write access to Fenecon and OpenEMS systems. Every property which is accessible or configurable via the regular UI is made available equally in the Home Assistant UI.
 - Integration of every backend property, even if not accessible via the regular UI.
 - Backend system configuration is made fully visible and accessible to the Home Assistant UI:
-  - [Components](https://openems.github.io/openems.io/openems/latest/coreconcepts.html#_openems_component) are made available as Home Assistant service devices.
+  - [Components](https://openems.github.io/openems.io/openems/latest/coreconcepts.html#_openems_component) are made available as child devices of the system. Their names contain the alias of the component, e.g. "ess0 (Speichersystem)".
   - [Channels](https://openems.github.io/openems.io/openems/latest/coreconcepts.html#_channel) are made available as entities.\
      <img src="screenshots/config_entry.jpg" width="600"/>
 - UI cards for the charging station, grid optimized charge, emergency reserve, heating element and heat pump apps, included in the integration. These cards are equal in the offered functionality as the regular Fenecon/OpenEMS built-in UI components.
@@ -238,7 +238,7 @@ Use the action **openems.update_component_config** with a component device to se
 ```yaml
 action: openems.update_component_config
 data:
-  device_id: <device id of "fems12345 ctrlEvcs0">
+  device_id: <device id of the ctrlEvcs0 device>
   properties:
     enabledCharging: true
     chargeMode: force_charge
@@ -325,7 +325,7 @@ Afterwards, a dialog will appear which allows to change advanced options. The fo
 
 #### Selection of components and channels to be integrated
 
-Each component of the configured system is represented by a device. After setting up the config entry, a [default list](https://github.com/Lamarqe/openems-client/blob/main/src/openems_client/config/primary_channels.json) of the openems-client library defines which components and entities are enabled. Devices of components outside of this list are disabled, and no entities are created for them. Entities of enabled components which are not in the list are disabled by default.
+Each component of the configured system is represented by a child device of the system. After setting up the config entry, a [default list](https://github.com/Lamarqe/openems-client/blob/main/src/openems_client/config/primary_channels.json) of the openems-client library defines which components and entities are enabled. Devices of components outside of this list are disabled, and no entities are created for them. Entities of enabled components which are not in the list are disabled by default.
 
 In order to add or remove the entities of a component, enable or disable its device: open the devices of the config entry (depending on your system configuration, there can be 20 to 50 of them), select a device and enable or disable it in the device settings. Home Assistant then reloads the integration, which creates or removes the entities of the component.
 

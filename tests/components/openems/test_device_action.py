@@ -34,10 +34,16 @@ def edge_config(edge_config: dict[str, Any]) -> dict[str, Any]:
 
 
 def _device_id(hass: HomeAssistant, entry: MockConfigEntry, name: str) -> str:
-    identifier = f"{HOSTNAME} {name}" if name else HOSTNAME
-    device = dr.async_get(hass).async_get_device_by_identifier(
-        (DOMAIN, identifier), entry.entry_id
-    )
+    device_registry = dr.async_get(hass)
+    device: dr.AnyDeviceEntry | None
+    if name:
+        device = device_registry.async_get_child_device_by_identifier(
+            (DOMAIN, f"{HOSTNAME} {name}"), entry.entry_id
+        )
+    else:
+        device = device_registry.async_get_device_by_identifier(
+            (DOMAIN, HOSTNAME), entry.entry_id
+        )
     assert device
     return device.id
 

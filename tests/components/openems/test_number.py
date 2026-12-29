@@ -19,7 +19,9 @@ from pytest_homeassistant.common import MockConfigEntry, snapshot_platform
 
 from .conftest import fake_connection, component_updates
 
-FORCE_CHARGE_MIN_POWER = "number.fems12345_ctrlevcs0_force_charge_min_power"
+FORCE_CHARGE_MIN_POWER = (
+    "number.fems12345_ctrlevcs0_echarge_hardy_barth_ladestation_force_charge_min_power"
+)
 
 
 @pytest.fixture

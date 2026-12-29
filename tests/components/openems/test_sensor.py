@@ -28,7 +28,7 @@ from .conftest import fake_connection, setup_integration
 GRID_BUY_ENERGY = "sensor.fems12345_sum_grid_buy_active_energy"
 GRID_POWER = "sensor.fems12345_sum_grid_active_power"
 # not a primary channel, so disabled by default
-CELL_TEMPERATURE = "sensor.fems12345_ess0_max_cell_temperature"
+CELL_TEMPERATURE = "sensor.fems12345_ess0_speichersystem_max_cell_temperature"
 
 
 @pytest.fixture

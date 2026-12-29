@@ -53,7 +53,7 @@ from .conftest import (
     store_edge_config,
 )
 
-ESS_SOC = "sensor.fems12345_ess0_soc"
+ESS_SOC = "sensor.fems12345_ess0_speichersystem_soc"
 
 
 def _hostname_changed_reason(hostname: str, new_hostname: str) -> str:
@@ -155,7 +155,7 @@ async def test_setup_check_refuses_changed_hostname(
     assert mock_config_entry.reason == _hostname_changed_reason(HOSTNAME, "openems2")
     assert f"{DOMAIN}.{mock_config_entry.entry_id}" not in hass_storage
     # the devices of the previous setup are kept
-    assert device_registry.async_get_device_by_identifier(
+    assert device_registry.async_get_child_device_by_identifier(
         (DOMAIN, f"{mock_config_entry.unique_id} ess0"), mock_config_entry.entry_id
     )
     issue = issue_registry.async_get_issue(
@@ -423,8 +423,11 @@ async def test_devices(
     snapshot: SnapshotAssertion,
 ) -> None:
     """The edge and its components are devices, components without primary channels start disabled."""
-    for device in dr.async_entries_for_config_entry(
-        device_registry, mock_config_entry.entry_id
+    for device in (
+        *dr.async_entries_for_config_entry(device_registry, mock_config_entry.entry_id),
+        *dr.async_child_entries_for_config_entry(
+            device_registry, mock_config_entry.entry_id
+        ),
     ):
         assert device == snapshot(name=device.name)
 
@@ -447,20 +450,22 @@ async def test_component_devices_keep_the_choice_of_the_user(
             identifiers={(DOMAIN, f"{HOSTNAME} {name}")},
             disabled_by=disabled_by,
         )
+    # registered before the last restart
+    device_registry.async_config_entry_unloaded(mock_config_entry.entry_id)
 
     await setup_integration(hass, mock_config_entry)
 
-    host = device_registry.async_get_device_by_identifier(
+    host = device_registry.async_get_child_device_by_identifier(
         (DOMAIN, f"{HOSTNAME} _host"), mock_config_entry.entry_id
     )
     assert not host.disabled
-    ess = device_registry.async_get_device_by_identifier(
+    ess = device_registry.async_get_child_device_by_identifier(
         (DOMAIN, f"{HOSTNAME} ess0"), mock_config_entry.entry_id
     )
     assert ess.disabled_by is dr.DeviceEntryDisabler.USER
     assert not entity_registry.async_get(ESS_SOC)
 
-    device_registry.async_update_device(ess.id, disabled_by=None)
+    device_registry.async_update_child_device(ess.id, disabled_by=None)
     await hass.async_block_till_done()
 
     assert mock_openems_client.create_backend.call_count == 2
@@ -481,10 +486,12 @@ async def test_component_device_enabled_with_primary_channels(
         identifiers={(DOMAIN, f"{HOSTNAME} ess0")},
         disabled_by=dr.DeviceEntryDisabler.INTEGRATION,
     )
+    # registered before the last restart
+    device_registry.async_config_entry_unloaded(mock_config_entry.entry_id)
 
     await setup_integration(hass, mock_config_entry)
 
-    ess = device_registry.async_get_device_by_identifier(
+    ess = device_registry.async_get_child_device_by_identifier(
         (DOMAIN, f"{HOSTNAME} ess0"), mock_config_entry.entry_id
     )
     assert ess.disabled_by is None
@@ -514,9 +521,11 @@ async def test_enabling_device_with_disabled_entities_reloads(
         device_id=ess.id,
         disabled_by=er.RegistryEntryDisabler.INTEGRATION,
     )
+    # registered before the last restart
+    device_registry.async_config_entry_unloaded(mock_config_entry.entry_id)
     await setup_integration(hass, mock_config_entry)
 
-    device_registry.async_update_device(ess.id, disabled_by=None)
+    device_registry.async_update_child_device(ess.id, disabled_by=None)
     await hass.async_block_till_done()
 
     assert mock_openems_client.create_backend.call_count == 2
@@ -531,18 +540,20 @@ async def test_disabling_component_device_with_entities(
     mock_openems_client: MagicMock,
 ) -> None:
     """Core handles devices with entities, the entry is reloaded only once by core."""
-    ess = device_registry.async_get_device_by_identifier(
+    ess = device_registry.async_get_child_device_by_identifier(
         (DOMAIN, f"{HOSTNAME} ess0"), init_integration.entry_id
     )
 
-    device_registry.async_update_device(ess.id, disabled_by=dr.DeviceEntryDisabler.USER)
+    device_registry.async_update_child_device(
+        ess.id, disabled_by=dr.DeviceEntryDisabler.USER
+    )
     await hass.async_block_till_done()
 
     assert entity_registry.async_get(ESS_SOC).disabled
     assert hass.states.get(ESS_SOC) is None
     assert mock_openems_client.create_backend.call_count == 1
 
-    device_registry.async_update_device(ess.id, disabled_by=None)
+    device_registry.async_update_child_device(ess.id, disabled_by=None)
     await hass.async_block_till_done()
 
     assert mock_openems_client.create_backend.call_count == 1
@@ -568,15 +579,131 @@ async def test_stale_component_devices_are_removed(
             config_entry_id=mock_config_entry.entry_id,
             identifiers={(DOMAIN, f"{HOSTNAME} {name}")},
         )
+    # registered before the last restart
+    device_registry.async_config_entry_unloaded(mock_config_entry.entry_id)
 
     await setup_integration(hass, mock_config_entry)
 
-    assert device_registry.async_get_device_by_identifier(
+    assert device_registry.async_get_child_device_by_identifier(
         (DOMAIN, f"{HOSTNAME} ess0"), mock_config_entry.entry_id
     )
-    assert not device_registry.async_get_device_by_identifier(
+    assert not device_registry.async_get_child_device_by_identifier(
         (DOMAIN, f"{HOSTNAME} meter1"), mock_config_entry.entry_id
     )
+
+
+@pytest.mark.usefixtures("mock_openems_client")
+async def test_component_devices_become_child_devices(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    entity_registry: er.EntityRegistry,
+    mock_config_entry: MockConfigEntry,
+) -> None:
+    """Main devices of former versions are converted, IDs and user settings are kept."""
+    mock_config_entry.add_to_hass(hass)
+    edge_device = device_registry.async_get_or_create(
+        config_entry_id=mock_config_entry.entry_id, identifiers={(DOMAIN, HOSTNAME)}
+    )
+    ess = device_registry.async_get_or_create(
+        config_entry_id=mock_config_entry.entry_id,
+        identifiers={(DOMAIN, f"{HOSTNAME} ess0")},
+        name=f"{HOSTNAME} ess0",
+        model="Speichersystem",
+        via_device_id=edge_device.id,
+    )
+    device_registry.async_update_device(ess.id, name_by_user="Battery")
+    soc = entity_registry.async_get_or_create(
+        Platform.SENSOR,
+        DOMAIN,
+        f"{HOSTNAME}/0/ess0/Soc",
+        config_entry=mock_config_entry,
+        device_id=ess.id,
+        suggested_object_id="fems12345_ess0_soc",
+    )
+    # registered before the last restart
+    device_registry.async_config_entry_unloaded(mock_config_entry.entry_id)
+
+    await setup_integration(hass, mock_config_entry)
+
+    child = device_registry.async_get_child_device_by_identifier(
+        (DOMAIN, f"{HOSTNAME} ess0"), mock_config_entry.entry_id
+    )
+    assert child.id == ess.id
+    assert child.parent_device_id == edge_device.id
+    assert child.name == "ess0 (Speichersystem)"
+    assert child.name_by_user == "Battery"
+    assert entity_registry.async_get(soc.entity_id).device_id == ess.id
+    assert hass.states.get("sensor.fems12345_ess0_soc")
+    # only the edge is a main device
+    assert dr.async_entries_for_config_entry(
+        device_registry, mock_config_entry.entry_id
+    ) == [device_registry.async_get(edge_device.id)]
+
+
+@pytest.mark.usefixtures("mock_openems_client")
+async def test_component_devices_of_disabled_edge_device(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    entity_registry: er.EntityRegistry,
+    mock_config_entry: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Component devices are disabled with the edge device and enabled again with it."""
+    mock_config_entry.add_to_hass(hass)
+    edge_device = device_registry.async_get_or_create(
+        config_entry_id=mock_config_entry.entry_id,
+        identifiers={(DOMAIN, HOSTNAME)},
+        disabled_by=dr.DeviceEntryDisabler.USER,
+    )
+
+    await setup_integration(hass, mock_config_entry)
+
+    identifier = (DOMAIN, f"{HOSTNAME} ess0")
+    ess = device_registry.async_get_child_device_by_identifier(
+        identifier, mock_config_entry.entry_id
+    )
+    assert ess.disabled_by is dr.DeviceEntryDisabler.DEVICE
+    assert not entity_registry.async_get(ESS_SOC)
+    assert "sets disabled_by" not in caplog.text
+
+    device_registry.async_update_device(edge_device.id, disabled_by=None)
+    await hass.async_block_till_done()
+
+    ess = device_registry.async_get_child_device_by_identifier(
+        identifier, mock_config_entry.entry_id
+    )
+    assert ess.disabled_by is None
+    assert entity_registry.async_get(ESS_SOC)
+
+
+@pytest.mark.parametrize(
+    ("alias", "name"),
+    [
+        pytest.param("Speicher", "ess0 (Speicher)", id="alias"),
+        pytest.param(" Speicher ", "ess0 (Speicher)", id="whitespace"),
+        pytest.param("ess0", "ess0", id="same_as_name"),
+        pytest.param("", "ess0", id="empty"),
+        pytest.param(None, "ess0", id="none"),
+    ],
+)
+@pytest.mark.usefixtures("mock_openems_client")
+async def test_component_device_name(
+    hass: HomeAssistant,
+    device_registry: dr.DeviceRegistry,
+    mock_config_entry: MockConfigEntry,
+    edge_config: dict[str, Any],
+    alias: str | None,
+    name: str,
+) -> None:
+    """The name of a component device contains the alias of the component."""
+    edge_config["ess0"]["_PropertyAlias"] = alias
+
+    await setup_integration(hass, mock_config_entry)
+
+    device = device_registry.async_get_child_device_by_identifier(
+        (DOMAIN, f"{HOSTNAME} ess0"), mock_config_entry.entry_id
+    )
+    assert device.name == name
 
 
 @pytest.mark.usefixtures("init_integration")
@@ -598,9 +725,20 @@ async def _remove_device(
     entry: MockConfigEntry,
     identifier: str,
 ) -> dict[str, Any]:
-    device = device_registry.async_get_or_create(
-        config_entry_id=entry.entry_id, identifiers={(DOMAIN, identifier)}
-    )
+    device: dr.AnyDeviceEntry
+    if identifier.startswith(f"{HOSTNAME} "):
+        edge_device = device_registry.async_get_or_create(
+            config_entry_id=entry.entry_id, identifiers={(DOMAIN, HOSTNAME)}
+        )
+        device = device_registry.async_get_or_create_child(
+            config_entry_id=entry.entry_id,
+            identifiers={(DOMAIN, identifier)},
+            parent_device_id=edge_device.id,
+        )
+    else:
+        device = device_registry.async_get_or_create(
+            config_entry_id=entry.entry_id, identifiers={(DOMAIN, identifier)}
+        )
     assert await async_setup_component(hass, "config", {})
     client = await hass_ws_client(hass)
     await client.send_json_auto_id(
@@ -798,6 +936,8 @@ async def test_migrate_v2_joins_component_device_identifiers(
         identifiers={(DOMAIN, HOSTNAME, "ess0")},
         via_device_id=edge_device.id,
     )
+    # registered before the last restart
+    device_registry.async_config_entry_unloaded(entry.entry_id)
 
     await _migrate(hass, entry)
 
@@ -845,13 +985,15 @@ async def test_migrate_v4_moves_component_selection_to_devices(
             identifiers={(DOMAIN, f"{HOSTNAME} {name}")},
             via_device_id=edge_device.id,
         )
+    # registered before the last restart
+    device_registry.async_config_entry_unloaded(entry.entry_id)
 
     await _migrate(hass, entry)
 
     assert entry.unique_id == HOSTNAME
     assert entry.options == ENTRY_OPTIONS
     assert {
-        name: device_registry.async_get_device_by_identifier(
+        name: device_registry.async_get_child_device_by_identifier(
             (DOMAIN, f"{HOSTNAME} {name}"), entry.entry_id
         ).disabled_by
         for name in ("ess0", "meter0", "ctrlDebugLog0")
