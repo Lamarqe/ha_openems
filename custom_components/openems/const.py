@@ -10,7 +10,7 @@ class OpenEMSService(StrEnum):
 
     UPDATE_COMPONENT_CONFIG = "update_component_config"
     WRITE_CHANNEL = "write_channel"
-    GET_SCHEDULE = "get_schedule"
+    GET_ENERGY_SCHEDULE = "get_energy_schedule"
 
 
 class OpenEMSServiceArgument(StrEnum):

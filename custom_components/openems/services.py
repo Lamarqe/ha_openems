@@ -47,7 +47,7 @@ WRITE_CHANNEL_SCHEMA = probatio.Schema(
     }
 )
 
-GET_SCHEDULE_SCHEMA = probatio.Schema(
+GET_ENERGY_SCHEDULE_SCHEMA = probatio.Schema(
     {
         probatio.Required(OpenEMSServiceArgument.CONFIG_ENTRY_ID): cv.string,
         probatio.Optional(OpenEMSServiceArgument.START): cv.datetime,
@@ -147,7 +147,7 @@ async def async_write_channel(call: ServiceCall) -> None:
         ) from err
 
 
-async def async_get_schedule_response(call: ServiceCall) -> ServiceResponse:
+async def async_get_energy_schedule_response(call: ServiceCall) -> ServiceResponse:
     """Return the schedule of the energy scheduler of an edge."""
     entry: OpenEMSConfigEntry | None = call.hass.config_entries.async_get_entry(
         call.data[OpenEMSServiceArgument.CONFIG_ENTRY_ID]
@@ -161,22 +161,26 @@ async def async_get_schedule_response(call: ServiceCall) -> ServiceResponse:
             translation_domain=DOMAIN,
             translation_key="no_loaded_entry",
         )
-    # a time without time zone is local time
-    start = dt_util.as_utc(
-        call.data.get(OpenEMSServiceArgument.START, dt_util.utcnow())
-    )
+    # local time: the edge starts at the beginning of the day in the time zone
+    # of the request, a time without time zone is local time
+    start = dt_util.as_local(call.data.get(OpenEMSServiceArgument.START, dt_util.now()))
     backend = entry.runtime_data.backend
     try:
-        periods = await backend.the_edge.get_schedule(start)
+        periods = await backend.the_edge.get_energy_schedule(start)
     except OpenEMSError as err:
         raise HomeAssistantError(
             translation_domain=DOMAIN,
-            translation_key="get_schedule_failed",
+            translation_key="get_energy_schedule_failed",
             translation_placeholders={"edge": backend.the_edge.hostname},
         ) from err
     return {
         "periods": [
-            {**asdict(period), "time": period.time.isoformat()} for period in periods
+            {
+                **asdict(period),
+                "time": period.time.isoformat(),
+                "duration": int(period.duration.total_seconds()),
+            }
+            for period in periods
         ]
     }
 
@@ -198,8 +202,8 @@ def async_setup_services(hass: HomeAssistant) -> None:
     )
     hass.services.async_register(
         DOMAIN,
-        OpenEMSService.GET_SCHEDULE,
-        async_get_schedule_response,
-        schema=GET_SCHEDULE_SCHEMA,
+        OpenEMSService.GET_ENERGY_SCHEDULE,
+        async_get_energy_schedule_response,
+        schema=GET_ENERGY_SCHEDULE_SCHEMA,
         supports_response=SupportsResponse.ONLY,
     )

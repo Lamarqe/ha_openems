@@ -12,6 +12,7 @@ from custom_components.openems.const import DOMAIN, OpenEMSService
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
+from homeassistant.util import dt as dt_util
 from pytest_homeassistant.common import MockConfigEntry, load_json_object_fixture
 from pytest_homeassistant.test_util.aiohttp import AiohttpClientMocker
 
@@ -377,7 +378,7 @@ def _schedule_config() -> dict[str, Any]:
 
 
 @pytest.mark.parametrize("edge_config", [_schedule_config()], indirect=True)
-async def test_get_schedule(
+async def test_get_energy_schedule(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,
     mock_openems_client: MagicMock,
@@ -399,7 +400,7 @@ async def test_get_schedule(
     connection.set_result("getSchedule", {"data": data})
     response = await hass.services.async_call(
         DOMAIN,
-        OpenEMSService.GET_SCHEDULE,
+        OpenEMSService.GET_ENERGY_SCHEDULE,
         {
             "config_entry_id": init_integration.entry_id,
             "start": "2026-12-23T20:00:00+00:00",
@@ -409,8 +410,12 @@ async def test_get_schedule(
     )
     request = connection.requests[-1]
     assert request.method == "getSchedule"
-    assert request.params == {"from": "2026-12-23T20:00:00Z"}
+    # sent in local time, the edge determines the day in its time zone
+    start = dt_util.as_local(dt_util.parse_datetime("2026-12-23T20:00:00+00:00"))
+    assert request.params == {"from": start.isoformat()}
     first, second = response["periods"]
+    assert first["type"] == "prediction"
+    assert first["duration"] == 900
     assert first["ess_mode"] == "charge_from_grid_50"
     assert first["wallbox_power"] == 11040
     assert first["handlers"]["ctrlEvseSingle0"]["mode_key"] == "surplus"
@@ -419,21 +424,21 @@ async def test_get_schedule(
     assert second["pv_power"] is None
 
 
-async def test_get_schedule_unknown_entry(
+async def test_get_energy_schedule_unknown_entry(
     hass: HomeAssistant, init_integration: MockConfigEntry
 ) -> None:
     """An unknown system is rejected."""
     with pytest.raises(ServiceValidationError):
         await hass.services.async_call(
             DOMAIN,
-            OpenEMSService.GET_SCHEDULE,
+            OpenEMSService.GET_ENERGY_SCHEDULE,
             {"config_entry_id": "nope"},
             blocking=True,
             return_response=True,
         )
 
 
-async def test_get_schedule_failed(
+async def test_get_energy_schedule_failed(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,
     mock_openems_client: MagicMock,
@@ -445,7 +450,7 @@ async def test_get_schedule_failed(
     with pytest.raises(HomeAssistantError):
         await hass.services.async_call(
             DOMAIN,
-            OpenEMSService.GET_SCHEDULE,
+            OpenEMSService.GET_ENERGY_SCHEDULE,
             {"config_entry_id": init_integration.entry_id},
             blocking=True,
             return_response=True,

@@ -1816,8 +1816,8 @@
     "migration_duplicate": {
       "message": "Das FEMS {hostname} ist bereits in {title} eingerichtet. Entferne einen der beiden Einträge, um die Migration abzuschließen."
     },
-    "get_schedule_failed": {
-      "message": "Der Fahrplan von {edge} konnte nicht gelesen werden."
+    "get_energy_schedule_failed": {
+      "message": "Der Energie-Fahrplan von {edge} konnte nicht gelesen werden."
     },
     "no_loaded_entry": {
       "message": "Das gewählte OpenEMS-System ist nicht geladen."
@@ -1870,8 +1870,8 @@
         }
       }
     },
-    "get_schedule": {
-      "name": "Fahrplan abrufen",
+    "get_energy_schedule": {
+      "name": "Energie-Fahrplan abrufen",
       "description": "Liefert den Fahrplan des Energieplaners: Verlauf des Tages sowie vorhergesagte Leistungen, Speichermodus und Preise.",
       "fields": {
         "config_entry_id": {

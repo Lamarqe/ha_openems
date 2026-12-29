@@ -46,7 +46,7 @@ write_channel:
           mode: box
           unit_of_measurement: seconds
 
-get_schedule:
+get_energy_schedule:
   fields:
     config_entry_id:
       required: true
