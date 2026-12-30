@@ -204,14 +204,14 @@
         "name": "Mode",
         "state": {
           "automatic": "Automatic",
-          "force": "Fast",
+          "force": "Fast charging",
           "manual": "Manual",
           "manual_off": "Off",
           "manual_on": "On",
-          "minimum": "Minimal",
+          "minimum": "PV surplus with guaranteed charge",
           "off": "Off",
-          "surplus": "PV",
-          "zero": "Off"
+          "surplus": "PV surplus",
+          "zero": "No charge"
         }
       },
       "phase_switching": {
@@ -257,10 +257,10 @@
       "actual_mode": {
         "name": "Actual mode",
         "state": {
-          "force": "Force",
-          "minimum": "Minimum",
-          "surplus": "Surplus",
-          "zero": "Zero"
+          "force": "Fast charging",
+          "minimum": "PV surplus with guaranteed charge",
+          "surplus": "PV surplus",
+          "zero": "No charge"
         }
       },
       "actual_power": {
@@ -1802,14 +1802,14 @@
     "mode": {
       "options": {
         "automatic": "Automatic",
-        "force": "Fast",
+        "force": "Fast charging",
         "manual": "Manual",
         "manual_off": "Off",
         "manual_on": "On",
-        "minimum": "Minimal",
+        "minimum": "PV surplus with guaranteed charge",
         "off": "Off",
-        "surplus": "PV",
-        "zero": "Off"
+        "surplus": "PV surplus",
+        "zero": "No charge"
       }
     },
     "phase_switching": {
