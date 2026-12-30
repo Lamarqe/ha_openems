@@ -18,7 +18,7 @@ repos:
         exclude_types: [csv, json, html]
         exclude: ^tests/fixtures/|homeassistant/generated/|tests/components/.*/snapshots/|^openems_templates\.yaml$|^battery_diagnosis_dashboard_.*\.yaml$
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.24.1
+    rev: v1.33.1
     hooks:
       - id: zizmor
         args:
