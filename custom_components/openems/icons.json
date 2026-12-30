@@ -157,6 +157,9 @@
     },
     "write_channel": {
       "service": "mdi:pencil"
+    },
+    "get_energy_schedule": {
+      "service": "mdi:calendar-clock"
     }
   }
 }
