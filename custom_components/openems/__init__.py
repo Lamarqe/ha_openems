@@ -2,7 +2,9 @@
 
 import asyncio
 from functools import partial
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from openems_client.client import OpenEMSClient
@@ -16,6 +18,8 @@ from openems_client.exceptions import (
 from openems_client.helpers import base_hostname, edge_identifier
 from openems_client.openems import CONFIG, OpenEMSBackend, OpenEMSComponent
 
+from homeassistant.components.frontend import add_extra_js_url
+from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_HOST, CONF_TYPE, EVENT_HOMEASSISTANT_STOP, Platform
 from homeassistant.core import Event, HomeAssistant, callback
@@ -55,6 +59,10 @@ CONF_COMPONENTS = "components"
 
 _LOGGER = logging.getLogger(__name__)
 
+# dashboard cards, served and loaded by the integration
+_CARDS_URL = f"/{c.DOMAIN}/openems-cards.js"
+_CARDS_PATH = Path(__file__).parent / "frontend" / "openems-cards.js"
+
 # seconds between checks of a cached edge configuration which failed
 _CHECK_RETRY_INTERVAL = 60
 
@@ -74,7 +82,19 @@ _PLATFORMS: list[Platform] = [
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Set up the OpenEMS integration."""
     async_setup_services(hass)
+    await _async_register_cards(hass)
     return True
+
+
+async def _async_register_cards(hass: HomeAssistant) -> None:
+    """Serve the dashboard cards and load them in the frontend."""
+    await hass.http.async_register_static_paths(
+        [StaticPathConfig(_CARDS_URL, str(_CARDS_PATH), cache_headers=True)]
+    )
+    # the hash makes browsers load the file again when it has changed
+    content = await hass.async_add_executor_job(_CARDS_PATH.read_bytes)
+    content_hash = hashlib.sha256(content).hexdigest()[:12]
+    add_extra_js_url(hass, f"{_CARDS_URL}?v={content_hash}")
 
 
 async def async_setup_entry(

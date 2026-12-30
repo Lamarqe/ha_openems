@@ -131,19 +131,19 @@
         },
         "number": {
             "automatic_force_on_soc": {
-                "name": "Automatic force on SoC"
+                "name": "SoC for switch-on command"
             },
             "automatic_force_on_surplus_power": {
-                "name": "Automatic force on surplus power"
+                "name": "Surplus for switch-on command"
             },
             "automatic_lock_grid_buy_power": {
-                "name": "Automatic lock grid buy power"
+                "name": "Grid buy for lock"
             },
             "automatic_lock_soc": {
-                "name": "Automatic lock SoC"
+                "name": "SoC for lock"
             },
             "automatic_recommendation_surplus_power": {
-                "name": "Automatic recommendation surplus power"
+                "name": "Surplus for switch-on recommendation"
             },
             "default_charge_min_power": {
                 "name": "Default charge min power"
@@ -156,6 +156,9 @@
             },
             "manual_energy_session_limit": {
                 "name": "Manual energy session limit"
+            },
+            "min_time": {
+                "name": "Min time"
             },
             "minimum_switching_time": {
                 "name": "Minimum switching time"
@@ -173,6 +176,7 @@
                 }
             },
             "default_level": {
+                "name": "Default level",
                 "state": {
                     "level_1": "Level 1",
                     "level_2": "Level 2",
@@ -711,7 +715,7 @@
                 }
             },
             "energy_session": {
-                "name": "Energy session"
+                "name": "Charged energy"
             },
             "ess_active_power": {
                 "name": "ESS active power"
@@ -1234,10 +1238,10 @@
                 }
             },
             "session_energy": {
-                "name": "Session energy"
+                "name": "Charged energy"
             },
             "set_charge_power_limit": {
-                "name": "Set charge power limit"
+                "name": "Charge limit"
             },
             "soc": {
                 "name": "SoC"
@@ -1361,8 +1365,8 @@
                     "charging_with_ventilation_required_d": "Charging with ventilation required (D)",
                     "default_energy-efficient_operation": "Normal",
                     "error": "Error",
-                    "error_communication_problem_e": "Error \u2013 communication problem (E)",
-                    "error_serious_fault_f": "Error \u2013 serious fault (F)",
+                    "error_communication_problem_e": "Error – communication problem (E)",
+                    "error_serious_fault_f": "Error – serious fault (F)",
                     "force_all_possible_consumption_of_the_heat_pump": "Switch-on command",
                     "no_vehicle_connected_a": "No vehicle connected (A)",
                     "not_ready_for_charging": "Not ready for charging",
@@ -1388,7 +1392,7 @@
                 }
             },
             "target_minute": {
-                "name": "Target minute"
+                "name": "End of the limited charge"
             },
             "ups_std_volt_type": {
                 "state": {
@@ -1638,13 +1642,13 @@
         },
         "switch": {
             "automatic_force_on_ctrl_enabled": {
-                "name": "Automatic force on controller enabled"
+                "name": "Switch-on command enabled"
             },
             "automatic_lock_ctrl_enabled": {
-                "name": "Automatic lock controller enabled"
+                "name": "Lock enabled"
             },
             "automatic_recommendation_ctrl_enabled": {
-                "name": "Automatic recommendation controller enabled"
+                "name": "Switch-on recommendation enabled"
             },
             "enabled_charging": {
                 "name": "Enabled charging"
@@ -1663,6 +1667,9 @@
             }
         },
         "time": {
+            "end_time": {
+                "name": "End time"
+            },
             "manual_target_time": {
                 "name": "Manual target time"
             }

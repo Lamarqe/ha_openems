@@ -191,7 +191,7 @@
     'state': 'delay_charge_part_is_disabled',
   })
 # ---
-# name: test_entities[sensor.fems12345_ctrlgridoptimizedcharge0_target_minute-entry]
+# name: test_entities[sensor.fems12345_ctrlgridoptimizedcharge0_end_of_the_limited_charge-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -207,7 +207,7 @@
     'disabled_by': None,
     'domain': 'sensor',
     'entity_category': None,
-    'entity_id': 'sensor.fems12345_ctrlgridoptimizedcharge0_target_minute',
+    'entity_id': 'sensor.fems12345_ctrlgridoptimizedcharge0_end_of_the_limited_charge',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -215,12 +215,12 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Target minute',
+    'object_id_base': 'End of the limited charge',
     'options': dict({
     }),
     'original_device_class': None,
     'original_icon': None,
-    'original_name': 'Target minute',
+    'original_name': 'End of the limited charge',
     'platform': 'openems',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -230,14 +230,14 @@
     'unit_of_measurement': None,
   })
 # ---
-# name: test_entities[sensor.fems12345_ctrlgridoptimizedcharge0_target_minute-state]
+# name: test_entities[sensor.fems12345_ctrlgridoptimizedcharge0_end_of_the_limited_charge-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 ctrlGridOptimizedCharge0 Target minute',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 ctrlGridOptimizedCharge0 End of the limited charge',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.MEASUREMENT: 'measurement'>,
     }),
     'context': <ANY>,
-    'entity_id': 'sensor.fems12345_ctrlgridoptimizedcharge0_target_minute',
+    'entity_id': 'sensor.fems12345_ctrlgridoptimizedcharge0_end_of_the_limited_charge',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
@@ -473,7 +473,7 @@
     'state': '0',
   })
 # ---
-# name: test_entities[sensor.fems12345_evcs0_energy_session-entry]
+# name: test_entities[sensor.fems12345_evcs0_charged_energy-entry]
   EntityRegistryEntrySnapshot({
     'aliases': list([
       None,
@@ -489,7 +489,7 @@
     'disabled_by': None,
     'domain': 'sensor',
     'entity_category': None,
-    'entity_id': 'sensor.fems12345_evcs0_energy_session',
+    'entity_id': 'sensor.fems12345_evcs0_charged_energy',
     'has_entity_name': True,
     'hidden_by': None,
     'icon': None,
@@ -497,7 +497,7 @@
     'labels': set({
     }),
     'name': None,
-    'object_id_base': 'Energy session',
+    'object_id_base': 'Charged energy',
     'options': dict({
       'sensor': dict({
         'suggested_display_precision': 0,
@@ -505,7 +505,7 @@
     }),
     'original_device_class': <SensorDeviceClass.ENERGY: 'energy'>,
     'original_icon': None,
-    'original_name': 'Energy session',
+    'original_name': 'Charged energy',
     'platform': 'openems',
     'previous_unique_id': None,
     'suggested_object_id': None,
@@ -515,16 +515,16 @@
     'unit_of_measurement': 'Wh',
   })
 # ---
-# name: test_entities[sensor.fems12345_evcs0_energy_session-state]
+# name: test_entities[sensor.fems12345_evcs0_charged_energy-state]
   StateSnapshot({
     'attributes': ReadOnlyDict({
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'energy',
-      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 evcs0 Energy session',
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'fems12345 evcs0 Charged energy',
       <SensorEntityCapabilityAttribute.STATE_CLASS: 'state_class'>: <SensorStateClass.TOTAL_INCREASING: 'total_increasing'>,
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: 'Wh',
     }),
     'context': <ANY>,
-    'entity_id': 'sensor.fems12345_evcs0_energy_session',
+    'entity_id': 'sensor.fems12345_evcs0_charged_energy',
     'last_changed': <ANY>,
     'last_reported': <ANY>,
     'last_updated': <ANY>,
