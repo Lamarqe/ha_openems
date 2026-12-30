@@ -21,7 +21,6 @@ class OpenEMSServiceArgument(StrEnum):
     VALUE = "value"
     UPDATE_CYCLE = "update_cycle"
     TIMEOUT = "timeout"
-    CONFIG_ENTRY_ID = "config_entry_id"
     START = "start"
 
 

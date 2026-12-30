@@ -1731,9 +1731,6 @@
         },
         "get_energy_schedule_failed": {
             "message": "Reading the energy schedule of {edge} failed."
-        },
-        "no_loaded_entry": {
-            "message": "The selected OpenEMS system is not loaded."
         }
     },
     "issues": {

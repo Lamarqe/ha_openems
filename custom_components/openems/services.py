@@ -8,8 +8,7 @@ from openems_client.exceptions import OpenEMSError
 from openems_client.openems import OpenEMSComponent, OpenEMSProperty
 import probatio
 
-from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import ATTR_DEVICE_ID
+from homeassistant.const import ATTR_CONFIG_ENTRY_ID, ATTR_DEVICE_ID
 from homeassistant.core import (
     HomeAssistant,
     ServiceCall,
@@ -18,7 +17,7 @@ from homeassistant.core import (
     callback,
 )
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, service
 from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN, OpenEMSService, OpenEMSServiceArgument
@@ -49,7 +48,7 @@ WRITE_CHANNEL_SCHEMA = probatio.Schema(
 
 GET_ENERGY_SCHEDULE_SCHEMA = probatio.Schema(
     {
-        probatio.Required(OpenEMSServiceArgument.CONFIG_ENTRY_ID): cv.string,
+        probatio.Required(ATTR_CONFIG_ENTRY_ID): cv.string,
         probatio.Optional(OpenEMSServiceArgument.START): cv.datetime,
     }
 )
@@ -149,18 +148,9 @@ async def async_write_channel(call: ServiceCall) -> None:
 
 async def async_get_energy_schedule_response(call: ServiceCall) -> ServiceResponse:
     """Return the schedule of the energy scheduler of an edge."""
-    entry: OpenEMSConfigEntry | None = call.hass.config_entries.async_get_entry(
-        call.data[OpenEMSServiceArgument.CONFIG_ENTRY_ID]
+    entry: OpenEMSConfigEntry = service.async_get_config_entry(
+        call.hass, DOMAIN, call.data[ATTR_CONFIG_ENTRY_ID]
     )
-    if (
-        entry is None
-        or entry.domain != DOMAIN
-        or entry.state is not ConfigEntryState.LOADED
-    ):
-        raise ServiceValidationError(
-            translation_domain=DOMAIN,
-            translation_key="no_loaded_entry",
-        )
     # local time: the edge starts at the beginning of the day in the time zone
     # of the request, a time without time zone is local time
     start = dt_util.as_local(call.data.get(OpenEMSServiceArgument.START, dt_util.now()))

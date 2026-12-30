@@ -277,6 +277,48 @@ Property names are the component configuration names (e.g. `chargeMode`) or chan
 
 In the automation editor, the same is available as device action "Update component configuration", which offers one field per property of the selected component.
 
+### Read the energy schedule
+
+Use the action **openems.get_energy_schedule** to read the schedule of the energy scheduler, as shown in the OpenEMS UI:
+
+```yaml
+action: openems.get_energy_schedule
+data:
+  config_entry_id: <ID of the OpenEMS entry>
+response_variable: schedule
+```
+
+<table>
+  <tr><th>Parameter</th><th>Meaning</th><th>Default value</th></tr>
+  <tr><td>config_entry_id</td><td>The OpenEMS system</td><td></td></tr>
+  <tr><td>start</td><td>The schedule starts at the beginning of this day and ends with the day 24 hours after this time. By default, it covers today and tomorrow.</td><td>now</td></tr>
+</table>
+
+`schedule.periods` lists the measured periods up to now, followed by the predicted ones. Unknown values are `null`. Each period has these fields:
+
+<table>
+  <tr><th>Field</th><th>Meaning</th></tr>
+  <tr><td>time</td><td>Start of the period in UTC</td></tr>
+  <tr><td>type</td><td><code>history</code> or <code>prediction</code></td></tr>
+  <tr><td>duration</td><td>Length in seconds: 300 for the history, 900 for predictions</td></tr>
+  <tr><td>pv_power, consumption_power, unmanaged_consumption_power, grid_power, wallbox_power</td><td>Power in W. The unmanaged consumption excludes the consumers controlled by the scheduler, e.g. a wallbox.</td></tr>
+  <tr><td>ess_discharge_power</td><td>Power of the battery in W, positive while discharging</td></tr>
+  <tr><td>ess_soc</td><td>State of charge of the battery in %</td></tr>
+  <tr><td>ess_mode</td><td>Mode of the battery, e.g. <code>balancing</code> or <code>delay_discharge</code></td></tr>
+  <tr><td>grid_buy_price, grid_sell_price</td><td>Price per kWh</td></tr>
+  <tr><td>handlers</td><td>The plan of each controller by component ID, e.g. <code>ctrlEvseSingle0</code>: <code>mode</code> (number), <code>mode_key</code> (name of the mode if known, e.g. <code>surplus</code> for a wallbox), <code>factory_id</code> and <code>managed_consumption</code> (power in W)</td></tr>
+</table>
+
+As `time` is in UTC, convert it to local time in templates. This example returns the local start time of the cheapest predicted period:
+
+```jinja
+{% set cheapest = schedule.periods
+  | selectattr("type", "eq", "prediction")
+  | rejectattr("grid_buy_price", "none")
+  | min(attribute="grid_buy_price") %}
+{{ (cheapest.time | as_datetime | as_local).strftime("%H:%M") }}
+```
+
 ## Installation
 
 For installation, select "Fenecon FEMS & OpenEMS" integration directly from the home assistant marketplace.
@@ -331,21 +373,6 @@ The list of components and channels is read from the backend once and then cache
 In case the connection details shall be adjusted, select the 3 dots next to the config entry and select **Reconfigure** from the resulting menu. This will bring up the main config dialog and allow you to make all necessary changes. After a reconfiguration, the components and channels are read again as well.
 
 <img src="screenshots/reload_reconfigure.jpg" width="600"/>
-
-## Schedule
-
-The action **openems.get_energy_schedule** returns the schedule of the energy scheduler, as shown in the OpenEMS UI:
-
-```yaml
-action: openems.get_energy_schedule
-data:
-  config_entry_id: <ID of the OpenEMS entry>
-response_variable: schedule
-```
-
-`schedule.periods` lists the history of the day and the predictions with `time`, `type` (`history` or `prediction`), `duration` (seconds: 300 for the history, 900 for predictions), `pv_power`, `consumption_power`, `grid_power`, `ess_discharge_power`, `ess_soc`, `wallbox_power`, `grid_buy_price` (per kWh) and `ess_mode`.
-
-`handlers` lists the plan of each controller with `mode_key`, the name of its mode (e.g. `surplus` for a wallbox).
 
 [license-shield]: https://img.shields.io/github/license/Lamarqe/ha_openems.svg?style=for-the-badge
 [release]: https://github.com/Lamarqe/ha_openems/releases

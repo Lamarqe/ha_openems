@@ -1675,6 +1675,9 @@
     "cannot_read_configuration": {
       "message": "Cannot read the configuration of {host}."
     },
+    "get_energy_schedule_failed": {
+      "message": "Reading the energy schedule of {edge} failed."
+    },
     "hostname_changed": {
       "message": "The edge reports the hostname {new_hostname} instead of {hostname}. Devices and entities are identified by the hostname: change it back and reload the integration, or remove the integration entry and add the system again, which creates new devices and entities."
     },
@@ -1728,12 +1731,6 @@
     },
     "write_failed": {
       "message": "Failed to write the value of {entity_id}."
-    },
-    "get_energy_schedule_failed": {
-      "message": "Reading the energy schedule of {edge} failed."
-    },
-    "no_loaded_entry": {
-      "message": "The selected OpenEMS system is not loaded."
     }
   },
   "issues": {
@@ -1830,6 +1827,20 @@
     }
   },
   "services": {
+    "get_energy_schedule": {
+      "description": "Returns the schedule of the energy scheduler: history of the day and predicted power, battery mode and prices.",
+      "fields": {
+        "config_entry_id": {
+          "description": "The OpenEMS system to read from.",
+          "name": "System"
+        },
+        "start": {
+          "description": "Start of the schedule. Defaults to now. The history of that day is included.",
+          "name": "Start"
+        }
+      },
+      "name": "Get energy schedule"
+    },
     "update_component_config": {
       "description": "Changes properties of OpenEMS components. All properties of a component are sent in a single updateComponentConfig request. Number limits are not checked.",
       "fields": {
@@ -1869,20 +1880,6 @@
         }
       },
       "name": "Write channel"
-    },
-    "get_energy_schedule": {
-      "name": "Get energy schedule",
-      "description": "Returns the schedule of the energy scheduler: history of the day and predicted power, battery mode and prices.",
-      "fields": {
-        "config_entry_id": {
-          "name": "System",
-          "description": "The OpenEMS system to read from."
-        },
-        "start": {
-          "name": "Start",
-          "description": "Start of the schedule. Defaults to now. The history of that day is included."
-        }
-      }
     }
   }
 }

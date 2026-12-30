@@ -1818,9 +1818,6 @@
     },
     "get_energy_schedule_failed": {
       "message": "Der Energie-Fahrplan von {edge} konnte nicht gelesen werden."
-    },
-    "no_loaded_entry": {
-      "message": "Das gewählte OpenEMS-System ist nicht geladen."
     }
   },
   "issues": {
