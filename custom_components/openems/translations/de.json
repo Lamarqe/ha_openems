@@ -140,7 +140,7 @@
         "name": "Energielimit Ladevorgang"
       },
       "force_charge_min_power": {
-        "name": "Ladeleistung bei erzwungener Beladung"
+        "name": "Zwangsladung minimale Ladeleistung"
       },
       "manual_energy_session_limit": {
         "name": "Manuelles Energielimit Ladevorgang"
@@ -160,7 +160,7 @@
         "name": "Lademodus",
         "state": {
           "excess_power": "Überschuss",
-          "force_charge": "Erzwungene Beladung"
+          "force_charge": "Zielwert"
         }
       },
       "default_level": {
@@ -1682,7 +1682,7 @@
     "charge_mode": {
       "options": {
         "excess_power": "Überschuss",
-        "force_charge": "Erzwungene Beladung"
+        "force_charge": "Zielwert"
       }
     },
     "connection_type": {
