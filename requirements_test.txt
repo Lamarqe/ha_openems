@@ -1,3 +1,4 @@
+home-assistant-frontend
 openems-client==0.22.1
 pytest
 pytest-asyncio
