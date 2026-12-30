@@ -11,6 +11,7 @@ This document describes how the OpenEMS integration (`custom_components/openems`
 | `const.py` | HA-only constants (`DOMAIN`, `ATTR_*`, config flow keys). |
 | `<platform>.py` | One module per HA platform (`sensor`, `binary_sensor`, `number`, `select`, `switch`, `time`, `update`, `button`). |
 | `entity.py` | `OpenEMSChannelEntity`, the base class of the channel based entities: unique ID, device, availability, channel listener. |
+| `frontend/openems-cards.js` | Dashboard cards, plain JavaScript without a build step. `async_setup` serves the file and loads it in the frontend. The cards find entities by device and `translation_key`, never by entity ID, and only compose built-in cards. Their texts are entity names and Home Assistant translations, only the card names are translated in the file. Renaming a channel key therefore requires a change here (checked by `test_frontend.py`). |
 | `config_flow.py`, `services.py`, `device_action.py`, `diagnostics.py` | Remaining HA integration surfaces. |
 
 The protocol implementation lives in the [`openems-client`](https://github.com/Lamarqe/openems-client) library (`openems_client`), which has no HA dependencies:

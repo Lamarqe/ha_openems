@@ -119,19 +119,19 @@
     },
     "number": {
       "automatic_force_on_soc": {
-        "name": "Automatik Zwangseinschaltung Ladezustand"
+        "name": "Ladezustand für Einschaltbefehl"
       },
       "automatic_force_on_surplus_power": {
-        "name": "Automatik Zwangseinschaltung Überschussleistung"
+        "name": "Überschuss für Einschaltbefehl"
       },
       "automatic_lock_grid_buy_power": {
-        "name": "Automatik Sperre Netzbezugsleistung"
+        "name": "Netzbezug für Sperre"
       },
       "automatic_lock_soc": {
-        "name": "Automatik Sperre Ladezustand"
+        "name": "Ladezustand für Sperre"
       },
       "automatic_recommendation_surplus_power": {
-        "name": "Automatik Empfehlung Überschussleistung"
+        "name": "Überschuss für Einschaltempfehlung"
       },
       "default_charge_min_power": {
         "name": "Standard minimale Ladeleistung"
@@ -144,6 +144,9 @@
       },
       "manual_energy_session_limit": {
         "name": "Manuelles Energielimit Ladevorgang"
+      },
+      "min_time": {
+        "name": "Mindestlaufzeit"
       },
       "minimum_switching_time": {
         "name": "Minimale Schaltzeit"
@@ -161,6 +164,7 @@
         }
       },
       "default_level": {
+        "name": "Level",
         "state": {
           "level_1": "Level 1",
           "level_2": "Level 2",
@@ -699,7 +703,7 @@
         }
       },
       "energy_session": {
-        "name": "Energie Ladevorgang"
+        "name": "Geladene Energie"
       },
       "ess_active_power": {
         "name": "Speicher Wirkleistung"
@@ -1222,10 +1226,10 @@
         }
       },
       "session_energy": {
-        "name": "Energie Ladevorgang"
+        "name": "Geladene Energie"
       },
       "set_charge_power_limit": {
-        "name": "Vorgegebene Ladeleistungsgrenze"
+        "name": "Ladevorgabe"
       },
       "soc": {
         "name": "Ladezustand"
@@ -1376,7 +1380,7 @@
         }
       },
       "target_minute": {
-        "name": "Zielminute"
+        "name": "Endzeitpunkt der beschränkten Beladung"
       },
       "ups_std_volt_type": {
         "state": {
@@ -1626,13 +1630,13 @@
     },
     "switch": {
       "automatic_force_on_ctrl_enabled": {
-        "name": "Automatik Zwangseinschaltung aktiviert"
+        "name": "Einschaltbefehl aktiviert"
       },
       "automatic_lock_ctrl_enabled": {
-        "name": "Automatik Sperre aktiviert"
+        "name": "Sperre aktiviert"
       },
       "automatic_recommendation_ctrl_enabled": {
-        "name": "Automatik Empfehlung aktiviert"
+        "name": "Einschaltempfehlung aktiviert"
       },
       "enabled_charging": {
         "name": "Laden aktiviert"
@@ -1651,6 +1655,9 @@
       }
     },
     "time": {
+      "end_time": {
+        "name": "Endzeit"
+      },
       "manual_target_time": {
         "name": "Manuelle Zielzeit"
       }

@@ -15,7 +15,7 @@ Home Assistant integration that interfaces Fenecon FEMS and OpenEMS systems.
   - [Components](https://openems.github.io/openems.io/openems/latest/coreconcepts.html#_openems_component) are made available as Home Assistant service devices.
   - [Channels](https://openems.github.io/openems.io/openems/latest/coreconcepts.html#_channel) are made available as entities.\
      <img src="screenshots/config_entry.jpg" width="600"/>
-- Pre-configured UI cards for Storage, Charging Station and Optimized Charges apps. These cards are equal in the offered functionality as the regular Fenecon/OpenEMS built-in UI components.
+- UI cards for the charging station, grid optimized charge, emergency reserve, heating element and heat pump apps, included in the integration. These cards are equal in the offered functionality as the regular Fenecon/OpenEMS built-in UI components.
 - Works with Fenecon and OpenEMS single and multi-edge systems.
 - Advanced configuration options to support non-standard connection types.
 - FEMS update discovery and installation option
@@ -69,124 +69,95 @@ Use the following entities to configure the Power Flow card plus:
   <tr><td>Home</td><td></td><td>_sum</td><td>ConsumptionActivePower</td></tr>
 </table>
 
-### Apps (template UI cards)
+### Apps (UI cards)
 
-To use the template cards, do the following:
+The integration includes a dashboard card for each of the apps below. No other custom cards and no dashboard resources are required. After installing or updating the integration, restart Home Assistant and reload the browser page.
 
-1. The template cards depend on the following prerequisites (Please install via the marketplace):
-   - [Decluttering card](https://github.com/custom-cards/decluttering-card)
-   - [Config template card](https://github.com/iantrich/config-template-card)
-   - [Button card](https://github.com/custom-cards/button-card)
-   - [Template entity row](https://github.com/Lint-Free-Technology/lovelace-template-entity-row) -> THIS IS A FORK, NOT THE DEFAULT REPO!!!
-2. Navigate to the dashboard in which you want to use the card
-3. Select edit mode (pencil on the top right corner)
-4. From the 3-dots menu in the top right corner, select "raw editor"
-5. Paste the full contents of [openems_templates.yaml](openems_templates.yaml) before the dashboard contents
-6. Go back to regular edit mode
-7. add a new user-defined card, using yaml.
+To add a card, edit the dashboard, select **Add card** and search for "OpenEMS". Then select the devices in the card configuration. The lists only offer devices which match the card.
 
-#### EV Charging
+The cards need the default entities of the components. If an entity is disabled or not available, the card shows its key.
 
-**Sample Card config**
+#### EV Charging (EVCS)
 
-```
-type: custom:decluttering-card
-template: evcs_template
-variables:
-  - system: fems12345
-  - evcs_id: 0
-  - ctrlevcs_id: 0
+For charging stations controlled by a `ctrlEvcs*` component.
+
+```yaml
+type: custom:openems-evcs-card
+evcs_device: <device ID>
+controller_device: <device ID>
 ```
 
-**Card variables**
+- `evcs_device`: the charging station, e.g. `fems12345 evcs0`
+- `controller_device`: the charging controller, e.g. `fems12345 ctrlEvcs0`
 
-- `system`: Set to your FEMS/OpenEMS system name
-- `evcs_id`: Set to your EVCS AppID. Eg `0` if your EVCS component is called `evcs0`. Default value: 0
-- `ctrlevcs_id`: Set to your CtrlEVCS AppID. Eg `1` if your EVCS component is called `ctrlEvcs1`. Default value: 0
+<img src="screenshots/card_evcs.png" width="400"/>
 
-**Card screenshot** (German version)\
-![image](screenshots/evcs.jpg)
+#### EV Charging (EVSE)
+
+For charging stations controlled by a `ctrlEvseSingle*` component.
+
+```yaml
+type: custom:openems-evse-card
+evcs_device: <device ID>
+controller_device: <device ID>
+```
+
+- `evcs_device`: the charging station, e.g. `fems12345 evcs0`
+- `controller_device`: the charging controller, e.g. `fems12345 ctrlEvseSingle0`
+
+<img src="screenshots/card_evse.png" width="400"/>
 
 #### Grid Optimized Charge
 
-**Sample Card config**
+Status, mode, risk level and target time of the grid optimized charge.
 
-```
-type: custom:decluttering-card
-template: optchrg_template
-variables:
-  - system: fems12345
-  - ctrlgridoptimizedcharge_id: 0
+```yaml
+type: custom:openems-grid-optimized-charge-card
+device: <device ID>
 ```
 
-**Card variables**
+- `device`: the app, e.g. `fems12345 ctrlGridOptimizedCharge0`
 
-- `system`: Set to your FEMS/OpenEMS system name
-- `ctrlgridoptimizedcharge_id`: Set to your grid optimized charge AppID. Eg `5` if your optchrg component is called `ctrlGridOptimizedCharge5`. Default value: 0
-
-**Card screenshot** (German version)\
-_Note: unapplicable options are automatically hidden and thus not visible in the screenshot_
-![image](screenshots/gridoptimizedcharge.jpg)
+<img src="screenshots/card_grid_optimized_charge.png" width="400"/>
 
 #### Emergency Capacity Reserve
 
-**Sample Card config**
+Settings of the reserve. The switch to charge the storage from the grid is shown if the system has it.
 
-```
-type: custom:decluttering-card
-template: ess_template
-variables:
-  - system: fems12345
-  - ctrlemergencycapacityreserve_id: 0
+```yaml
+type: custom:openems-emergency-reserve-card
+device: <device ID>
 ```
 
-**Card variables**
+- `device`: the app, e.g. `fems12345 ctrlEmergencyCapacityReserve0`
 
-- `system`: Set to your FEMS/OpenEMS system name
-- `ctrlemergencycapacityreserve_id`: Set to your emergency capacity AppID. Eg `0` if the component is called `ctrlEmergencyCapacityReserve0`. Default value: 0
-
-**Card screenshot** (German version)\
-![image](screenshots/ess.jpg)
+<img src="screenshots/card_emergency_reserve.png" width="400"/>
 
 #### Heating Element
 
-**Sample Card config**
+Status, mode, level and times of a heating element.
 
-```
-type: custom:decluttering-card
-template: heating_template
-variables:
-  - system: fems12345
-  - ctrlioheatingelement_id: 0
+```yaml
+type: custom:openems-heating-element-card
+device: <device ID>
 ```
 
-**Card variables**
+- `device`: the app, e.g. `fems12345 ctrlIoHeatingElement0`
 
-- `system`: Set to your FEMS/OpenEMS system name
-- `ctrlioheatingelement_id`: Set to your heating element AppID. Eg `0` if the component is called `ctrlioheatingelement0`. Default value: 0
-
-**Card screenshot** (German version)\
-![image](screenshots/heatingelement.png)
+<img src="screenshots/card_heating_element.png" width="400"/>
 
 #### SG-Ready Heat Pump
 
-**Sample Card config**
+Status, mode and switching thresholds of the heat pump.
 
-```
-type: custom:decluttering-card
-template: heatpump_template
-variables:
-  - system: fems12345
-  - ctrlioheatpump_id: 0
+```yaml
+type: custom:openems-heat-pump-card
+device: <device ID>
 ```
 
-**Card variables**
+- `device`: the app, e.g. `fems12345 ctrlIoHeatPump0`
 
-- `system`: Set to your FEMS/OpenEMS system name
-- `ctrlioheatpump_id`: Set to your heat pump AppID. Eg `0` if the component is called `ctrlIoHeatPump0`. Default value: 0
-
-**Card screenshot** (German version)\
-![image](screenshots/heatpump.jpg)
+<img src="screenshots/card_heat_pump.png" width="400"/>
 
 ### Detailed battery diagnosis dashboard (component: battery\*)
 
