@@ -27,38 +27,37 @@
 
   "minimumReleaseAge": "7 days",
   "prConcurrentLimit": 0,
-  "prHourlyLimit": 2,
-  "schedule": ["before 6am"],
+  "prHourlyLimit": 0,
+  "schedule": ["* 0-5 15 * *"],
+  "updateNotScheduled": false,
+  "separateMajorMinor": false,
 
   "semanticCommits": "disabled",
   "commitMessageAction": "Update",
   "commitMessageTopic": "{{depName}}",
   "commitMessageExtra": "to {{newVersion}}",
 
+  "labels": ["dependency"],
+
   "automerge": false,
 
-  "dependencyDashboard": false,
+  "dependencyDashboard": { "enabled": false },
 
   "packageRules": [
     {
-      "description": "Own libraries (no cooldown). The manifest and requirements_test.txt pins are updated in the same PR.",
-      "matchPackageNames": ["jsonrpc-websocket", "openems-client"],
-      "minimumReleaseAge": null,
-      "labels": ["dependency"]
+      "description": "Default group for everything not matched by a later rule",
+      "matchPackageNames": ["*"],
+      "groupName": "dev tools"
     },
     {
-      "matchPackageNames": ["jsonrpc-websocket"],
-      "groupName": "jsonrpc-websocket"
-    },
-    {
-      "matchPackageNames": ["openems-client"],
-      "groupName": "openems-client"
+      "description": "GitHub Actions used in our workflows",
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions"
     },
     {
       "description": "Home Assistant and its test plugin are released together and must stay on the same version",
       "matchPackageNames": ["homeassistant", "pytest-homeassistant"],
-      "groupName": "Home Assistant",
-      "labels": ["dependency"]
+      "groupName": "Home Assistant"
     },
     {
       "description": "Pinned to the version the Home Assistant release uses (see the link in requirements_core_min.txt); update it by hand with homeassistant",
@@ -66,31 +65,9 @@
       "enabled": false
     },
     {
-      "description": "Keep each pre-commit hook and its pip pin in requirements_lint.txt on the same version",
-      "matchPackageNames": ["ruff", "astral-sh/ruff-pre-commit"],
-      "groupName": "ruff",
-      "labels": ["dependency"]
-    },
-    {
-      "matchPackageNames": ["codespell", "codespell-project/codespell"],
-      "groupName": "codespell",
-      "labels": ["dependency"]
-    },
-    {
-      "matchPackageNames": ["pre-commit-hooks", "pre-commit/pre-commit-hooks"],
-      "groupName": "pre-commit-hooks",
-      "labels": ["dependency"]
-    },
-    {
-      "description": "Keep prettier for the editor (package.json) and the pre-commit hook on the same version",
-      "matchPackageNames": ["prettier", "rbubley/mirrors-prettier"],
-      "groupName": "prettier",
-      "labels": ["dependency"]
-    },
-    {
-      "description": "GitHub Actions used in our workflows",
-      "matchManagers": ["github-actions"],
-      "labels": ["dependency", "github_actions"]
+      "description": "Own library; updated by hand",
+      "matchPackageNames": ["openems-client"],
+      "enabled": false
     },
     {
       "description": "No cooldown for Home Assistant's own actions",

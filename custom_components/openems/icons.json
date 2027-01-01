@@ -152,14 +152,14 @@
     }
   },
   "services": {
+    "get_energy_schedule": {
+      "service": "mdi:calendar-clock"
+    },
     "update_component_config": {
       "service": "mdi:cog-transfer"
     },
     "write_channel": {
       "service": "mdi:pencil"
-    },
-    "get_energy_schedule": {
-      "service": "mdi:calendar-clock"
     }
   }
 }

@@ -44,9 +44,10 @@ repos:
     rev: v3.10.3
     hooks:
       - id: prettier
+        language: node # required for Renovate to update additional_dependencies
         additional_dependencies:
-          - prettier@3.6.2
-          - prettier-plugin-sort-json@4.2.0
+          - prettier@3.10.3
+          - prettier-plugin-sort-json@4.3.0
         exclude: ^\.github/workflows/.*\.lock\.yml$
   - repo: https://github.com/cdce8p/python-typing-update
     rev: v0.9.0
